@@ -1,41 +1,26 @@
 #!/usr/bin/env python3
 """Checker for holdout #34  1RB3RA4LB5LA1RB3RB_2LA---5RB3LB1LA4RA  (halt cell B1).
-Evidence level: verified-law / proof-draft.  Usage: python3 holdout34_proof_check.py [--fast] [--fastsim PATH]
+Evidence level: verified-law / proof-draft.  Usage: python3 check.py [--fast] [--fastsim PATH]
 Checks (all exact):
  S0 table facts; S1 orbit enters P(5) at t=47; S2 pass law P(m)->P(m+4) (m odd) and P(m)->P(m+1) (m even) with exact
  step counts, naive stepper m<=NAIVE_MAX, fastsim (synthetic tape) m<=FS_MAX; S3 B1 never read inside any checked pass;
  S4 closed-form record times t_n=(896*16^n-191)/15-17n vs naive/fastsim; S5 closure of m=1 mod 4 and cycle-time algebra."""
-import sys, subprocess, re, os
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
 M = "1RB3RA4LB5LA1RB3RB_2LA---5RB3LB1LA4RA"
-def parse(s):
-    T = {}
-    for q, half in enumerate(s.split('_')):
-        for c in range(6):
-            t = half[3*c:3*c+3]
-            T[(q, c)] = None if t == '---' else (int(t[0]), 1 if t[1] == 'R' else -1, 'AB'.index(t[2]))
-    return T
-T = parse(M)
+T = table(M)
 def naive_pass(m, pre='0', post='34', maxs=10**8):
     """tape pre 5^m post (pre='0'), head 0, state A. Return (steps, state, head, tape dict) at first arrival left of cell 0; B1 read -> 'HALT'."""
-    tape = {}
-    s = pre + '5'*m + post
-    for i, ch in enumerate(s): tape[i] = int(ch)
-    h = 0; q = 0; n = 0
-    while n < maxs:
-        tr = T[(q, tape.get(h, 0))]
-        if tr is None: return n, 'HALT', h, tape
-        w, d, ns = tr; tape[h] = w; h += d; q = ns; n += 1
-        if h < 0: return n, q, h, tape
-    return None
+    tape = mk(pre + '5'*m + post)
+    r = run_to_edge(T, tape, 0, 0, -1, maxs)
+    if r is None: return None
+    return (r[1], 'HALT', r[2], tape) if r[0] == 'HALT' else (r[1], r[2], r[3], tape)
 def word(tape):
     lo, hi = min(tape), max(tape); return lo, ''.join(str(tape.get(i, 0)) for i in range(lo, hi+1))
 def law(m):  # claimed first-arrival time and target m'
     return (28*2**m - 17, m+4) if m % 2 else (7*2**m//2 - 3, m+1)
 def tl(n): return (896*16**n - 191)//15 - 17*n
-bad = 0
-def chk(c, msg):
-    global bad
-    if not c: bad += 1; print('FAIL', msg)
+C = Checker(quiet=True); chk = C.ok
 def main():
     fast = '--fast' in sys.argv
     NAIVE_MAX = 12 if fast else 15
@@ -64,17 +49,13 @@ def main():
         chk(ok, 'naive pass m=%d got %s want %d' % (m, r and (r[0], r[1]), t))
     print('S2 naive pass laws m=1..%d ok' % NAIVE_MAX)
     # S2b fastsim for bigger m
-    FS = None
-    for a in sys.argv:
-        if a.startswith('--fastsim='): FS = a.split('=', 1)[1]
-    FS = FS or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'fastsim', 'fastsim')
+    FS = fs_arg() or FASTSIM
     if os.path.exists(FS):
         for m in ([15, 17, 19, 21] if fast else list(range(16, 26))):
             t, mm = law(m)
             spec = '0x1,5x%d,34x2' % m
-            out = subprocess.run([FS, '-n', str(t), '--at', str(t), '--dense', '--tape', spec, '--head', '0', '--state', 'A', M], capture_output=True, text=True).stdout
-            a = re.search(r'at \d+ state=(\w) pos=(-?\d+)', out); d = re.search(r'dense (-?\d+) (-?\d+) (\S+)', out)
-            ok = a and a.group(1) == 'A' and int(a.group(2)) == -1 and d.group(3).strip('0') == '5'*mm + '34'
+            r = parse_at(fs(FS, M, ['-n', t, '--at', t, '--dense', '--tape', spec, '--head', 0, '--state', 'A']))
+            ok = r and r['state'] == 'A' and r['pos'] == -1 and r['word'].strip('0') == '5'*mm + '34'
             chk(ok, 'fastsim pass m=%d' % m)
         print('S2b fastsim pass laws checked')
     else: print('S2b skipped (no fastsim at %s)' % FS)
@@ -96,5 +77,5 @@ def main():
         r = naive_pass(m, post='34')
         neg[m] = r and r[1]
     print('S6 pass end states (0=A):', neg)
-    print('RESULT: %d failure(s)' % bad); return bad
-if __name__ == '__main__': sys.exit(1 if main() else 0)
+    return C.summary()
+if __name__ == '__main__': sys.exit(main())

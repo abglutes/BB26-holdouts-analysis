@@ -21,12 +21,14 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 | `add N` | ingest `work/NNNNNN/meta.json` into machines.json |
 | `cat build/check/set/claim/horizon/phalt` | catalogue maintenance |
 | `verify [N...]` | run proof checkers |
+| `lint` | structural checks: machine folders complete, checkers registered, no dead or old file references |
 
 ## Layout
 - `bb/` CLI; `bb/deciders/` and `bb/stages/` are plug-ins (drop in a file, it is discovered; `_template.py` is the scaffold)
 - `machines/NNNNNN/{notes.md,proof.md,check.py}` per-machine, read on demand
 - `data/` machines.json, verify.json, holdout list, templates
-- `tools/` fastsim (C, exact accelerated simulator), tmsim.py, symlife.c
+- `tools/` fastsim (C, exact accelerated simulator), symlife.c
+- `bb/proof.py` shared helpers for `machines/*/check.py` (Checker, naive steppers, fastsim parsing); `bb lint` keeps the layout honest
 - `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, CHANGELOG
 - `archive/` old long-form notes; not needed in sessions
 - `work/`, `generated/` scratch/output (git-ignored)

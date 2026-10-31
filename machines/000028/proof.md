@@ -1,7 +1,7 @@
 # Holdout #28 — proof draft: `1RB3RA1LA4LA5RB1RB_2LA2RB3LB2RB5RA---` never halts
 
 Status: **proven-nonhalting, evidence = proof-draft** (paper proof from 6 sweep lemmas + a closed macro system; every rule is also
-exhaustively checked by `holdout28_proof_check.py`; not Rocq/Lean-verified, not independently reviewed).
+exhaustively checked by `check.py`; not Rocq/Lean-verified, not independently reviewed).
 
 Table: A0=1RB A1=3RA A2=1LA A3=4LA A4=5RB A5=1RB · B0=2LA B1=2RB B2=3LB B3=2RB B4=5RA **B5=halt**.
 The only halting transition is (B, 5). So the machine halts iff B ever reads a 5.
@@ -61,7 +61,7 @@ Right extreme ~ r throughout a round, width ~ sqrt(t) (exponent 0.499 to 1e13; e
 Non-halting only. Not shown: Rocq formalisation, independent review, symbolic induction replacing the grid (the sweep lemmas are one-line table facts, so the grid is
 a regression check of the paper argument, not the argument itself), a closed form for every right-record time beyond the level structure.
 
-## 7. Checker (`holdout28_proof_check.py`, run `python3 holdout28_proof_check.py --fastsim ./fastsim`, ~3 s)
+## 7. Checker (`check.py`, run `python3 check.py --fastsim ./fastsim`, ~3 s)
 0 entry at 44; 1 grid: R1 2,160, R2 300, ALPHA 30, BETA 30 (P in {1,3}, p<=5, q<=6, r odd <=59), GAMMA 158 — exact naive tape/state/steps, B5 never read;
 1b left edge on 698 configs; 2 turning-point run-lengths affine in r (r<=201); 3 negatives (even r with q=0 breaks R2/ALPHA/BETA; prefixes 0,2,4 give different tapes);
 4 closure on 2,038 configs; 5 level algebra (grid) and the s_n recursion through level 1; 5b closed forms; 6 macro orbit = naive tape at 1,877 macro boundaries to 3.0e6 steps;

@@ -12,7 +12,7 @@ The machine is deterministic and the tape is initially blank, so its trajectory 
 |---|---|---|
 | fastsim (accelerated block-chain engine) | 6 s | status=halt steps=4192172638 halt_read=B4, pos 714, min -56737, max 879 |
 | fastsim --naive (one cell per step) | 27 s | identical |
-| independent C simulator (embedded in `holdout14_proof_check.py`, earlier `symlife.c`) | ~18 s | identical, plus usage table identical to fastsim |
+| independent C simulator (embedded in `check.py`, earlier `symlife.c`) | ~18 s | identical, plus usage table identical to fastsim |
 | pure-Python simulator | 2e6 steps only | agrees with the C simulator's state at step 2e6 (state, head, extents, scanned symbol); used as a cross-check of the C transition decoding |
 
 ## The halting event (explanatory, not part of the proof)

@@ -30,7 +30,7 @@
  "next_steps": [
   "Turning-point trace (as for #24) to find the configuration family at records and the rules of the (121)^j and (324)^k zones.",
   "Fit the right- and left-record gap sequences and test for a hidden counter driving the irregular word.",
-  "Run the FAR ladder and ./bb frontier 25."
+  "Run a FAR-style certificate search (planned decider)."
  ],
  "claims": {
   "proven": [],

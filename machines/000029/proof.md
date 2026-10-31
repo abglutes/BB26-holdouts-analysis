@@ -1,6 +1,6 @@
 # Holdout #29 — proof draft that `1RB3RA4LA1LA5LB0LA_2LA1RB---2LA1LB5LA` never halts
 
-Status: **proof-draft** (paper proof, every rule regression-checked by `holdout29_proof_check.py`; not Rocq-verified, not independently reviewed).
+Status: **proof-draft** (paper proof, every rule regression-checked by `check.py`; not Rocq-verified, not independently reviewed).
 
 Transitions: A0=1RB A1=3RA A2=4LA A3=1LA A4=5LB A5=0LA; B0=2LA B1=1RB B2=HALT B3=2LA B4=1LB B5=5LA. The machine halts iff state B reads a 2.
 
@@ -37,8 +37,8 @@ Alternating superrounds: C(3n−1,n) → C(3n+1,n) in 12n²+18n+7; C(3n+1,n) →
 ## 7. Never halts
 B is entered only through A0=1RB (onto 5 or 0), A4=5LB (onto a 3) and the transients of §3; in every instance B reads 5, 0 or 3. No rule on D reads B2.
 
-## 8. Checks (holdout29_proof_check.py)
-Setup 1,066 grid points; round rules 8,060; final rules 480 (garbage halts after m+1); superround 1,066 grid points; family n<200; domain closure; left-record formula k<3000; macro orbit = naive tape at 157 left arrivals to 4.0e6 steps; fastsim snapshots at k=10…9999 (t≈1e12); 4,000 left and 4,000 right records match. Run: `python3 holdout29_proof_check.py --fastsim PATH`.
+## 8. Checks (check.py)
+Setup 1,066 grid points; round rules 8,060; final rules 480 (garbage halts after m+1); superround 1,066 grid points; family n<200; domain closure; left-record formula k<3000; macro orbit = naive tape at 157 left arrivals to 4.0e6 steps; fastsim snapshots at k=10…9999 (t≈1e12); 4,000 left and 4,000 right records match. Run: `python3 check.py --fastsim PATH`.
 
 ## 9. Gaps
 Sweep lemmas S1/S3 and the transients are argued by hand and grid-checked, not machine-proved; no Rocq formalisation; no independent review.

@@ -1,4 +1,8 @@
-# Changelog (newest first; older entries: `02_analysis_notes/CHANGELOG_ARCHIVE.md`)
+# Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
+
+## 2026-10-31 - cleanup stages 0 and 1
+- Stage 0: all old file names (`holdoutNN_PROOF.md`, `02_analysis_notes/`, `./bb`, `meta.toml`, `tools/zoo_*`) replaced in docs, notes, checkers and `machines.json`; `tools/extract_project_docs.py` removed; `make horizon` added; new `bb lint` (also run by `make setup`).
+- Stage 1: new `bb/proof.py` (Checker, `table`, `mk`/`dense`, `run_to_edge`, `Sim`, fastsim `fs`/`parse_at`/`parse_records`). All 12 `machines/*/check.py` now use it: 8 copies of the parser, 9 PASS/FAIL variants and the per-file fastsim regexes are gone; `tools/tmsim.py` and `core.Checker` folded in. Every checker was compared with its pre-change output (identical bodies, exit 0).
 
 ## 2026-10-31 - moved to GitHub
 - Repository `abglutes/BB26-holdouts-analysis` is now the working copy; session start = clone + `make setup`. `make pack` kept as fallback.

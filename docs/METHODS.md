@@ -40,13 +40,13 @@ Everything is an observation. A detected law means "exact on this data", not "ho
 
 * Record detection uses the first 20,000 records per side; extremely fast-growing machines may need `--records`.
 * The growth classifier needs ≥ 5 checkpoints at t ≥ 1000.
-* Hand analyses live in `machines/*/tools`; they are not part of the portable toolkit.
+* Hand analyses live in `machines/NNNNNN/check.py`; they are not part of the portable toolkit.
 
-## FAR certificate search (`./bb far N`)
+## FAR certificate search (tool not in this repo; planned as a decider, see docs/DECIDERS.md)
 k-gram window DFAs (dead sink makes them total) for the left/right half-tapes; the abstract closure is explored and, if it never contains a halting cell, the machine never halts. `far.verify_certificate` re-checks independently. Result files: `analysis/far.json` (failure log) or `analysis/far_certificate.json`. Failure is common (#3, #5): invariants needing counters are not window properties. Never use window-pruned variants (unsound).
 
-## Frontier maps and the lemma engine (added 2026-10-12)
-`bb26/fmap.py` re-runs the machine from each fitted frontier tape to the next new extreme (build/runto) and chains the identified families: a finite verification of C_n -> C_(n+1) with exact step counts. `bb26/induct.py` + `bb26/lemma.py` prove parametric one-pass lemmas symbolically (traversal rules, exponent lower bounds, parity splits, wall symbol); see docs/PIPELINE.md stage 7. Spec example: `machines/000023/proofs/lemma_inc.toml`.
+## Frontier maps and the lemma engine (added 2026-10-12; `bb26/` tools are not in this repo)
+`bb26/fmap.py` re-runs the machine from each fitted frontier tape to the next new extreme (build/runto) and chains the identified families: a finite verification of C_n -> C_(n+1) with exact step counts. `bb26/induct.py` + `bb26/lemma.py` prove parametric one-pass lemmas symbolically (traversal rules, exponent lower bounds, parity splits, wall symbol); see docs/PIPELINE.md stage 7. (Spec example was in the original repository.)
 
 ## Zoology labels are measurements (added 2026-10-25)
-A zoology label is an observation at a finite horizon. It is backed by `zoo_features.py` (side exponents, record-law fit, usage) and `zoo_regularity.py` (exact quasi-polynomial test of record times); `zoo_classify.py` stores the fine family and caveats. A fitted exponent is not an asymptotic law (#28), exponent does not separate regular from chaotic machines (#24/#26/#29 vs #1/#22), and a failed test with few records is "n/a", not "none". Labels never change a status or evidence level.
+A zoology label is an observation at a finite horizon. It is backed by `bb/zoo/features.py` (side exponents, record-law fit, usage) and `bb/zoo/regularity.py` (exact quasi-polynomial test of record times); `bb/zoo/classify.py` stores the fine family and caveats. A fitted exponent is not an asymptotic law (#28), exponent does not separate regular from chaotic machines (#24/#26/#29 vs #1/#22), and a failed test with few records is "n/a", not "none". Labels never change a status or evidence level.

@@ -1,8 +1,8 @@
 # Difficulty model (estimated, 1–10)
 
 **These are my subjective estimates**, not measurements. They exist to prioritise work and to be
-argued with. The score is computed from five component scores stored in each `meta.toml`
-(so you can change a component and regenerate with `./bb report`):
+argued with. The score is computed from five component scores stored in each machine record of `data/machines.json`
+(so you can change a component and regenerate with `make publish`):
 
 | component | weight | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|---|

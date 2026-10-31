@@ -1,6 +1,6 @@
 # Holdout #31: structure only, no proof
 
-Machine `1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA`, halt cell B2. Status undecided, evidence verified-law. Checker: `holdout31_proof_check.py [fastsim]` (0 failures).
+Machine `1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA`, halt cell B2. Status undecided, evidence verified-law. Checker: `check.py [fastsim]` (0 failures).
 
 ## Table lemmas (read off the table)
 - A: 0->1RB, 1->3RA, 2->3LA, 3->4LA, 4->5LA, 5->1RA. B: 0->2LB, 1->1LA, 2->halt, 3->3LA, 4->5RB, 5->0LA.

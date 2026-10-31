@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""bb.core - shared helpers for BB(2,6) holdout work: machine parsing, list lookup, fastsim access, Result, plug-in discovery, Checker.
+"""bb.core - shared helpers for BB(2,6) holdout work: machine parsing, list lookup, fastsim access, Result, plug-in discovery.  Proof-checker helpers (Checker, naive steppers, fastsim parsing) are in bb/proof.py.
 
 Import:  from bb.core import *   (run scripts from the repo root, or add the repo root to sys.path)
 Machine format: rows separated by '_', each row = 3 chars per symbol WRITE,DIR,NEXT ('---' = halt), e.g. 1RB3RB0LB4RA3LA4LA_2LA---4RB3RB5LB5RA
@@ -84,17 +84,6 @@ def catalogue_record(n):
     for m in json.load(open(MACHINES_JSON)):
         if m['index'] == n: return m
     return None
-
-class Checker:
-    """Tiny PASS/FAIL collector for proof_check scripts:  c = Checker(); c.ok(cond, 'message'); sys.exit(c.summary())"""
-    def __init__(self): self.fails = []
-    def ok(self, cond, msg):
-        print(('PASS  ' if cond else 'FAIL  ') + msg)
-        if not cond: self.fails.append(msg)
-        return cond
-    def summary(self):
-        print('\nALL CHECKS PASSED' if not self.fails else '\n%d CHECK(S) FAILED' % len(self.fails)); return 1 if self.fails else 0
-
 
 # ------------------------------------------------------------------ plug-ins
 @dataclasses.dataclass

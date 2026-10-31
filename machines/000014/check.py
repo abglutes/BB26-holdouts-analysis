@@ -13,29 +13,19 @@ Checks: unique halt cell is B4; all engines halt at step 4,192,172,638 reading B
 min -56737, max 879); the halting 4 is written by B2 (4RB) one step before the last step (then B1=5LB steps back onto it); B4 is never read before the halt;
 the usage table agrees between the C simulator and fastsim.
 
-Usage:  python3 holdout14_proof_check.py [--fastsim PATH] [--with-naive] [--quick]
+Usage:  python3 check.py [--fastsim PATH] [--with-naive] [--quick]
         --quick skips the 4.2e9-step C run and only does the 2e6-step Python comparison (CI smoke test).
 Exit code 0 = all checks passed.
 """
-import subprocess, sys, os, re, tempfile, shutil
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
+import tempfile, shutil
 
 M = '1RB3LA1RA1LA0LA0LA_2LA5LB4RB2RB---0RB'
 HALT_STEP = 4192172638
 EXPECT = dict(pos=714, mn=-56737, mx=879)
-fails = []
-def ok(cond, msg):
-    print(('PASS  ' if cond else 'FAIL  ') + msg)
-    if not cond: fails.append(msg)
-
-def parse(m):
-    rows = m.split('_'); tab = {}
-    for s, r in enumerate(rows):
-        for c in range(len(r) // 3):
-            e = r[3*c:3*c+3]
-            tab[(s, c)] = None if e == '---' else (int(e[0]), 1 if e[1] == 'R' else -1, ord(e[2]) - 65)
-    return tab, len(rows)
-
-TAB, NS = parse(M)
+CK = Checker(); ok = CK.ok
+TAB = table(M)
 halts = [(chr(65+s), c) for (s, c), v in TAB.items() if v is None]
 ok(halts == [('B', 4)], 'unique halt cell is B4 (found %s)' % halts)
 # the symbol 4 is written only by B2 (4RB)
@@ -92,7 +82,7 @@ def main():
     ok(bool(m) and res[0] == 'run' and (chr(65+res[2]), res[4], res[5], res[6], res[3]) == (m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5))),
        'python and C simulators agree at step 2e6 (state, head, extents, scanned symbol)')
     if quick:
-        shutil.rmtree(tmp); print('quick mode: skipped the full run'); return summary()
+        shutil.rmtree(tmp); print('quick mode: skipped the full run'); return CK.summary()
     # 1. full C run
     out = subprocess.run([exe, M, '5e9', '0'], capture_output=True, text=True).stdout
     h = re.search(r'HALT t=(\d+) state=(\w) read=(\d) pos=(-?\d+) min=(-?\d+) max=(-?\d+) birth_of_read_cell=(\d+)', out)
@@ -121,10 +111,6 @@ def main():
                 same = all(fu.get(k, 0) == cusage.get(k, 0) for k in set(fu) | set(cusage) if k != 'B4')
                 ok(same, 'fastsim usage table equals the C simulator usage table (all 11 used transitions)')
     shutil.rmtree(tmp)
-    return summary()
-
-def summary():
-    print('\nALL CHECKS PASSED' if not fails else '\n%d CHECK(S) FAILED' % len(fails))
-    return 1 if fails else 0
+    return CK.summary()
 if __name__ == '__main__':
     sys.exit(main())

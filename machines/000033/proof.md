@@ -1,6 +1,6 @@
 # Holdout #33: `1RB2RA3LB4LB---2LB_2LA5RB1RA1LB1LA1LA` never halts (proof-draft)
 
-Halt cell **A4** (list line 33). Status: non-halting, evidence **proof-draft** (paper argument + exact script checks `holdout33_proof_check.py`; not Rocq-verified, not independently reviewed). Honest gap: see section 7.
+Halt cell **A4** (list line 33). Status: non-halting, evidence **proof-draft** (paper argument + exact script checks `check.py`; not Rocq-verified, not independently reviewed). Honest gap: see section 7.
 
 Table: A0=1RB A1=2RA A2=3LB A3=4LB A4=HALT A5=2LB; B0=2LA B1=5RB B2=1RA B3=1LB B4=1LA B5=1LA.
 

@@ -2,7 +2,7 @@
 
 Machine: `1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---` (line 26 of the list; halt cell **B5**: state B reading 5).
 Transitions: A0:1RB A1:3LB A2:5LB A3:4LA A4:1LB A5:1RB; B0:2LA B1:4RA B2:3RB B3:2LB B4:2RA B5:HALT.
-Evidence level: **proof-draft** — same standard as #17 and #24 (macro rules with exact step counts, a parameter grid, an argued sweep induction, closed cycle algebra, closed-form times checked against exact simulation to 6.8·10¹² steps). Not Rocq-verified. Checker: `holdout26_proof_check.py` (self-contained; optional fastsim cross-check).
+Evidence level: **proof-draft** — same standard as #17 and #24 (macro rules with exact step counts, a parameter grid, an argued sweep induction, closed cycle algebra, closed-form times checked against exact simulation to 6.8·10¹² steps). Not Rocq-verified. Checker: `check.py` (self-contained; optional fastsim cross-check).
 
 ## Notation
 Tape = the whole written region (everything else blank 0); head in state B on the blank cell just right of the region ("right edge").
@@ -37,7 +37,7 @@ X(a,6a) —R0→ X(a+1, 6a+2) —R2→ Y(a, 6a+4) —RY→ X(a+1, 6a+6) = X(a', 
 ## Theorem (non-halting)
 After step 52 the right-edge configurations of the run are exactly X(a,6a), a = 1,2,…, followed in each cycle by X(a+1,6a+2) and Y(a,6a+4). Each is mapped to the next by one of R0, R2, RY (domains satisfied, no halting step inside; R1 is never applicable). By induction on a the run never reaches B5, so **#26 never halts**. The entry configuration X(1,6) is reached by direct simulation, so no unreachable-context assumption is used.
 
-## What was checked mechanically (`holdout26_proof_check.py`, all pass)
+## What was checked mechanically (`check.py`, all pass)
 - Naive exact simulation: R0 135, R2 119, R1 119, RY 473 rule instances (b ≤ 45, every a in the domain; RY with a ≤ 11), exact tape and step count; 5 negative checks outside the domain.
 - fastsim (exact accelerated simulator, validated against the naive engine) on b ≤ 150, all a in the domain, plus 40 random large cycle states (a ≤ 3000, b up to 18,004): 4,141 runs, 0 mismatches; a session script additionally tested random b up to 30,000 (30 trials × R0/R2/RY, 0 mismatches; not in the repository).
 - Cycle algebra and cost polynomials for a ≤ 200,000 (exact rationals); τ(a) closed form for a ≤ 5,000.

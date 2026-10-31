@@ -2,7 +2,7 @@
 
 Machine: `1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA` (line 24; halt cell A2: state A reading 2).
 Transitions used: A0:1RB A1:3RB A2:HALT A3:0LB A4:1RA A5:4LB; B0:2LA B1:5RA B2:1LB B3:4LB B4:2RA B5:1LA.
-Evidence level: **proof-draft** (same standard as holdout17: lemmas + induction + exact step counts, checked by script `holdout24_proof_check.py`; not Rocq-verified). Reported by: fastsim (exact accelerated simulation) + naive cross-checks.
+Evidence level: **proof-draft** (same standard as holdout17: lemmas + induction + exact step counts, checked by script `check.py`; not Rocq-verified). Reported by: fastsim (exact accelerated simulation) + naive cross-checks.
 
 ## Notation
 Configuration = `L [state:cell] R`. Blank 0 cells beyond the written region are implicit.

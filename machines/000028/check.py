@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-holdout28_proof_check.py  --  machine #28   1RB3RA1LA4LA5RB1RB_2LA2RB3LB2RB5RA---
-Self-contained exact checker for the proof draft in holdout28_PROOF.md.
-   python3 holdout28_proof_check.py [--fastsim PATH]
+check.py  --  machine #28   1RB3RA1LA4LA5RB1RB_2LA2RB3LB2RB5RA---
+Self-contained exact checker for the proof draft in proof.md.
+   python3 check.py [--fastsim PATH]
 Checks (naive one-step stepper = ground truth):
   0  machine table, entry: blank tape --44 steps--> X(1,0,0,5)
   1  rules R1,R2,ALPHA,BETA,GAMMA: exact outcome + exact step count on a parameter grid
@@ -13,41 +13,28 @@ Checks (naive one-step stepper = ground truth):
   6  macro orbit vs naive tape at every macro boundary up to ~3e6 steps
   7  (optional, --fastsim) macro orbit vs fastsim --at --dense snapshots, large times
 """
-import sys, re, subprocess, itertools
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
+import itertools
 M = '1RB3RA1LA4LA5RB1RB_2LA2RB3LB2RB5RA---'
-def parse(M):
-    T = {}
-    for s, part in enumerate(M.split('_')):
-        for c in range(len(part)//3):
-            e = part[3*c:3*c+3]
-            T[(s, c)] = None if e == '---' else (int(e[0]), 1 if e[1] == 'R' else -1, ord(e[2])-65)
-    return T
-T = parse(M)
-fails = []
-def check(name, cond, info=''):
-    if not cond: fails.append(name); print('FAIL', name, info)
-    return cond
+T = table(M)
+CK = Checker(quiet=True); check = CK.check; fails = CK.fails
 
 def arrive(L, st, limit=10**8, record_shape=False):
     """run naive from config tape=L (string of digits), head on a fresh blank right of L, state st,
     until the head first steps onto a cell to the right of that blank. Returns (tape string, state, steps, shape)
-    or ('HALT',...)."""
-    tape = [0]*4 + [int(c) for c in L] + [0]
-    pos = len(tape)-1; edge = pos; q = 'AB'.index(st); n = 0; last = None; shape = []; seg = 0
-    while n < limit:
-        if pos < 0: tape = [0]*64 + tape; pos += 64; edge += 64
-        c = tape[pos]
-        t = T[(q, c)]
-        if t is None: return ('HALT', n)
-        if (q, c) == (1, 5): return ('HALT', n)
-        w, d, ns = t; tape[pos] = w; pos += d; q = ns; n += 1
-        if last is not None and d != last: shape.append(seg); seg = 0
-        seg += 1; last = d
-        if pos > edge:
-            s = ''.join(map(str, tape[:pos])).lstrip('0')
-            shape.append(seg)
-            return (s, 'AB'[q], n, tuple(shape))
-    return None
+    or ('HALT',n); shape = lengths of the maximal same-direction runs of the pass."""
+    tape = mk(L); tr = []
+    r = run_to_edge(T, tape, len(L), 'AB'.index(st), +1, limit, trace=tr)
+    if r is None: return None
+    if r[0] == 'HALT': return ('HALT', r[1])
+    s = ''.join(str(tape.get(k, 0)) for k in range(min(list(tape) + [0]), r[3])).lstrip('0')
+    shape = []
+    for _, _, d in tr:
+        if shape and d == last: shape[-1] += 1
+        else: shape.append(1)
+        last = d
+    return (s, 'AB'[r[2]], r[1], tuple(shape))
 
 # ---- abstract configurations ------------------------------------------------------------
 def Xs(P, p, q, r): return P + '5'*p + '1' + '5'*q + '2'*r       # head (state B) on blank right of it
@@ -257,11 +244,9 @@ if '--fastsim' in sys.argv:
         cfg, s, _ = rule(cfg); t += s
     pick = [b for b in bounds if b[0] > 10**8][:: max(1, len([b for b in bounds if b[0] > 10**8])//12)][:12]
     for t, cfg in pick:
-        o = subprocess.run([FS, '-n', str(t), '--at', str(t), '--dense', M], capture_output=True, text=True).stdout
-        m = re.search(r'at (\d+) state=(\w) pos=(-?\d+)', o); d = re.search(r'dense (-?\d+) (-?\d+) (\S+)', o)
-        s = d.group(3).strip('0'); lo_ = int(d.group(1)) + len(d.group(3)) - len(d.group(3).lstrip('0'))
-        good = m and s == tape_of(cfg) and m.group(2) == st_of(cfg) and int(m.group(3)) == lo_ + len(s)
+        r = parse_at(fs(FS, M, ['-n', t, '--at', t, '--dense']))
+        s = r['word'].strip('0'); lo_ = r['lo'] + len(r['word']) - len(r['word'].lstrip('0'))
+        good = s == tape_of(cfg) and r['state'] == st_of(cfg) and r['pos'] == lo_ + len(s)
         check(f'fastsim t={t}', good); print('7 fastsim t=%d %s width=%d' % (t, 'OK' if good else 'BAD', len(s)))
 print()
-print('ALL CHECKS PASSED' if not fails else f'{len(fails)} FAILURES: {fails[:10]}')
-sys.exit(1 if fails else 0)
+sys.exit(CK.summary())

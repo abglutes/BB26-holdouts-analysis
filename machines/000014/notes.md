@@ -3,7 +3,7 @@
 Halt cell: **B4** (state B reading 4). Table: A0=1RB A1=3LA A2=1RA A3=1LA A4=0LA A5=0LA; B0=2LA B1=5LB B2=4RB B3=2RB B4=--- B5=0RB.
 Source: line 14 of the holdout list.
 Status: **PROVEN HALTING** (new, 2026-10-28; the first halting machine in the catalogue). Evidence: **proven** — the halt is observed by exact simulation, which is a complete proof; reproduced by four independent programs.
-Found by: a plain horizon extension (fastsim, 4.2e9 steps, 6 s) during a p(halt) review of all catalogued machines (`02_analysis_notes/PHALT_RANKING_2026-10-28.md`). Checker: `machines/000014/check.py` (0 failures, ~20 s without fastsim, ~50 s with `--fastsim PATH --with-naive`). Proof note: `machines/000014/proof.md`.
+Found by: a plain horizon extension (fastsim, 4.2e9 steps, 6 s) during a p(halt) review of all catalogued machines (`archive/PHALT_RANKING_2026-10-28.md`). Checker: `machines/000014/check.py` (0 failures, ~20 s without fastsim, ~50 s with `--fastsim PATH --with-naive`). Proof note: `machines/000014/proof.md`.
 
 ## Result
 * **Halt at step 4,192,172,638**, state B reads a 4 at cell 714. Head 714; tape extent -56,737..+879 (width 57,617); 56,737 left records; 879 right records; width exponent 0.489.

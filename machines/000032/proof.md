@@ -1,6 +1,6 @@
 # Holdout #32 — what is established about `1RB2LA1LA4LB2RB---_2LA5LA3RB5RB3RA4LA`
 
-Status: **verified-law**, not a proof. This file records a *conditional reduction*: the machine never halts **if** the three macro-rules of section 2 hold for every m >= 0. The rules are exact for m = 0..13 (checked by `holdout32_proof_check.py`) and along the whole orbit to 1.83e10 steps, but the inner sweeps that produce the 3^m factor are **not** proved (section 5).
+Status: **verified-law**, not a proof. This file records a *conditional reduction*: the machine never halts **if** the three macro-rules of section 2 hold for every m >= 0. The rules are exact for m = 0..13 (checked by `check.py`) and along the whole orbit to 1.83e10 steps, but the inner sweeps that produce the 3^m factor are **not** proved (section 5).
 
 Transitions: A0=1RB A1=2LA A2=1LA A3=4LB A4=2RB A5=HALT; B0=2LA B1=5LA B2=3RB B3=5RB B4=3RA B5=4LA. The machine halts iff state A reads a 5. A 5 is written only by B1 (5LA) and B3 (5RB).
 
@@ -29,5 +29,5 @@ Right record r (cell r) is at A(4j) for r = 3j+2, B(4j) for r = 3j+3, C(4j+1) fo
 ## 5. What is missing (the gap)
 The 3^m in R1-R3 comes from a nested counter acting on (23)^m: in a trace of A(3) (`fastsim`/naive turn points) the head keeps sweeping the window, the visited tape fills with 4s ("1 5 4444…4 2"), and prefix digits `1 a b` cycle through {3,5,2} with a period of 160 steps at m=3 per prefix increment. Neighbouring prefixes also obey rules of the same shape: `153 (23)^m 0` -> `133 (23)^(m+1) 0` in 6·3^m+3 steps; `123 (23)^m 0` -> `133 (23)^(m+1) 0` in 18·3^m − 1 steps; `1332 (23)^m 0` is a different family. `135…`/`155…` prefixes halt (A5), so the rules are not robust to arbitrary prefixes: a proof needs an invariant that the prefix digits stay in an allowed set. No sweep lemma (analogue of S1/S3 in #29) has been found that yields a self-similar recursion m -> m−1; no Rocq/Lean.
 
-## 6. Checks (`holdout32_proof_check.py --fastsim PATH [--mmax 13] [--big]`)
+## 6. Checks (`check.py --fastsim PATH [--mmax 13] [--big]`)
 R1/R2/R3 at m = 0..13 (exact tape string, head, state, step), R1 first-arrival via `--records`, start -> A(0), all right-record times r=2..14 (r=17 with `--big`, 1.1e2 s), A5 unused in 3e9 steps, closed-form difference identity for j<50. 0 failures.

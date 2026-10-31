@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-holdout33_proof_check.py -- machine #33  1RB2RA3LB4LB---2LB_2LA5RB1RA1LB1LA1LA   (halt cell A4)
-Checks every claim of holdout33_PROOF.md.  Pure python, no dependencies.  Usage:
-    python3 holdout33_proof_check.py [--quick] [--fastsim PATH [--jmax N]]
+check.py -- machine #33  1RB2RA3LB4LB---2LB_2LA5RB1RA1LB1LA1LA   (halt cell A4)
+Checks every claim of proof.md.  Pure python, no dependencies.  Usage:
+    python3 check.py [--quick] [--fastsim PATH [--jmax N]]
 Sections
   0 ground truth: naive run, never reads A4, A3 count == B4 count
   1 sweep lemmas RA, RB, ALT5, DL: one-iteration identities with arbitrary neighbours (finite, exhaustive)
@@ -10,47 +10,27 @@ Sections
   3 shape stability of D(a,k): loop skeleton constant, loop counts affine in (a/3,k)
   4 outer loop: P(n)->P(n') closed map on odd n>=17 and exact cycle-time formulas, vs naive run
 """
-import sys, re, subprocess, itertools
-from collections import defaultdict
-from fractions import Fraction as Fr
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
+import itertools
+Fr = Fraction
 M = '1RB2RA3LB4LB---2LB_2LA5RB1RA1LB1LA1LA'
-def parse(M):
-    T = {}
-    for s, part in enumerate(M.split('_')):
-        for c in range(len(part)//3):
-            e = part[3*c:3*c+3]
-            T[(s, c)] = None if e == '---' else (int(e[0]), 1 if e[1] == 'R' else -1, ord(e[2])-65)
-    return T
-TB = parse(M)
+TB = table(M)
 E = lambda a, k: '12'+'1'*6+'12'*5+'1'*a+'12'*k+'2'
 D = lambda a, k: '1'*15+'12'*2+'1'*a+'12'*k+'2'
 P = lambda n: '1'*n
 F = lambda X: '111'+'12'*8+'1'*X
 G = lambda X: '12'+'1'*12+'12'*3+'1'*X
-def mk(s, off=0):
-    t = defaultdict(int)
-    for i, c in enumerate(s): t[i+off] = int(c)
-    return t
-def dense(t, lo):
-    hi = max([k for k, v in t.items() if v]+[lo])
-    return ''.join(str(t[k]) for k in range(lo, hi+1))
 def arrive(s, limit=10**7, events=False):
     """head in state A on blank cell 0, string s on cells 1..; run until first move onto a cell <0.
     returns (state, string from cell -1, steps[, event list]); raises on halt (A4 read)."""
-    t = mk(s, 1); pos = 0; q = 0; n = 0; ev = []
-    while n < limit:
-        r = TB[(q, t[pos])]
-        if r is None: raise RuntimeError('HALT reached')
-        if events: ev.append('AB'[q]+str(t[pos]))
-        w, d, q = r; t[pos] = w; pos += d; n += 1
-        if pos < 0:
-            out = ('AB'[q], dense(t, -1), n)
-            return out+(ev,) if events else out
-    raise RuntimeError('limit')
-FAIL = []
-def check(name, cond):
-    print(('ok   ' if cond else 'FAIL ')+name)
-    if not cond: FAIL.append(name)
+    t = mk(s, 1); tr = [] if events else None
+    r = run_to_edge(TB, t, 0, 0, -1, limit, trace=tr)
+    if r is None: raise RuntimeError('limit')
+    if r[0] == 'HALT': raise RuntimeError('HALT reached')
+    out = ('AB'[r[2]], dense(t, -1), r[1])
+    return out + (['AB'[q] + str(c) for q, c, _ in tr],) if events else out
+CK = Checker(ok_tag='ok   ', fail_tag='FAIL '); check = CK.check
 
 # ---------------------------------------------------------------- 0
 def sec0(N=3_000_000):
@@ -251,9 +231,8 @@ def sec5(path, jmax):
     n = 27; T = 715; ok = True; cnt = 0
     for j in range(jmax+1):
         if j >= 1:
-            r = subprocess.run([path, '-n', str(T), '--at', str(T), '--dense', '-t', '100', M], capture_output=True, text=True)
-            m = re.search(r'at (\d+) state=(\w) pos=(-?\d+) min=(-?\d+) max=(-?\d+)\ndense (-?\d+) (-?\d+) (\d+)', r.stdout)
-            good = bool(m) and m.group(2) == 'A' and int(m.group(3)) == int(m.group(4)) == int(m.group(6)) and m.group(8) == '0'+'1'*n
+            r = parse_at(fs(path, M, ['-n', T, '--at', T, '--dense', '-t', 100]))
+            good = bool(r) and r['state'] == 'A' and r['pos'] == r['min'] == r['lo'] and r['word'] == '0'+'1'*n
             ok &= good; cnt += 1
         n2, d = macro_next(n); T += int(d); n = n2
     check('5 fastsim exact tape 1^n at %d predicted cycle times (last t=%d)' % (cnt, T), ok)
@@ -261,7 +240,6 @@ def sec5(path, jmax):
 if __name__ == '__main__':
     quick = '--quick' in sys.argv
     sec0(300_000 if quick else 3_000_000); sec1(); sec2(quick); sec2b(); sec3(quick); sec4(quick)
-    if '--fastsim' in sys.argv:
-        sec5(sys.argv[sys.argv.index('--fastsim')+1], int(sys.argv[sys.argv.index('--jmax')+1]) if '--jmax' in sys.argv else 16)
-    print('\nALL CHECKS PASSED' if not FAIL else '\nFAILED: %s' % FAIL)
-    sys.exit(1 if FAIL else 0)
+    if fs_arg():
+        sec5(fs_arg(), int(sys.argv[sys.argv.index('--jmax')+1]) if '--jmax' in sys.argv else 16)
+    sys.exit(CK.summary())

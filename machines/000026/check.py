@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""holdout #26  1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---  --  mechanical check of the macro-rule proof (see holdout26_PROOF.md).
-Self-contained exact naive simulator (no tmsim dependency).  Optional: ./fastsim/fastsim (or argv[1]) for large-parameter and record-list cross-checks.
+"""holdout #26  1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---  --  mechanical check of the macro-rule proof (see proof.md).
+Exact naive checks via bb.proof.  Optional: ./fastsim/fastsim (or argv[1]) for large-parameter and record-list cross-checks.
 Halt cell: B5 (state B reading 5).  Notation (tape = whole written region, blank elsewhere, head on blank cell just right of it, state B):
   X(a,b) = 2^a 1 3^b [B:0]            Y(a,b) = 2^a 1 3^b 2 1 [B:0]
 Rules (T = exact steps from the config to the first arrival of the head at a new right-edge cell):
@@ -11,24 +11,19 @@ Rules (T = exact steps from the config to the first arrival of the head at a new
   domain of R0/R2/R1: 1 <= a <= floor(b/3)+1 ; RY: a>=1,b>=1.
 Orbit: X(a,6a) -R0-> X(a+1,6a+2) -R2-> Y(a,6a+4) -RY-> X(a+1,6a+6); entered at X(1,6) at step 52.
 """
-import sys,os,subprocess,re
-from fractions import Fraction as F
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
+from bb.proof import *
+F=Fraction
 M='1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---'
-TT={}
-for s,part in enumerate(M.split('_')):
-    for c in range(len(part)//3):
-        e=part[3*c:3*c+3]; TT[(s,c)]=None if e=='---' else (int(e[0]),1 if e[1]=='R' else -1,ord(e[2])-65)
+TT=table(M)
 def arrive(left,right,limit=10**8):
     """tape = left+right cells (strings of digits); head on the first blank cell right of 'left'.  Returns ('ARR',steps,tapestring)
     at the first step where the head moves onto a never-visited right cell, or ('HALT',steps).  State B."""
-    tape=dict(enumerate(int(ch) for ch in left)); pos=len(left); q=1; mx=pos; steps=0
-    while steps<limit:
-        tr=TT[(q,tape.get(pos,0))]
-        if tr is None: return ('HALT',steps)
-        w,d,nq=tr; tape[pos]=w; pos+=d; q=nq; steps+=1
-        if pos>mx:
-            lo=min(tape); s=''.join(str(tape.get(k,0)) for k in range(lo,pos+1))
-            return ('ARR',steps,s.lstrip('0'),q)
+    tape=dict(enumerate(int(ch) for ch in left)); r=run_to_edge(TT,tape,len(left),1,+1,limit)
+    if r is None: raise SystemExit('limit')
+    if r[0]=='HALT': return ('HALT',r[1])
+    lo=min(tape); s=''.join(str(tape.get(k,0)) for k in range(lo,r[3]+1))
+    return ('ARR',r[1],s.lstrip('0'),r[2])
     raise SystemExit('limit')
 def Xs(a,b): return '2'*a+'1'+'3'*b
 def Ys(a,b): return '2'*a+'1'+'3'*b+'21'
@@ -123,14 +118,15 @@ for p,t in pred.items():
 assert all(ev[p]==pred[p] for p in pred if p in ev) and sum(1 for p in pred if p in ev)>=4*(A-2)
 print('left-record law: new left minima -(4a+1),-(4a+2) at tau(a)+4a^2+11a-4 (+1); -(4a+3),-(4a+4) at tau(a)+18a^2+59a+20 (+1); naive-checked for a<%d (%d records); left extreme at tau(a) is -4a, right extreme 3a+1'%(A-1,sum(1 for p in pred if p in ev)))
 # 6. optional fastsim cross-checks
-fs=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tools','fastsim','fastsim')
+_fs=fs   # library helper (the name `fs` below is the binary path)
+fs=sys.argv[1] if len(sys.argv)>1 else FASTSIM
 if os.path.exists(fs):
     import random
     random.seed(26); bad=0;n=0
     def run(a,b,tail,lim):
         left=[('2',a),('1',1),('3',b)]+([('2',1),('1',1)] if tail else [])
         spec=','.join('%sx%d'%(p,k) for p,k in left)+',0x1'; H=a+1+b+(2 if tail else 0)
-        o=subprocess.run([fs,'-n',str(int(lim)),'--engine','block','--records','1','--tape',spec,'--head',str(H),'--state','B',M],capture_output=True,text=True).stdout
+        o=_fs(fs,M,['-n',int(lim),'--engine','block','--records',1,'--tape',spec,'--head',H,'--state','B'])
         m=re.search(r'right_records: (-?\d+)@(\d+)',o); st=re.search(r'status=(\w+) steps=(\d+)',o)
         return (int(m.group(2)) if m else None),st.group(1),int(st.group(2))
     for b in range(3,151):

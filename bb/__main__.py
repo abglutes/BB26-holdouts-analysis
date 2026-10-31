@@ -8,6 +8,7 @@
   stage NAME N [args]          run one analysis stage (triage, horizon, symlife, zoo, ...)
   add N                        add/replace machine N in data/machines.json from work/NNNNNN/meta.json, rebuild generated/
   cat ...                      pass through to bb/catalogue.py (build, check, next, set, claim, horizon, phalt)
+  lint                         structural checks: machine folders complete, files registered, no dead/old references
   verify [N ...]               run machines/NNNNNN/check.py as listed in data/verify.json (default: all)
 """
 import json, os, subprocess, sys
@@ -79,6 +80,7 @@ def main():
     if c == 'cat':
         sys.argv = ['catalogue'] + rest; import runpy; runpy.run_module('bb.catalogue', run_name='__main__'); return 0
     if c == 'verify': return cmd_verify(rest)
+    if c == 'lint': import bb.lint; return bb.lint.main(rest)
     print(__doc__); return 1
 
 if __name__ == '__main__': sys.exit(main())

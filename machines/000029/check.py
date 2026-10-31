@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-holdout29_proof_check.py  --  machine #29   1RB3RA4LA1LA5LB0LA_2LA1RB---2LA1LB5LA
-Self-contained exact checker for the proof draft in holdout29_PROOF.md.
-   python3 holdout29_proof_check.py [--fastsim PATH]
+check.py  --  machine #29   1RB3RA4LA1LA5LB0LA_2LA1RB---2LA1LB5LA
+Self-contained exact checker for the proof draft in proof.md.
+   python3 check.py [--fastsim PATH]
 Naive one-step stepper = ground truth.  Checks:
   0  entry: blank tape --5 steps--> C(1,0) (head on a new left cell, state A)
   1  setup lemma   C(a,b) -> P(a+1,0,5^b) in a+6 steps               (grid)
@@ -13,21 +13,11 @@ Naive one-step stepper = ground truth.  Checks:
   6  macro orbit vs naive tape at every left arrival up to ~4e6 steps
   7  (--fastsim) exact tape at t_k, k up to 9999 (t ~ 1e12) and the left/right record formulas vs fastsim --records
 """
-import sys, re, subprocess
-from collections import defaultdict
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
 M = '1RB3RA4LA1LA5LB0LA_2LA1RB---2LA1LB5LA'
-def parse(M):
-    T = {}
-    for s, part in enumerate(M.split('_')):
-        for c in range(len(part)//3):
-            e = part[3*c:3*c+3]
-            T[(s, c)] = None if e == '---' else (int(e[0]), 1 if e[1] == 'R' else -1, ord(e[2])-65)
-    return T
-TB = parse(M)
-fails = []
-def check(name, cond, info=''):
-    if not cond: fails.append(name); print('FAIL', name, info)
-    return cond
+TB = table(M)
+CK = Checker(quiet=True); check = CK.check
 
 # ---------------------------------------------------------------- naive primitives
 def run_until(tape, pos, q, stop, limit=10**8):
@@ -41,22 +31,14 @@ def run_until(tape, pos, q, stop, limit=10**8):
         if r is not None: return r
         last = d
     return None
-def dense(tape, lo=0):
-    hi = max([k for k, v in tape.items() if v] + [lo])
-    return ''.join(str(tape[k]) for k in range(lo, hi+1))
-def mk(s, off=0):
-    t = defaultdict(int)
-    for i, c in enumerate(s): t[i+off] = int(c)
-    return t
 
 def C(a, b): return '1'*a + '4' + '5'*b
 def left_arrive(a, b):
     """C(a,b): head state A on the blank cell left of the string (string at cells 1..).  Run to first step onto a cell < 0.
     returns (string starting at the old blank cell 0, state, steps) or ('HALT',n,pos)"""
-    t = mk(C(a, b), 1)
-    def stop(pos, q, n, last, d, tape):
-        if pos < 0: return (dense(tape, 0), 'AB'[q], n)
-    return run_until(t, 0, 0, stop)
+    t = mk(C(a, b), 1); r = run_to_edge(TB, t, 0, 0, -1)
+    if r is None: return None
+    return ('HALT', r[1], r[2]) if r[0] == 'HALT' else (dense(t, 0), 'AB'[r[2]], r[1])
 
 # ---------------------------------------------------------------- the macro system (paper rules)
 def norm(E): return E.rstrip('0')
@@ -197,18 +179,15 @@ while t <= LIM:
 print('6 macro orbit vs naive tape/state/head at %d left arrivals up to t=%d: ok' % (nb, t))
 
 # ---------------------------------------------------------------- 7 fastsim
-if '--fastsim' in sys.argv:
-    FS = sys.argv[sys.argv.index('--fastsim')+1]
+if fs_arg():
+    FS = fs_arg()
     for k in (10, 100, 1000, 3000, 6000, 9999):
         t = (k+1)**3 - 3; a, b = (3*(k-1))//2 + 1, k//2
-        o = subprocess.run([FS, '-n', str(t), '--at', str(t), '--dense', M], capture_output=True, text=True).stdout
-        m1 = re.search(r'at (\d+) state=(\w) pos=(-?\d+)', o); d = re.search(r'dense (-?\d+) (-?\d+) (\S+)', o)
-        good = m1 and m1.group(2) == 'A' and int(m1.group(3)) == -k and d.group(3) == '0' + C(a, b) and int(d.group(1)) == -k
-        check(f'fastsim k={k}', good, (m1 and m1.groups(), d and d.group(3)[:40]))
+        r = parse_at(fs(FS, M, ['-n', t, '--at', t, '--dense']))
+        good = r and r['state'] == 'A' and r['pos'] == -k and r['word'] == '0' + C(a, b) and r['lo'] == -k
+        check(f'fastsim k={k}', good, r and (r['state'], r['pos'], r['word'][:40]))
         print('7 fastsim t=%d (k=%d): tape = 0 1^%d 4 5^%d, head %d, state A  %s' % (t, k, a, b, -k, 'OK' if good else 'BAD'))
-    o = subprocess.run([FS, '-n', '1e13', '-t', '120', '--records', '4000', M], capture_output=True, text=True).stdout
-    L = re.search(r'left_records:(.*)', o).group(1).split(); R = re.search(r'right_records:(.*)', o).group(1).split()
-    lp = [(int(x.split('@')[0]), int(x.split('@')[1])) for x in L]; rp = [(int(x.split('@')[0]), int(x.split('@')[1])) for x in R]
+    lp, rp = parse_records(fs(FS, M, ['-n', '1e13', '-t', 120, '--records', 4000]))
     nL = sum(1 for (p, s) in lp if s == (-p+1)**3 - 3); nR = 0
     for (p, s) in rp:
         k = p
@@ -217,6 +196,4 @@ if '--fastsim' in sys.argv:
     check('left record formula', nL == len(lp) and len(lp) >= 1000, (nL, len(lp)))
     check('right record formula', nR == len(rp) and len(rp) >= 1000, (nR, len(rp)))
     print('7 fastsim records: %d left records t=(k+1)^3-3 and %d right records (quasi-cubic, period 2) all match' % (nL, nR))
-print()
-print('ALL CHECKS PASSED' if not fails else f'{len(fails)} FAILURES: {fails[:10]}')
-sys.exit(1 if fails else 0)
+sys.exit(CK.summary())

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """holdout #24  1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA  --  mechanical check of the macro-rule proof (see HOLDOUT_24_PROOF.md).
-Needs tmsim.py (exact naive simulator) in the same folder.  Notation: configuration = L [state:head-cell] R, strings of symbols.
+Uses bb.proof.Sim (exact naive simulator).  Notation: configuration = L [state:head-cell] R, strings of symbols.
   X(P,a,k,b) = P 5^a 1 (32)^k 3 [B:0] 2^b          Z(P,A,b) = P 5^A 3 [B:2] 2^(b-1)
   Y(Q,c,m,e) = Q 5^c 1 (32)^m 3 [B:2] 2^e           R(P,a,k) = X(P,a,k,0)   (right-edge configuration)
 Rules (T = exact number of steps):
@@ -12,8 +12,8 @@ Rules (T = exact number of steps):
   R4 Y(Q,c,m,e)->Y(Q,c+1,m,e-1)           T=4m+5      e>=1
   R5 Y(Q,c,m,0)->X(Q,c+1,m,0)             T=4m+5
 Orbit: R(1,2j,2j+1) -> R(3,2j+1,2j+1) -> R(532,2j,2j+2) -> R(1,2j+2,2j+3), entered at R(532,0,2) (step 72)."""
-import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tools'))   # tmsim.py lives in tools/
-from tmsim import Sim
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
 S=Sim('1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA')
 X=lambda P,a,k,b:(P+'5'*a+'1'+'32'*k+'3','B','0'+'2'*b)
 Z=lambda P,A,b:(P+'5'*A+'3','B','2'*b)

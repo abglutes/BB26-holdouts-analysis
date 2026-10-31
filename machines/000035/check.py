@@ -2,7 +2,7 @@
 """Checker for holdout #35  1RB2RB1RB3LA0LA---_2LA5RB3RB4LB2LB3RA  (halt cell A5).
 Evidence level: verified-law (exact first-arrival law on a two-parameter family, orbit and closure algebra checked;
 NOT an inductive proof of the pass lemma for all odd b).
-Usage: python3 holdout35_proof_check.py [--fast] [--fastsim=PATH]
+Usage: python3 check.py [--fast] [--fastsim=PATH]
 Notation: F(a,b) = tape 3^a 1 3^b, head in state B on the blank cell immediately right of it (a fresh right record).
 Checks (all exact):
  S0 table facts (halt cell, who writes / reads 5, who enters A);
@@ -14,54 +14,32 @@ Checks (all exact):
  S4 orbit algebra: b_n=2n-5, a_{n+1}=a_n+2^b_n-1 = 4 a_n+3n-11, a_n=(2^(2n-5)-32)/3+14-n, right-record times
         t_{n+1}=t_n+T(a_n,b_n) with t_4=40; compared with fastsim --records and --at --dense (exact tapes);
  S5 closure: odd b -> odd b+2, so the family is closed given S2 for all odd b."""
-import sys, subprocess, re, os
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
 M = "1RB2RB1RB3LA0LA---_2LA5RB3RB4LB2LB3RA"
-def parse(s):
-    T = {}
-    for q, half in enumerate(s.split('_')):
-        for c in range(6):
-            t = half[3*c:3*c+3]
-            T[(q, c)] = None if t == '---' else (int(t[0]), 1 if t[1] == 'R' else -1, 'AB'.index(t[2]))
-    return T
-T = parse(M)
-bad = 0
-def chk(c, msg):
-    global bad
-    if not c: bad += 1; print('FAIL', msg)
+T = table(M)
+C = Checker(quiet=True); chk = C.ok
 def Tpass(a, b):
     num = (14*2**b - 4)*a + 7*4**b + 33*2**b - 6*b - 31
     assert num % 3 == 0
     return num // 3
 def run_to_new_right(a, b, st=1, maxs=10**9):
     """tape 3^a 1 3^b, head on the blank right of it (cell a+b+1), state B; run to the first cell beyond the maximum visited."""
-    tape = {}
-    for i in range(a): tape[i] = 3
-    tape[a] = 1
-    for i in range(a+1, a+1+b): tape[i] = 3
-    pos = a+1+b; mx = pos; n = 0; mn = 0
-    while n < maxs:
-        tr = T[(st, tape.get(pos, 0))]
-        if tr is None: return n, 'HALT', pos, tape, mn
-        w, d, ns = tr; tape[pos] = w; pos += d; st = ns; n += 1
-        mn = min(mn, pos)
-        if pos > mx: return n, st, pos, tape, mn
-    return None
+    tape = mk(Fword(a, b))
+    r = run_to_edge(T, tape, a+1+b, st, +1, maxs)
+    if r is None: return None
+    return (r[1], 'HALT', r[2], tape, 0) if r[0] == 'HALT' else (r[1], r[2], r[3], tape, min(0, r[4]))
 def word(tape):
     nz = [k for k, v in tape.items() if v]
     lo, hi = min(nz), max(nz); return lo, ''.join(str(tape.get(i, 0)) for i in range(lo, hi+1))
 def Fword(a, b): return '3'*a + '1' + '3'*b
 def fs_at(FS, spec, head, state, t):
-    out = subprocess.run([FS, '-n', str(t), '--at', str(t), '--dense', '--tape', spec, '--head', str(head), '--state', state, M],
-                         capture_output=True, text=True).stdout
-    a = re.search(r'at \d+ state=(\w) pos=(-?\d+)', out); d = re.search(r'dense (-?\d+) (-?\d+) (\S+)', out)
-    return (a.group(1), int(a.group(2)), d.group(3)) if a and d else None
+    r = parse_at(fs(FS, M, ['-n', t, '--at', t, '--dense', '--tape', spec, '--head', head, '--state', state]))
+    return (r['state'], r['pos'], r['word']) if r else None
 def main():
     fast = '--fast' in sys.argv
     NAIVE_B = 7 if fast else 9; NAIVE_A = 6 if fast else 10
-    FS = None
-    for x in sys.argv:
-        if x.startswith('--fastsim='): FS = x.split('=', 1)[1]
-    FS = FS or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'fastsim', 'fastsim')
+    FS = fs_arg() or FASTSIM
     have_fs = os.path.exists(FS)
     # ---- S0 table facts
     halts = [(q, c) for (q, c), t in T.items() if t is None]; chk(halts == [(0, 5)], 'unique halt A5')
@@ -135,7 +113,7 @@ def main():
     chk(t[5] == 333 and t[6] == 4386 and t[7] == 67839 and t[11] == 4453209859, 'record times t_5..t_11')
     print('S4 right-record times t_4..t_11 =', [t[n] for n in range(4, 12)])
     if have_fs:
-        out = subprocess.run([FS, '-n', '5e9', '-t', '120', '--records', '14', M], capture_output=True, text=True).stdout
+        out = fs(FS, M, ['-n', '5e9', '-t', 120, '--records', 14])
         m = re.search(r'right_records:\s*(.*)', out)
         got = [int(x) for x in re.findall(r'-?\d+@(\d+)', m.group(1))] if m else []
         # records come at every new right cell; F-arrivals are the right records at the cells where head arrives on F-shapes
@@ -149,5 +127,5 @@ def main():
     # ---- S5 closure
     chk(all(b[n] % 2 == 1 and b[n+1] % 2 == 1 for n in range(4, 399)), 'odd b closed under b->b+2')
     print('S5 closure: b odd -> b+2 odd; the orbit stays in {F(a,b): b odd} IF S2 holds for all odd b')
-    print('RESULT: %d failure(s)' % bad); return bad
-if __name__ == '__main__': sys.exit(1 if main() else 0)
+    return C.summary()
+if __name__ == '__main__': sys.exit(main())

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Holdout #31 checker: 1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA
-Usage: python3 holdout31_proof_check.py [path/to/fastsim] [nmax=33]
+Usage: python3 check.py [path/to/fastsim] [nmax=33]
 Checks (exact, via fastsim; NOT a proof of non-halting):
  0 transition-table lemmas (A rotor 1->3->4->5->1; the only writer of 2; the B-read-2 reduction)
  1 fastsim == naive engine (dense tape, state, position) at 2e6 and 2e7 steps
@@ -9,16 +9,14 @@ Checks (exact, via fastsim; NOT a proof of non-halting):
  4 right records: head on a fresh blank cell; E_m+1 pairs; 2 occurs only at the frontier
  5 usage identities (every transition count, B2 count = 0)
 """
-import subprocess,sys,re
+import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
+from bb.proof import *
 FS=sys.argv[1] if len(sys.argv)>1 else './fastsim'
 NMAX=int(sys.argv[2]) if len(sys.argv)>2 else 33
 M='1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA'
 LT=[3,10,39,70,103,200,317,432,573,876,1341,1988,2953,4170,5939,8814,13625,22086,35773,63022,116959,217372,423139,841934,1708819,3563692,7496627,15830448,33551313,71545044,152714809,326275178,697956415]
-def run(*a):return subprocess.run([FS,*a,M],capture_output=True,text=True).stdout
-bad=0
-def chk(c,msg):
-    global bad
-    if not c: bad+=1;print('FAIL',msg)
+def run(*a):return fs(FS,M,a)
+C=Checker(quiet=True);chk=C.ok
 # 0 table lemmas
 rows=M.split('_');A=rows[0];B=rows[1]
 tA=[A[3*i:3*i+3] for i in range(6)];tB=[B[3*i:3*i+3] for i in range(6)]
@@ -78,5 +76,4 @@ for (m,t),d,a in zip(R,D,ats):
     chk(s[-1]=='0','right record m=%d: fresh blank under head'%m)
     chk(s.count('2')==0,'right record m=%d: no 2 on tape'%m)
 print('right records: %d pairs, frontier cell is fresh blank, no 2 on tape'%pairs)
-print('FAILURES:',bad)
-sys.exit(1 if bad else 0)
+sys.exit(C.summary())

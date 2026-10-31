@@ -2,7 +2,7 @@
 
 **No proof of non-halting.** This note records the verified structure only.
 
-Verified (fastsim, exact integers; `holdout30_proof_check.py`):
+Verified (fastsim, exact integers; `check.py`):
 * L: left record n at `34F_n+22F_{n-1}-9n-22`.
 * R: right record 2m at `t_m+3m`, cell 2m+1 one step later.
 * Family: `F(k)=0 3^k (23)^(k-3) 2 0232` at left records; `F(k)->F(k+1)` in `34F_{k-1}+22F_{k-2}-9` steps (synthetic starts, k=3..33; the checker default runs k<=16).

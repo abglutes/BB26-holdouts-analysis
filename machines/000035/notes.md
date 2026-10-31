@@ -1,7 +1,7 @@
 # Holdout #35 — `1RB2RB1RB3LA0LA---_2LA5RB3RB4LB2LB3RA`
 
 Halt cell: **A5** (state A reading 5). Table: A0=1RB A1=2RB A2=1RB A3=3LA A4=0LA A5=---; B0=2LA B1=5RB B2=3RB B3=4LB B4=2LB B5=3RA.
-Source: line 35 of the holdout list (file line 38 of `2x6_holdouts_excerpt_1-5000_and_77045.txt`).
+Source: line 35 of the holdout list (see `data/lists/holdouts_1-5000_and_77045.txt`).
 Status: **UNDECIDED**. Evidence: **verified-law** (exact two-parameter pass law with closed-form step count, exact orbit and exact right-record times; no inductive proof of the pass law).
 Pipeline v3.2 with fastsim (not rebuilt). Checker: `machines/000035/check.py` (0 failures, ~50 s full, ~35 s `--fast`). Proof note: `machines/000035/proof.md`.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """machine.py N  - stage 0/1 of the pipeline for holdout list line N (one command, one report).
 
-  python3 tools/machine.py N [--budget 1e11] [--secs 60] [--skip-validate]
+  python3 -m bb machine N [--budget 1e11] [--secs 60] [--skip-validate]
 
 Does: locate the machine in the holdout list -> print table, halt cells, who writes the halt symbol -> show the catalogue record if any ->
 build fastsim -> validate fast vs naive at 2e7 steps -> triage run with usage/records/checkpoints -> write work/NNNNNN/{triage.txt,meta.json}

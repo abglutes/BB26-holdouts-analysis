@@ -21,7 +21,8 @@ Checked here (exhaustively for all m <= MMAX, all n, all tags):
       halts, in state B at the cell 4^... i.e. B3 on the tag cell).
   SIM the predicted sequence of visits equals the real run for the first SIMSTEPS steps.
 """
-import sys
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from bb.proof import *
 M = "1RB3RA4LA0RB5RB4LB_2LA1RB4LA---5RB2LA"
 MMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 11
 SIMSTEPS = int(float(sys.argv[2])) if len(sys.argv) > 2 else 3_000_000
@@ -53,11 +54,7 @@ def dump(tape):
     lo = min(tape); hi = max(tape)
     return lo, ''.join(str(tape.get(i, 0)) for i in range(lo, hi + 1))
 
-fails = 0
-def check(cond, msg):
-    global fails
-    if not cond:
-        fails += 1; print("FAIL", msg)
+CK = Checker(quiet=True); check = CK.ok
 
 # P1 / P2 -------------------------------------------------------------------------------
 for j in range(0, 300):
@@ -127,7 +124,7 @@ for m in range(1, MMAX + 1):
             lo, s = dump(tp)
             check(st == 'A' and s == w1(1, m + 1, 0) and pos == lo, f"R3c m={m} t={t} s={s}")
             check(t == 4 * m + 2, f"R3c time m={m} t={t}")
-    print("m =", m, "ok" if not fails else "FAILS", flush=True)
+    print("m =", m, "ok" if not CK.fails else "FAILS", flush=True)
 
 # INV: build the predicted visit sequence and check tag invariant + never p=1 at overflow -----
 idx = {1: 0, 3: 1, 0: 2}
@@ -151,7 +148,7 @@ checked = 0
 first = True
 while t < SIMSTEPS:
     e = TT[st][tape.get(pos, 0)]
-    if e is None: print("REAL RUN HALTED at", t); fails += 1; break
+    if e is None: check(False, f"REAL RUN HALTED at {t}"); break
     w, d, s_ = e; tape[pos] = w
     if pos < lo: lo = pos
     pos += 1 if d == 'R' else -1; st = s_; t += 1
@@ -169,5 +166,4 @@ while t < SIMSTEPS:
         elif p == 3: p, m, n = 1, m + 1, 1
         else: p, m, n = 1, m + 1, 0
 print("visits checked against the real run:", checked, " real steps:", t, "final block m =", m)
-print("RESULT:", "ALL CHECKS PASSED" if not fails else f"{fails} FAILURES")
-sys.exit(1 if fails else 0)
+sys.exit(CK.summary())

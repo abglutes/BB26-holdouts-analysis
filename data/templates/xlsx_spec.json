@@ -176,7 +176,7 @@
   ],
   [
    "Claims",
-   "Per machine: proven / computed / open claims, verbatim from meta.toml."
+   "Per machine: proven / computed / open claims, verbatim from data/machines.json."
   ],
   [
    "CrossCheck_ChatGPT",
