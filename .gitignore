@@ -2,5 +2,6 @@ generated/
 work/
 __pycache__/
 *.pyc
-04_tools_code/fastsim/fastsim
+tools/fastsim/fastsim
+tools/symlife
 bb26_bundle.zip

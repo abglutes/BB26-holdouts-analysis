@@ -1,0 +1,2314 @@
+[
+ {
+  "index": 1,
+  "machine": "1RB3RB0LB4RA3LA4LA_2LA---4RB3RB5LB5RA",
+  "halt_cells": [
+   "B1"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Collatz-like (cryptid candidate)",
+  "zoology_sub": "piecewise-affine return map",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 1,
+  "d_hierarchy": 1,
+  "d_law": 3,
+  "d_arithmetic": 4,
+  "d_chaos": 4,
+  "difficulty_route": "a proof would need the piecewise-affine return map solved: a new number-theoretic result",
+  "difficulty_analogue": "BB(6)/BB(2,5) Collatz-like cryptids (Antihydra, Hydra)",
+  "class": "Collatz-like piecewise-affine return map (chaotic orbit); possible cryptid",
+  "summary": "At nearly every new left-edge record the tape is 3^x 4^e 5^y with the head on a fresh blank in state A. The return map (x,e,y)->(x',e',y') is piecewise affine with period-4 residue structure (x' ~ 9x/4); total length grows a few cells per return while each return costs ~T^2 steps, giving cubic time. Halting configurations of the map lie on arithmetic lines in the (x,y) plane, and the real orbit has so far avoided them for unexplained reasons.",
+  "growth_law": "width ~ 2.38 * t^(1/3), i.e. t ~ 0.074 * width^3 (steady from t=1e3 to 1.7e10)",
+  "ran_steps": 10000000000000.0,
+  "tags": [
+   "return-map",
+   "collatz-like",
+   "cubic",
+   "cryptid-candidate"
+  ],
+  "next_steps": [
+   "Fold the early state-B left-record family into the return map.",
+   "Derive the exact piecewise-affine return map symbolically.",
+   "Iterate the return map fast (C) to ~1e7 returns and test whether the orbit can meet the halting lines.",
+   "A proof either way would need a Collatz-style argument."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 3e10 real steps (tape width 7,404; 2,440 left records).",
+    "Return map (x,e,y)->next left record verified against the real run for the first returns.",
+    "Halting configs of the return map for 1<=x,y<=120, e in {0,1} (162 total) lie on: family A (x odd, x-2y = 2e-1), family B (x = 8y+8e), plus sparse points (1,0,0) (5,0,1) (6,0,0) (24,0,1) (25,0,0) (59,0,2) (85,0,1) (85,0,3) (86,0,0) (111,0,4) and e=1 analogues.",
+    "No linear modular invariant a*x+b*y+c*e mod M (M<=30) separates the real orbit from the halting configs."
+   ],
+   "open": [
+    "Why the orbit avoids the halting lines is unexplained.",
+    "Heuristic: halting lines hold O(1) configs per fixed T, so per-return hit chance ~c/T; summed over returns T~6n this grows like ln n, so a halt cannot be ruled out.",
+    "The state-B left-record family is not folded into the return map."
+   ]
+  },
+  "_dir": "000001",
+  "ran_steps_fmt": "1.00e+13",
+  "difficulty": 7.5,
+  "dlo": 6.0,
+  "dhi": 9.0,
+  "p_resolve": 0.12,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 10000000000000.0,
+    "note": "Run to 1e13 steps (333x), 17,102 left records, B1 unread. Return map: x' = 9x/4 + 4 on the x=0 mod 4 branch (expanding, folded), x+y grows by 1-4 per record. CORRECTION to v1: the 'avoidance of halting lines' is not evidence by itself: a random-orbit model predicts ~0.5-1 line hits up to n=17k, so zero hits is expected; v1's statement that it predicted several was wrong. New decisive test: 250 random synthetic starts (x+y=130): 54 halt, all before step 1e7; the 196 survivors then show 0 halts from 1e7 to 1e10 although a constant per-e-fold hazard (0.13) would predict ~50. So random tapes either halt early or never: the dynamics has a forward-invariant non-halting domain that the real orbit lives in. No modular obstruction found (moduli <200)."
+   }
+  ],
+  "p_halt": 0.014
+ },
+ {
+  "index": 2,
+  "machine": "1RB2LA4RB0LB0RB4RB_2LA5RB3RA0RA3LB---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "undecided",
+  "evidence": "validated-simulation",
+  "zoology": "Bouncer",
+  "zoology_sub": "nested / hierarchical (bouncer plus slow log counter)",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 2,
+  "d_hierarchy": 4,
+  "d_law": 3,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "hierarchical bouncer lemmas (pass lemmas per level, as in #17); simulator already validated",
+  "difficulty_analogue": "BB(2,5) 'bouncer + counter' machines",
+  "class": "Bouncer plus slow logarithmic counter (hierarchical bouncer)",
+  "summary": "Tape at every right record is P . (31)^a . M . (30)^b . 3434310 with P a fixed 50-cell prefix and b = k/2 - 90 exactly. The left region is a counter incremented once per cycle; each doubling of the cycle count consumes 3 pairs of (31) as fuel (2a+|M| = 130). The fuel drained to 0 at k ~ 4.6e6 (~1.6e13 real steps); afterwards the prefix P is consumed more slowly. A collapsed simulator (validated exactly) ran to ~1e16 real steps with no halt.",
+  "growth_law": "k^2/steps -> 4/3 (k = right extent), i.e. steps ~ (3/4)k^2 + O(k); left edge frozen at -6",
+  "ran_steps": 1.05e+16,
+  "tags": [
+   "bouncer",
+   "counter",
+   "collapsed-simulation",
+   "fuel"
+  ],
+  "next_steps": [
+   "Extract the counter-increment rule from the left region and simulate it directly (jump whole carries).",
+   "Reach the prefix-exhaustion event (est. k ~ 1e9-1e13) and see what happens when P runs dry.",
+   "Then prove the invariant inductively (Rocq)."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Collapsed simulator (keeps 40 pairs of the (30) block, charges 6 steps/pair/cycle) reproduces all 13 full-run checkpoints exactly (steps, a, |M|) to 3.87e9 real steps.",
+    "Block sizes 40, 60, 90 agree exactly through k=2.3e7 (~4e14 steps); block size 25 FAILS (too short).",
+    "Collapsed run reached k=1.18e8 (~1.05e16 real steps): no halt, no new left records, B5 never read.",
+    "Fuel (31)^a drained to 0 at k~4.6e6; prefix P starts being modified at k~1e7."
+   ],
+   "open": [
+    "No symbolic proof of the counter-increment rule; extrapolation beyond the checked range is an assumption.",
+    "Behaviour when the 50-cell prefix is exhausted is unknown; the left edge could move.",
+    "Why B5 (needs a 5 read in state B) never occurs is not proved."
+   ]
+  },
+  "_dir": "000002",
+  "ran_steps_fmt": "1.05e+16",
+  "difficulty": 5.5,
+  "dlo": 4.7,
+  "dhi": 6.3,
+  "p_resolve": 0.45,
+  "effort": "4-8 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 200000000000.0,
+    "note": "fastsim reaches only 2.0e11 steps (k=516k, 6 left records): same as the project's notes, no halt. Halt symbol 5 (B5) is strictly local: all 25,916 writes in 2e9 steps live exactly 2 steps, max live 1. Prefix-exhaustion event (k~1e9-1e13) still not reached; a collapsed simulator is needed and was not rebuilt this session."
+   }
+  ],
+  "p_halt": 0.015
+ },
+ {
+  "index": 3,
+  "machine": "1RB2LA0RB1RA5LA3LA_1LA4LA3RA---5LB1LA",
+  "halt_cells": [
+   "B3"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "hierarchical, base-16 digit pairs",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "two-level pump lemma on the base-16 digit pairs",
+  "difficulty_analogue": "shift-overflow counters (Skelet #33-type, mixed digits)",
+  "class": "Exponential-time hierarchical counter (4-state digit pairs, x16 per 4 cells)",
+  "summary": "At the n-th left record the head is on a fresh blank in state A and the whole tape is 0 2^(4n-5) 4. The n-th left record is at step T(n) = (16^n - 1140n + 2304)/20 exactly (n=2..10). The left end is a prefix 1 followed by 2-cell digit pairs (d,f), d in {3,1}, f in {0,1}: each pair is a 4-state digit and the head returns to each level only 4 times per cycle, so 2 cells multiply time by 4. B reads only 0,1,2,4,5; B3 (halt) never reached.",
+  "growth_law": "left edge -n at step T(n) = (16^n - 1140n + 2304)/20; width 4n-3 ~ log2(20 t)",
+  "ran_steps": 54975580934.0,
+  "tags": [
+   "exponential-counter",
+   "closed-form",
+   "hierarchical"
+  ],
+  "next_steps": [
+   "State the level-by-level macro rule for the 4-state digit pairs and prove it by induction on the number of pairs.",
+   "Show by the same induction that B never reads a 3.",
+   "Formalise in Rocq with the skeleton of machine 77045.",
+   "Alternative: FAR DFA with phase/parity states on the left side."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Shape (0 2^(4n-5) 4, state A, right edge 3n-4) and exact T(n) verified for every n=2..10 (last: n=10 at 54,975,580,934 steps).",
+    "Recurrence T(n+1) = 16 T(n) + 855n - 1785 (n>=2).",
+    "Within cycle n=5 the head returns to the leftmost pair 4 times (steps 3165, 15396, 27680, 39970, 52256) and, one level down, 4 times in the first phase (6182, 9250, 12324, 15394).",
+    "Transition use over 3e6 steps: A4 and A5 used 5 times each; B reads only 0,1,2,4,5.",
+    "bb frontier (auto): left extremes 0 (2)^(4n-5) 4 with T(n)=16T(n-1)-2640+855n, exact on only 7 terms; same x16 / slope-855 structure as the verified law T_left(n)=(16^n-1140n+2304)/20. ChatGPT's constant form T(n+4)=16T(n)+855 is not reproduced."
+   ],
+   "open": [
+    "Not shown that the n -> n+1 step holds for all n.",
+    "Not shown that B can never read a 3 (3s are present throughout the tape).",
+    "FAR-style closed set with k-gram window automata (left k=2..7, right k=2..5) FAILS: halting is reachable in all 24 combinations, so the invariant is not a local-window property."
+   ]
+  },
+  "_dir": "000003",
+  "ran_steps_fmt": "5.50e+10",
+  "difficulty": 4.4,
+  "dlo": 3.6,
+  "dhi": 5.2,
+  "p_resolve": 0.67,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 34000000000.0,
+    "note": "This session only reached 3.4e10 (counter engine shares CPU); law still verified to n=10 only. T(11) = 879,609,301,709 not tested. Halt symbol 3 is a long-lived digit (111M writes in 1e9 steps, lifetimes up to 4e8). A4 and A5 used 8 times each."
+   }
+  ],
+  "p_halt": 0.006
+ },
+ {
+  "index": 4,
+  "machine": "1RB5RA5LB2LB---0RB_2LB3LA0RB4RA1LB3RB",
+  "halt_cells": [
+   "A4"
+  ],
+  "status": "undecided",
+  "evidence": "validated-simulation",
+  "zoology": "Bouncer",
+  "zoology_sub": "quadratic, period-9 laws with sqrt-size counter",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "period-9 return map plus a sqrt counter; lemma per sweep",
+  "difficulty_analogue": "bouncers with a slow counter",
+  "class": "Bouncer with a square-root-sized counter (steps ~ k^2, left edge ~ sqrt(k))",
+  "summary": "Tape = left counter region (~(4/3)|lo| cells) followed by a long block of 0s that the head crosses once per cycle; the frontier advances 1 cell per cycle. Left-edge advances come in clusters of three. Exact quasi-polynomial laws (period 9) hold for the right extent K(n) (quadratic, leading 7/9) and step T(n) (quartic, leading 49/81) of the n-th left record, verified for n=4..3247 (6.7e13 real steps).",
+  "growth_law": "steps ~ k^2 (k = right extent); |lo| ~ 1.135 sqrt(k), so |lo|^4 ~ 1.66 t",
+  "ran_steps": 67071000000000.0,
+  "tags": [
+   "bouncer",
+   "counter",
+   "quasi-polynomial",
+   "collapsed-simulation"
+  ],
+  "next_steps": [
+   "Derive the counter rule behind the period-9 laws and prove the invariant inductively (Rocq).",
+   "The laws suggest a deterministic quasi-linear sweep, likely decidable."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Collapsed simulator (60 zeros kept; 2 steps per removed zero per cycle; +rem at left records) matches the full run exactly at all 8 checkpoints to k=64,000 (4.1e9 steps): steps, left edge, left-region length, hash.",
+    "Block sizes 30, 60, 150 agree exactly at k=512,000.",
+    "Closed forms K(n), T(n) verified at all 3,244 left records n=4..3247 (up to 6.7e13 real steps) with exact rational arithmetic.",
+    "A4 (halt cell) never read."
+   ],
+   "open": [
+    "No symbolic proof that the quasi-polynomial laws continue.",
+    "No proof that A never reads a 4 (4s occur in the counter region)."
+   ]
+  },
+  "_dir": "000004",
+  "ran_steps_fmt": "6.71e+13",
+  "difficulty": 4.4,
+  "dlo": 3.6,
+  "dhi": 5.2,
+  "p_resolve": 0.67,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 20900000000000.0,
+    "note": "fastsim alone reached 2.09e13 steps in 200 s (the project reached 6.7e13 with its collapsed simulator), width 4.57M, 2,425 left records, A4 unread. Halt symbol 4 is a long-lived counter digit (up to 136 live)."
+   }
+  ],
+  "p_halt": 0.004
+ },
+ {
+  "index": 5,
+  "machine": "1RB3LA4LA0RA2RB2LA_2LA---2LB1RA5RB2RA",
+  "halt_cells": [
+   "B1"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "Fibonacci-type record times",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "sweep lemma behind the Fibonacci-type record law",
+  "difficulty_analogue": "counters with Fibonacci-type recurrences (same family as #16)",
+  "class": "Exponential-time counter with Fibonacci-type record times (log-width tape)",
+  "summary": "Both edges grow by one cell per record. At the n-th left record the head is in state A on a fresh blank at -n with tape 0·3^n·4^(n-1). Record times obey the second-order recurrence T(n+2)=T(n+1)+T(n)+(linear) and have the exact closed form T(n)=10F(n)+14F(n+1)-9n-12 (F Fibonacci), verified at all 39 records to 3e9 steps. Within a cycle the sub-configurations A> 0 3^j 4^(j+1) 2^(n-1-j) recur with n-independent gaps 11,21,35,59,97,... (g(j+2)=g(j+1)+g(j)+3). The halt cell B1 is never read.",
+  "growth_law": "width ~ 2n, t ~ phi^n (dominant root 1.618): |lo| ~ log_phi t; T(n)=10F(n)+14F(n+1)-9n-12",
+  "ran_steps": 143000000000.0,
+  "tags": [
+   "counter",
+   "fibonacci-recurrence",
+   "verified-law"
+  ],
+  "next_steps": [
+   "Prove the sub-configuration chain (gaps g_j, final times f(n)) by induction on j, then T(n) follows from T(n+1)=T(n)+t1(n)+sum g_j+f(n).",
+   "Prove B never reads 1 inside the chain (needs the 3^j 4^(j+1) 2^m structure); then formalise in Rocq.",
+   "A k-gram FAR certificate does not exist (see notes); try FAR with counting/phase states or a proof by the macro-rule above."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Left-record times T(n)=10F(n)+14F(n+1)-9n-12 and positions -n match all 39 left records (3..~2e9 steps) with exact integer arithmetic.",
+    "Left-record tape is 0 3^n 4^(n-1) (checked up to n=20 directly).",
+    "Sub-configuration chain A> 0 3^j 4^(j+1) 2^(n-1-j): gaps 11,21,35,59,97,159,259,421 and final times 23,37,61,99,161,261,423,685,... identical for every n=4..20 (script m5c).",
+    "B1 (halt cell) never read in 3e10 steps; B0 used 44 times only.",
+    "Run-length accelerated simulator matches the C simulator exactly (records, extent, usage).",
+    "bb frontier (auto): right family 1^2 0^(n-1) 2 5^(n-2) 0 and left family 0 3^n 4^(n-1); arrival times T(n)=T(n-1)+T(n-2)+linear (Fibonacci type), exact on 34/35 terms. Agrees with ChatGPT's independent recurrence t_n=2t_(n-1)-t_(n-3)+9 (same characteristic polynomial); a log-width counter, not a bouncer."
+   ],
+   "open": [
+    "No inductive proof of the chain or of the closed form for T(n).",
+    "No proof that B never reads 1.",
+    "Closed forms for gaps g_j and f(n) are conjectural beyond the verified range (n<=20 for the chain)."
+   ]
+  },
+  "_dir": "000005",
+  "ran_steps_fmt": "1.43e+11",
+  "difficulty": 3.9,
+  "dlo": 3.1,
+  "dhi": 4.7,
+  "p_resolve": 0.77,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 143000000000.0,
+    "note": "Run to 1.43e11 (5x), B1 unread, 47 left and right records. Halt symbol 1 long-lived (lifetimes to 3e8)."
+   }
+  ],
+  "p_halt": 0.004
+ },
+ {
+  "index": 6,
+  "machine": "1RB3RA4LB---2RA4LA_2LA4RB5RB4LB2LB1RA",
+  "halt_cells": [
+   "A3"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Bouncer",
+  "zoology_sub": "counter-driven (base-4-like hierarchy on the right edge)",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 1,
+  "d_hierarchy": 4,
+  "d_law": 3,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "hierarchical lemma on the right edge counter",
+  "difficulty_analogue": "bouncer driven by a hierarchical counter",
+  "class": "Bouncer driven by a hierarchical (base-4-like) counter on the right edge",
+  "summary": "The head sweeps back and forth; the left edge grows ~sqrt(t) (left records come in pairs, with pair-gaps rising by 48 per sweep within a phase), while the right edge grows only like sqrt(log t): right-record gaps form rows (row m has m gaps) [a_m, G_1..G_(m-2), Y_m]. The stable gaps are exactly G_j = 147*2^(2j-1) - 112*2^j + 45 (115, 773, 3853, 17069, ...; 105 of 105 stable gaps match to 1.2e11 steps); a_m ~ 2a_(m-1) - c with period-4 c in {1,11}; Y_m = G_(m-1)+Z_m with Z_(m+4)=16 Z_m+e_m, e_(m+4)=e_m+delta (empirical). Halt cell A3 never read in 1.2e11 steps.",
+  "growth_law": "left edge ~ 0.6 sqrt(t); right edge ~ sqrt(2 log_4 t); right-record gaps G_j ~ 4^j",
+  "ran_steps": 174000000000.0,
+  "tags": [
+   "bouncer",
+   "counter",
+   "verified-law",
+   "quasi-exponential"
+  ],
+  "next_steps": [
+   "Derive and prove the sweep rule (arithmetic left gaps, +48 per sweep) and the carry rule that produces G_j, Y_m by induction.",
+   "Find the exact Y_m, a_m closed forms (period-4 corrections) and test out-of-sample: predicted Z_16 = 1,261,392 (Y_16 ~ 7.9e10+, beyond the 1.2e11 run).",
+   "Build a collapsed/macro simulator to reach rows 20+, then formalise in Rocq."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt and A3 never read in 1.2e11 steps (C simulator); tape width 213k at the end.",
+    "Right records (136 events up to row 16): every stable gap G_j (105 gaps, j up to 13) equals 147*2^(2j-1)-112*2^j+45 exactly (tools/check_rows.py).",
+    "Row starts a_m (m=3..15): 35,61,121,231,451,901,1801,3591,7171,14341,28681,57351,114691 obey a_m=2a_(m-1)-c_m, c_m=1 for m=0,1 mod 4 and 11 for m=2,3 mod 4 (m>=5).",
+    "Row ends Y_m=G_(m-1)+Z_m with Z_m=-6,264,540,-100,-214,4840,9736,-1776,-3570,78716,157532,-28652,-57326 (m=3..15); Z_(m+4)-16Z_m shifts by +660 / -60 per 4 rows (only 2 points per class).",
+    "Left records: gaps alternate 1 and an arithmetic sequence (+48) within phases, first 20000 records.",
+    "bb frontier (auto): left families 0 2^(2n-80) 4^(-n+94) 2 are transient windows (the 4-exponent decreases), degree-2 polynomial times, not an eternal law."
+   ],
+   "open": [
+    "Nothing proven; all laws empirical.",
+    "Y_m, a_m closed forms rest on very few points per residue class.",
+    "No proof that A never reads 3; k-gram FAR (kL,kR<=8) fails: halting reachable in all 49 abstract closures."
+   ]
+  },
+  "_dir": "000006",
+  "ran_steps_fmt": "1.74e+11",
+  "difficulty": 5.3,
+  "dlo": 4.5,
+  "dhi": 6.1,
+  "p_resolve": 0.49,
+  "effort": "4-8 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 174000000000.0,
+    "note": "Run to 1.74e11 (1.5x), A3 unread. Halt symbol 3 is rare and long-lived (8 writes in 2e9 steps, lifetimes up to 4.1e8)."
+   }
+  ],
+  "p_halt": 0.009
+ },
+ {
+  "index": 7,
+  "machine": "1RB3LA---1LA1RA1LA_2LA0RA3LB4RB5LA3RA",
+  "halt_cells": [
+   "A2"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Collatz-like (cryptid candidate)",
+  "zoology_sub": "chaotic right-end tail",
+  "zoology_confidence": "speculative",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 4,
+  "d_arithmetic": 4,
+  "d_chaos": 3,
+  "difficulty_route": "none known: chaotic tail; first find a return map",
+  "difficulty_analogue": "BB(6) 'potential cryptid' (chaotic, unconnected to a known problem)",
+  "class": "Two-sided bouncer with a chaotic right-end tail (Collatz-like / cryptid-style candidate)",
+  "summary": "Tape = a left translated block (144)^a, a 0, a long periodic block (113)^b, and a short irregular word over {1,3} at the right end. Both edges grow ~sqrt(t) (left -24544, right 36597 at 3e9 steps). Left-record gaps rise by ~12 per record with small bounded irregularity (g[i+2]-g[i] in {14,16,24,26}). Right-record gaps come as (1, X_k) with X_k ~ 13.36(k+1) or ~26.7(k+1): the choice follows an irregular 1/2 sequence (not Sturmian; runs of 1s have even lengths), and X_k is NOT a clean linear function of k on either branch (residual +-290 at k~5000). No exact law found. Halt cell A2 never read in 3e9 steps.",
+  "growth_law": "|lo| ~ 0.45 sqrt(t), hi ~ 0.67 sqrt(t) (t=3e9); right gaps ~13.36k or 26.7k, branch irregular",
+  "ran_steps": 228000000000.0,
+  "tags": [
+   "bouncer",
+   "chaotic-tail",
+   "collatz-like-candidate"
+  ],
+  "next_steps": [
+   "Trace one right-gap cycle symbolically: relate the irregular {1,3} tail word to the 1/2 branch sequence (likely a carry/return-map like #1).",
+   "Check whether the branch sequence is a deterministic function of the tail word (derive the return map), then try a bouncer/translated-cycler decider on the left block.",
+   "Run longer (C simulator) to test persistence of 13.36/26.7 constants."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt; A2 never read in 3e9 steps; transition A5, B0, B2, B4, B5 used rarely (<2e4 times).",
+    "Right records come in pairs (gap 1) followed by X_k; X_k/(k+1) in {~13.36, ~26.7} for all k>~1000.",
+    "Doubling sequence has 34% density of 2s, runs of 1s all even length (2..24), runs of 2s 1..10; windows not balanced (not Sturmian).",
+    "Left record gaps: bounded second differences of gap sequence."
+   ],
+   "open": [
+    "Nothing proven; no exact law for X_k.",
+    "The irregular right tail may encode a Collatz-like map; unproven.",
+    "k-gram FAR (kL,kR<=8): halting reachable in all 49 combinations."
+   ]
+  },
+  "_dir": "000007",
+  "ran_steps_fmt": "2.28e+11",
+  "difficulty": 7.8,
+  "dlo": 6.3,
+  "dhi": 9.3,
+  "p_resolve": 0.1,
+  "effort": "research-level, no known route",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 228000000000.0,
+    "note": "Run to 2.28e11 steps (75x), A2 unread; rare transitions still firing at sqrt rate (A5 1.1e5, B5 5.3e4). Halt symbol 2 is local: every one of 14,940 writes lives exactly 4 steps (max live 1), which is a real structural reduction."
+   }
+  ],
+  "p_halt": 0.022
+ },
+ {
+  "index": 8,
+  "machine": "1RB3RB---5LB5LA4RA_2LA4RA0LB4LA3RA0RB",
+  "halt_cells": [
+   "A2"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Bouncer",
+  "zoology_sub": "nested: log-width counter driving a quadratic bouncer",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 0,
+  "difficulty_route": "explain the 13-triple motif and ratio 144, then two-level lemmas",
+  "difficulty_analogue": "nested counter driving a bouncer",
+  "class": "Nested counter: log-width left end driving a quadratic-time right-end bouncer",
+  "summary": "Right edge grows ~sqrt(t) (47,430 at 3e9; 259,803 at 9e10), left edge only logarithmically (-24 at 9e10, 23 left records). Left records come in groups: a base time B_n (second of an adjacent pair) followed by records at ~4B_n, 9B_n, 16B_n (times ~B*k^2), then the next group; bases 140, 18969, 2672902, 383901107, 55266746976 have ratios 135.5, 140.9, 143.64, 143.96 (-> 144). Right-record gaps, grouped in triples (x,y,z), equal 8n + a 13-triple periodic deviation motif [(1,7,19),(1,7,19),(1,7,25),(1,7,19),(1,7,19),(1,7,17),(11,5,9),(7,19,9),(7,19,9),(7,27,9),(7,19,9),(7,19,9),(7,17,39)] with hierarchical glitches and phase slips (first glitch at triple 38), so no single quasi-polynomial fits. Halt cell A2 never read in 9e10 steps.",
+  "growth_law": "right ~ 0.87 sqrt(t); left ~ 5 log_144(t)",
+  "ran_steps": 90000000000.0,
+  "tags": [
+   "nested-counter",
+   "bouncer",
+   "hierarchical",
+   "empirical"
+  ],
+  "next_steps": [
+   "Model the glitch hierarchy of the right-gap deviations (phase slips) and relate them to the left counter.",
+   "Find the exact recurrence of the bases B_n (characteristic root 144; 2-term fits with a constant do not hold).",
+   "Collapsed/macro simulator to push the left counter further; Rocq after rules are exact."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt; A2 never read in 9e10 steps (C simulator).",
+    "Right-record gaps in triples = 8n + deviation; the 13-triple motif repeats exactly for 925 of the 6653 triples checked at 3e9 steps (n>=13), then glitches begin.",
+    "Left records: 23 events to 6.6e10; group bases ratio -> 144; in-group times ~ B*(1,4,9,16) approx (not exact).",
+    "Python accelerated simulator not used."
+   ],
+   "open": [
+    "Nothing proven.",
+    "No exact law for B_n or for the glitch hierarchy.",
+    "k-gram FAR (kL,kR<=8): halting reachable in all 49 closures."
+   ]
+  },
+  "_dir": "000008",
+  "ran_steps_fmt": "9.00e+10",
+  "difficulty": 5.3,
+  "dlo": 4.5,
+  "dhi": 6.1,
+  "p_resolve": 0.49,
+  "effort": "4-8 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 85000000000.0,
+    "note": "Run to 8.5e10. Halt symbol 2 is strictly local: all 250M writes in 2e9 steps live exactly 2 steps (max live 1). The unexplained part (glitch hierarchy of right gaps) is not the halt mechanism."
+   }
+  ],
+  "p_halt": 0.012
+ },
+ {
+  "index": 9,
+  "machine": "1RB2RA3RB0LA0RA---_2LA4LA1LB0LB5RA1RB",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Collatz-like (cryptid candidate)",
+  "zoology_sub": "chaotic history word",
+  "zoology_confidence": "speculative",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 4,
+  "d_arithmetic": 4,
+  "d_chaos": 3,
+  "difficulty_route": "none known: chaotic history word",
+  "difficulty_analogue": "BB(6) 'potential cryptid'",
+  "class": "Two-sided bouncer with a chaotic history word (Collatz-like / cryptid-style candidate)",
+  "summary": "Both edges grow ~sqrt(t) (left -21,490, right 31,650 at 1e9 steps). Left records follow a period-6 gap motif [9,7,1,3,X,Y] where X alternates between the constant 73 and a growing value and Y grows irregularly (57,101 / 175,251 / 73,241 / 417,475 ...). Right records follow a period-4 motif [1,3,X,Y] with baseline gaps 8k and sporadic excess terms of ~80-135k whose positions are irregular. The tape holds a long irregular word over {0,2,3,5} (history-like) then a 1-rich region. No exact law found. Halt cell A5 never read in 1e9 steps. FAR ladder (132 abstractions) fails.",
+  "growth_law": "|lo| ~ 0.68 sqrt(t), hi ~ 1.0 sqrt(t); right gaps ~ 8k plus irregular excess",
+  "ran_steps": 253000000000.0,
+  "tags": [
+   "bouncer",
+   "chaotic",
+   "collatz-like-candidate",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Derive the sweep rule: why baseline gaps are 8k and what generates the sporadic 80-135k excess (likely a counter or return map on the irregular {0,2,3,5} word).",
+   "Check whether the excess positions form a hierarchical (ruler-like) sequence as in #6/#8.",
+   "Push FAR with larger kmax or counting (mod-m) states only after a macro-rule suggests the right invariant."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt; A5 never read in 1e8 steps (halting check) and 1e9 steps (analysis).",
+    "Left record gaps: exact period-6 skeleton [9,7,1,3,X,Y] over the first 20000 records.",
+    "Right record gaps: period-4 skeleton [1,3,X,Y]; X,Y/(k+1) is 8 in ~70% of blocks, otherwise ~9-13 or ~79-135 (irregular).",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/2e5): 132 abstractions tried, all reach A5."
+   ],
+   "open": [
+    "Nothing proven; no exact law for X, Y.",
+    "Irregular excess terms unexplained."
+   ]
+  },
+  "_dir": "000009",
+  "ran_steps_fmt": "2.53e+11",
+  "difficulty": 7.8,
+  "dlo": 6.3,
+  "dhi": 9.3,
+  "p_resolve": 0.1,
+  "effort": "research-level, no known route",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 253000000000.0,
+    "note": "Run to 2.53e11 steps (100x the old horizon), no halt, A5 unread. Halt symbol 5 is long-lived and abundant: 2.68M writes in 2e9 steps, lifetimes up to 6.5e6 steps, up to 210 live 5s at once, so there is no local safety structure."
+   }
+  ],
+  "p_halt": 0.04
+ },
+ {
+  "index": 10,
+  "machine": "1RB0RB5LA4RA3LA2LA_1LB2LA3RB2RA---4RB",
+  "halt_cells": [
+   "B4"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "frozen-left base-4",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "extend the pump grammar to two parameters, then pump lemmas",
+  "difficulty_analogue": "shift-overflow counters (Skelet #26/#15/#33 class)",
+  "class": "Frozen-left base-4 counter, exponential time (right edge ~ log_4 t)",
+  "summary": "Left edge frozen at -1; the right edge grows one cell per record pair. Records come in pairs (U_k, U_k+3) with the exact law U_k = 10*4^k - 8k^2 - 6k - 10 (k=1..16, to 4.3e10 steps; 5 values fitted, 11 out-of-sample checks). Tape at the pair-k records is 1 4 3^k (2) 0..; the head returns to the left end in state A exactly 4^k - 1 times before the k-th pair (k=1..9): a base-4 counter whose digits cycle through {3,5,2} patterns, with a left cell alternating 1/0. Halt cell B4 never read (5e10 steps); B0 used 40 times and B1 27 times only. FAR ladder fails.",
+  "growth_law": "width ~ log_4(t/10); t ~ 10*4^k; U_k = 10*4^k - 8k^2 - 6k - 10",
+  "ran_steps": 93000000000.0,
+  "tags": [
+   "counter",
+   "base-4",
+   "exponential",
+   "verified-law",
+   "far-failed",
+   "counter-grammar"
+  ],
+  "next_steps": [
+   "Extend the grammar learner to two-parameter pumping (runs of 2s and 3s), then replay out-of-sample; then prove the pump lemmas.",
+   "Prove the counter macro-rule: describe left-end configurations 1 d_1..d_m (digits over {3,5,2}) and the increment map with its exact cost (cost depends on trailing digits, not just the carry depth), then derive U_k by summing costs.",
+   "Prove by induction that B never reads 4 (needs the invariant on digit patterns), then formalise in Rocq (same skeleton as 77045)."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "U_k = 10*4^k - 8k^2 - 6k - 10 and V_k = U_k + 3 for all 16 record pairs up to 4.3e10 steps (tools/check_law.py, exact integers).",
+    "Number of left-end visits (head on the leftmost cell, state A) at step U_k is exactly 4^k - 1 for k=1..9.",
+    "Left-end visit words (1 d_1 .. d_m, d_i in {3,5,2}) at the first 2015 visits follow a regular digit-counter pattern.",
+    "B4 never read in 5e10 steps; A is entered ~2e9 times per 1e9 steps; B0/B1 almost unused.",
+    "Counter model (./bb counters 10): block starts S_k = 10*4^k - 4k^2 - 6k - 3 exact for 8 blocks; U_k = S_k - 4k^2 - 7 exactly; event gap = 2p + t(t+1) (t = run of reset digits); growth gaps G(k+1) = G(k) + 8k + 14.",
+    "Pumping grammar (./bb grammar 10): 24 pump families + 4 singletons (units 3->3 +2, 33->33 +4, 22->33 with quadratic cost) learned from 30,031 events replay 34,815 of 3,000,063 events exactly, then stop at a two-parameter carry zone not seen in training; 3,289 rule instances x 13 random tails and 11 growth events re-run on the machine: 0 failures.",
+    "bb frontier (auto): right family 1 4 3^(n-1) 0 with T(n)=5T(n-2)-4T(n-4)-70+24n (characteristic roots +-1, +-2: base 4 per two records), exact on 11-12 terms. Exponential, not the 'quadratic-in-index' recurrence in ChatGPT's repository."
+   ],
+   "open": [
+    "No inductive proof of the counter rule or of the closed form.",
+    "No proof that B never reads 4.",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): all abstractions reach B4."
+   ]
+  },
+  "_dir": "000010",
+  "ran_steps_fmt": "9.30e+10",
+  "difficulty": 3.9,
+  "dlo": 3.1,
+  "dhi": 4.7,
+  "p_resolve": 0.77,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 93000000000.0,
+    "note": "Run to 9.3e10, B4 unread. Halt symbol 4 bounded: 250M writes, max lifetime 708, max 26 live."
+   }
+  ],
+  "p_halt": 0.0035
+ },
+ {
+  "index": 11,
+  "machine": "1RB0RA3RB4LB5RB0LA_2LA3RB1LA4RB2LA---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "frozen-left base-3",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 1,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "pump lemmas; grammar already replays out of sample",
+  "difficulty_analogue": "shift-overflow counters, mixed digits",
+  "class": "Frozen-left base-3 counter, exponential time (right edge ~ 2 log_3 t)",
+  "summary": "Left edge frozen at -1; the n-th right record is at cell n (cells 1..41 to 6e10 steps) and its time obeys the exact law T(n) = 9*3^(n/2) - 7n - 9 (n even), T(n) = 49*3^((n-3)/2) - 7n - 9 (n odd, n>=3): equivalently T(n+2) = 3T(n) + 14n + 4 (auto-detected recurrence). 6 values fitted, 33 out-of-sample checks (n=3..41, last T = 56,950,811,587). Tape at records is 0 0 3^(n-1) 0. The head returns to the left end exactly 3^m + 1 times before each record pair (m=0..8): a base-3 counter written as `1 1 4 d ... 1 2` with digits over {0,1,2}. Halt cell B5 never read (6e10 steps; B0..B4 heavily used). FAR ladder fails.",
+  "growth_law": "width ~ 2 log_3(t/9); T(n+2) = 3T(n) + linear",
+  "ran_steps": 224000000000.0,
+  "tags": [
+   "counter",
+   "base-3",
+   "exponential",
+   "verified-law",
+   "far-failed",
+   "counter-grammar"
+  ],
+  "next_steps": [
+   "Prove the pump lemma (unit 11 -> 10) by induction on k and the closure/completeness of the grammar; see docs/COUNTERS.md and analysis/grammar.json.",
+   "Describe the left-end configurations 1 1 4 w 1 2 (w over {0,1,2} with interleaved marks) and prove the increment macro-rule with exact cost by induction; derive T(n) by summing.",
+   "Prove B never reads 5; formalise in Rocq with the 77045 skeleton (also a base-3 counter)."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "T(n) closed form (tools/check_law.py) matches all right records n=3..41 exactly, to 5.7e10 steps; record cell = n.",
+    "Left-end visit counts at record steps are 0,1,4,4,10,10,28,28,82,82,244,244,730,730,2188,2188,6562,6562 = 3^m + 1 (first 18 records).",
+    "B5 (halt cell) never read in 6e10 steps.",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): every abstraction reaches B5.",
+    "Counter model (./bb counters 11): event gap = 4p + 2 (p = deepest changed cell); growth gaps G(k+1) = 3G(k) - 16k - 20; block starts S_k = 9*3^k - 8k - 12 exact for 11 blocks; T(2j) = S_j - 6j + 3 exactly.",
+    "Pumping grammar (./bb grammar 11): 4 pump families + 1 singleton (unit 11 -> 10, +8 per pump) and growth recurrence G(k+1)=3G(k)-16k-36, learned from 8,870 events (3e5 steps), reproduces all 797,162 events to 3e7 steps with exact step times; 689 rule instances x 13 random tails and 11 growth events re-run on the machine: 0 failures.",
+    "bb frontier (auto): right family 00 3^(n-1) 0, T(n)=3T(n-2)-24+14n exact on 29 terms (agrees with ChatGPT)."
+   ],
+   "open": [
+    "No inductive proof of the counter rule, closed form, or that B never reads 5.",
+    "n=1,2 are outside the closed form (small-case transients).",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3000,30000,300000): 72 abstractions, every closure reaches the halt cell."
+   ]
+  },
+  "_dir": "000011",
+  "ran_steps_fmt": "2.24e+11",
+  "difficulty": 3.5,
+  "dlo": 2.7,
+  "dhi": 4.3,
+  "p_resolve": 0.85,
+  "effort": "about 1 session",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 224000000000.0,
+    "note": "Run to 2.24e11 (4x), B5 unread. Halt symbol 5 bounded (92M writes, max lifetime 122)."
+   }
+  ],
+  "p_halt": 0.002
+ },
+ {
+  "index": 12,
+  "machine": "1RB3RA1LB1RB5RB---_2LA2RB4LA2RB3LA4RB",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "frozen-left binary (3*2^k-type overflow)",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 1,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "pump lemmas; grammar already replays out of sample",
+  "difficulty_analogue": "shift-overflow counters (Skelet #33 class)",
+  "class": "Frozen-left binary counter, exponential time (right edge ~ 2 log_2 t)",
+  "summary": "Left edge frozen at -1; the n-th right record is at cell n and its time obeys the exact law T(n) = 29*2^(n/2) - 11n - 28 (n even), T(n) = 44*2^((n-1)/2) - 11n - 28 (n odd), n>=3 (T(n+2) = 2T(n) + 11n + 6). Fitted on 6 values; it then matched all 53 later records n=3..61 (last T = 47,244,639,557, to 6e10 steps). Record gaps alternate with x -> 2x + 11 in each parity class. Tape at records is 3 1 2^(n-2) 0. The head returns to the left end (state A) exactly 3*2^m + 1 times at the records (m=2..9 checked): a binary counter with digit pairs 13/14 and a left cell alternating 3/1. Halt cell A5 never read; A4 and B5 are used equally often (2^24 - 1 each by 1e9 steps), counting carries. FAR ladder fails.",
+  "growth_law": "width ~ 2 log_2(t/29); T(n+2) = 2T(n) + linear",
+  "ran_steps": 160000000000.0,
+  "tags": [
+   "counter",
+   "base-2",
+   "exponential",
+   "verified-law",
+   "far-failed",
+   "counter-grammar"
+  ],
+  "next_steps": [
+   "Prove the pump lemma (unit 13 -> 14) by induction on k and the closure/completeness of the grammar on the event-word language; see docs/COUNTERS.md and analysis/grammar.json.",
+   "State the increment rule on left-end words (3 4 1 3 ... / 1 3 1 3 ... digits 3/4) with exact cost and prove it by induction; derive T(n) by summing.",
+   "Prove A never reads 5 (A5 is paired with B5 carries); formalise in Rocq with the 77045 skeleton."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "T(n) closed form (tools/check_law.py) matches all right records n=3..61 exactly, to 4.7e10 steps; record n is at cell n.",
+    "Left-end visit counts at records: 0,2,7,7,13,13,25,25,49,49,97,97,...,6145 (= 3*2^m + 1 for m>=2).",
+    "A4 and B5 are used equally often (992,419,499 vs 992,419,498 at 6e10 steps), A5 never.",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): every abstraction reaches A5.",
+    "Counter model (./bb counters 12, tools/model_check.py): left-end words are a mixed-radix counter (binary digits {4,3}, ternary top {2,4,3}); exact event cost 16+4c / 12+4m / 28*2^m+4m+4; block starts S(m) = 58*2^m - 43 - 20m; record n=2m+2 at S(m) - 2m - 7. Verified on 196,605 events (counter semantics, zero violations).",
+    "Pumping grammar (./bb grammar 12): 2 pump families + 1 singleton (unit 13 -> 14, +4 steps per pump) and a growth recurrence G(k+1)=2G(k)-4k-4, learned from 9,281 events (3e5 steps), reproduces all 786,432 events to 3e7 steps with exact step times; 351 rule instances x 13 random tails and 11 growth events re-run on the machine: 0 failures.",
+    "bb frontier (auto): right family 3 1 2^(n-1) 0, T(n)=2T(n-2)-16+11n exact on 45 terms (agrees with ChatGPT)."
+   ],
+   "open": [
+    "No inductive proof of the counter rule, closed form, or that A never reads 5.",
+    "n=1,2 are outside the closed form (small-case transients)."
+   ]
+  },
+  "_dir": "000012",
+  "ran_steps_fmt": "1.60e+11",
+  "difficulty": 3.5,
+  "dlo": 2.7,
+  "dhi": 4.3,
+  "p_resolve": 0.85,
+  "effort": "about 1 session",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 160000000000.0,
+    "note": "Run to 1.60e11 (2.7x), A5 unread. Halt symbol 5 bounded (16.8M writes, max lifetime 96)."
+   }
+  ],
+  "p_halt": 0.0018
+ },
+ {
+  "index": 13,
+  "machine": "1RB3RB5RA1LA2LA4RA_2LA5LB4RB---3RA4RA",
+  "halt_cells": [
+   "B3"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Bouncer",
+  "zoology_sub": "quadratic with 2-adic (ruler) correction",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 2,
+  "d_arithmetic": 3,
+  "d_chaos": 0,
+  "difficulty_route": "2-adic invariant for the ruler/popcount correction",
+  "difficulty_analogue": "Skelet #17-like Gray-code/overflow structure (loose analogy)",
+  "class": "Quadratic bouncer with a 2-adic (ruler-function) correction; slow left counter",
+  "summary": "Right edge grows ~sqrt(t) (223,647 cells at 5e10 steps), left edge almost frozen (-6, last left record at step 1,328). Right-record gaps after record 42 follow an exact generator: gap[42+8k+r] = A_r + 16(k-1) + 2*v2(k)*[r=1] for k>=1 (A = 19,27,23,27,27,33,31,35; first block 1,3,7,11,11,17,15,19), where v2 is the 2-adic valuation. Hence record times are quadratic plus a popcount term: T(42+8K) = T(42) + 84 + 222(K-1) + 64(K-1)(K-2) + 2((K-1) - popcount(K-1)). Verified on all 223,604 gaps and 27,950 block boundaries to 5e10 steps (the generator was fitted on the first ~20,000). A4 and B2 account for ~99.99% of steps; halt cell B3 never read. FAR ladder fails.",
+  "growth_law": "right edge ~ sqrt(t) (t ~ n^2), gaps ~ 8k+...; correction 2*v2(k) (ruler function)",
+  "ran_steps": 2.14e+17,
+  "tags": [
+   "bouncer",
+   "quadratic",
+   "2-adic",
+   "popcount",
+   "verified-law",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Explain the 2-adic term: a binary counter of block index sits in the tape; prove the block rule (gap += 16 per block, +2*v2(k) at one position) by induction.",
+   "Understand the left side: left records at 7,10,11,1324,1327,1328 (segment lengths 2, 6, 34, then >223,000 gaps): find the rule giving the next left record (no left record up to 5e10 steps).",
+   "Prove B never reads 3; formalise in Rocq; try FAR with parity/counting states once the counter layout is known."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Right-record gap generator (tools/check_law.py) matches all 223,604 gaps after record 42 up to 5e10 steps, exact integers; block-boundary closed form with popcount matches 27,950 boundaries.",
+    "Left records only at steps 7, 10, 11, 1324, 1327, 1328 (left edge -6); none in the next 5e10 steps.",
+    "Transition usage at 1e9 steps: A4 and B2 ~5e8 each; A0 8, B1 6, B4 2, B5 2 times (rare transitions mark segment events).",
+    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): every abstraction reaches B3."
+   ],
+   "open": [
+    "Nothing proven; why the generator holds (counter mechanism) is not derived.",
+    "Rule for next left record unknown.",
+    "Generator verified only after record 42; earlier segments (lengths 2, 6, 34) are different."
+   ]
+  },
+  "_dir": "000013",
+  "ran_steps_fmt": "2.14e+17",
+  "difficulty": 4.8,
+  "dlo": 4.0,
+  "dhi": 5.6,
+  "p_resolve": 0.59,
+  "effort": "4-8 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 2.14e+17,
+    "note": "Run to 2.14e17 steps (4 million times the old horizon; 1e13 took 0.7 s), no halt, B3 unread, still exactly 6 left records (left edge -6 since step 1,328) and width 4.6e8 (exponent 0.500). Rare transitions have not fired since the start: A0=8, B1=6, B4=2, B5=2 are the same at 1e15, 1e17 and 2e17. Tower fingerprint cannot be excluded by simulation (a #28-style second level could sit at astronomical size) but the machine is in a steady regime."
+   }
+  ],
+  "p_halt": 0.006
+ },
+ {
+  "index": 14,
+  "machine": "1RB3LA1RA1LA0LA0LA_2LA5LB4RB2RB---0RB",
+  "halt_cells": [
+   "B4"
+  ],
+  "status": "proven-halting",
+  "evidence": "proven",
+  "zoology": "Collatz-like (cryptid candidate)",
+  "zoology_sub": "HALTS at step 4,192,172,638: two-sided bouncer with two periodic zones plus an irregular right word (former cryptid candidate; no law was ever found)",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 0,
+  "d_hierarchy": 0,
+  "d_law": 0,
+  "d_arithmetic": 0,
+  "d_chaos": 0,
+  "difficulty_route": "done: the machine halts; the halt (observed by three independent engines) is a complete proof, no lemma needed",
+  "difficulty_analogue": "none needed; calibration point for lawless machines checked to only ~1e9 steps (cf. #9, #21, #25, #7)",
+  "class": "Two-sided bouncer with a chaotic right tail; HALTS at step 4,192,172,638 when state B reads a 4 (B4)",
+  "summary": "Resolved 2026-10-28: the machine HALTS. At step 4,192,172,638 state B reads a 4 at cell 714 and the table has no rule there. The catalogue's earlier horizon was 1e9 steps (3e9 in the zoology run), so the halt lay about 1.4x beyond the longest run. Three independent engines agree on step, state, symbol, head position and extents: fastsim (accelerated), fastsim --naive (one cell per step) and a separate C simulator (embedded in machines/000014/check.py); a pure-Python simulator agrees with the C one for the first 2e6 steps. Final tape width 57,617 (-56,737..+879), 56,737 left records, 879 right records, width exponent 0.489. Halting event: the symbol 4 is written only by B2 (4RB). B2 followed by B1 (5LB) steps back onto the freshly written 4: that needs state B to read a 2 with a 1 immediately to its right. Over the 4.19e9 steps B read 2 about 465 million times with right neighbour 3 (232,428,166), 5 (232,905,040), 2 (67,205) or 0 (7,724) and never 1 or 4 until the final occurrence. In the last two steps B reads a 2 at cell 714 (written one step earlier; the cell held 0 since step 4,178,013,791), writes 4 and moves right onto a 1 at cell 715 that had been on the tape since step 4,178,013,744 (14.2 million steps before the halt); B1 writes 5 and moves left back onto the new 4: halt. No law, return map or reason for the timing was found; the halt is an observation, and the proof is the run itself.",
+  "growth_law": "|lo| ~ 0.88 sqrt(t) up to the halt (left edge -56,737 at 4.19e9), right edge 879; halts at step 4,192,172,638",
+  "ran_steps": 4192172638.0,
+  "tags": [
+   "halts",
+   "resolved-by-simulation",
+   "bouncer",
+   "chaotic-tail",
+   "was-cryptid-candidate",
+   "fastsim"
+  ],
+  "next_steps": [
+   "None needed for the decision: #14 is decided (halting).",
+   "Optional: explain why the context 'B reads 2 with a 1 on its right' first occurs at 4.19e9 (compare right-word evolution over the last 1e8 steps with --records and --at --dense); a halting machine with no law is a calibration case for the other lawless machines #9, #21, #25, #7.",
+   "Optional: BB(2,6) halt-time bookkeeping: record 4,192,172,638 steps as this machine's halting time in any list of long-running halters."
+  ],
+  "claims": {
+   "proven": [
+    "HALTS: deterministic run from the blank tape reaches state B reading 4 (halt cell B4) after exactly 4,192,172,638 steps (final head 714, extents -56,737..+879). A halt observed by exact simulation is a complete proof. Reproduced by fastsim, fastsim --naive, an independent C simulator and (first 2e6 steps) a pure-Python simulator. See holdout14_PROOF.md and holdout14_proof_check.py."
+   ],
+   "computed": [
+    "fastsim (6 s) and fastsim --naive (27 s): status=halt steps=4192172638 halt_read=B4, state B, cur 4, pos 714, min -56737, max 879, left_records 56737, right_records 879, width_exponent 0.489; usage tables identical to the C simulator (A0 349,203,566; A1 815,413,232; A2 466,182,653; A3 233,025,871; A4 465,383,533; A5 77,356; B0 349,203,565; B1 232,982,405; B2 465,408,136; B3 582,387,281; B5 232,905,040; B4 not executed).",
+    "B2 reads by right neighbour 0..5 over the whole run: 7,724 / 1 / 67,205 / 232,428,166 / 0 / 232,905,040 (the single '1' is the halting occurrence); by left neighbour 0..5: 232,434,555 / 116,417,961 / 116,486,539 / 0 / 69,081 / 0.",
+    "Last steps (cell=symbol@step last written): at step 4,192,172,636 state B stands on cell 714 holding 2 (written at step 635) with cell 715 = 1 (written at step 4,178,013,744, 14.2M steps earlier); step 637: B2 writes 4 at 714, moves right; step 638: B1 (5LB) writes 5 at 715, moves left; B reads the 4 at 714: halt. Window 706..722 at the halt = 2 4 4 1 4 0 4 1 4 5 | 1 1 3 3 3 0 2; the last right record (cell 879) was at step 4,125,410,793.",
+    "Symbol 4: single writer B2; up to 8,503 live 4s at once, lifetimes to 1e9 (symlife.c); symbol-4 lifetimes cannot be bounded, so no local safety structure existed.",
+    "Earlier project evidence: no halt in 1e8 (halting check) / 1e9 (analysis) / 3e9 (zoology) steps; FAR ladders (k<=6 and k<=9, 500 abstractions) fail, consistent with the machine halting."
+   ],
+   "open": [
+    "No law for the left gaps X_k or the right word was ever found, so the timing of the halt (4.19e9) is unexplained and unpredicted; the halt was found by a plain horizon extension, not by theory.",
+    "Not machine-checked (Rocq/Lean): the proof is the simulation itself, which three independent engines reproduce."
+   ]
+  },
+  "_dir": "000014",
+  "ran_steps_fmt": "4.19e+09",
+  "difficulty": 1.0,
+  "dlo": 0.6,
+  "dhi": 1.4,
+  "p_resolve": 1.0,
+  "effort": "done (halts; proof is the run itself)",
+  "p_halt": 1.0
+ },
+ {
+  "index": 15,
+  "machine": "1RB3LB1RA4LA---0LB_2LA5RB0RA5LA2RA1RB",
+  "halt_cells": [
+   "A4"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Sporadic / unclassified",
+  "zoology_sub": "bouncer-like with bounded quasi-periodic correction",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 2,
+  "d_hierarchy": 2,
+  "d_law": 3,
+  "d_arithmetic": 4,
+  "d_chaos": 2,
+  "difficulty_route": "explain the bounded residue R_k (hidden counter?) then lemmas",
+  "difficulty_analogue": "BB(2,5) 'spaghetti' / unexplained machines (loose analogy)",
+  "class": "Two-sided bouncer: exact right-gap pattern (9,1,Y_k,1) with Y_k=36k+R_k, R_k bounded quasi-periodic; left side a sawtooth",
+  "summary": "Both edges grow ~sqrt(t) (left -22,364, right +29,813, width 52,177 at 1e9 steps); halt cell A4 never read in 1e9 steps. Right records: for 10,000 consecutive pairs the gaps follow exactly (9,1,Y_k,1) with every odd-position gap equal to 1; Y_k = 36k + R_k where R_k is bounded (about -23..165) and partly periodic (R_{k+32}=R_k for 54% of k, R_{k+64}=R_k for 60%), with no global period found in k=11..2816. Left records: a 1 at every even position and X_k at odd positions forming a sawtooth with resets to 33/41/49/65 and envelope slope about 24-25 per record. No exact law, so no simulator acceleration and no proof. FAR ladders (suffix+window, k<=6 and k<=9, 234 abstractions) all fail: every closure reaches A4.",
+  "growth_law": "square-root width (quadratic-time bouncer-like); width exponent 0.5; both edges grow",
+  "ran_steps": 171000000000.0,
+  "tags": [
+   "bouncer",
+   "quasi-periodic",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Explain R_k: look for a hidden counter (2-adic or two-frequency) driving the 32/64 near-periodicity; trace one sweep symbolically.",
+   "Derive the left sawtooth reset rule (33/41/49/65) from the right-hand R_k state.",
+   "Only after a macro-rule exists: FAR with counting states, or a Rocq proof.",
+   "Do not retry k-window closures (docs/SAFETY_CLOSURE_15_18.md): prove the block lemmas / count relations instead."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 1e8 steps (halting check) nor 1e9 steps (analysis); A4 never read.",
+    "FAR ladders: k<=6 samples 3e3/3e4/3e5 (72 abstractions) and k<=9 samples 3e4/3e5 (162 abstractions): every closure reaches A4.",
+    "Right gaps: (9,1,Y_k,1) holds for 10,000 pairs; Y_k=36k+R_k, R_k in about [-23,165]; no global periodicity in 11..2816.",
+    "Symbol tracker: symbol 4 has the single writer A3, lifetime exactly 1 (overwritten two transitions later), at most 1 live cell, 13.9M writes in 5e8 steps. In the real run A3 always has 0 on its left and 2 on its right (6e6 steps).",
+    "k-window closure (docs/SAFETY_CLOSURE_15_18.md): the predicate 'A3 has 0 on its left' is not inductive for any k<=8 (leaks grow with k; the grow-mode closure reaches A4)."
+   ],
+   "open": [
+    "Nothing proven; no exact law for R_k or the left sawtooth resets.",
+    "Whether R_k is driven by a counter or a Collatz-like map is unknown."
+   ]
+  },
+  "_dir": "000015",
+  "ran_steps_fmt": "1.71e+11",
+  "difficulty": 6.8,
+  "dlo": 6.0,
+  "dhi": 7.6,
+  "p_resolve": 0.25,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 171000000000.0,
+    "note": "Run to 1.71e11 (170x), A4 unread. Tracked symbol 4: 55.6M writes in 2e9 steps, every one lives exactly 2 steps, max live 1: local."
+   }
+  ],
+  "p_halt": 0.008
+ },
+ {
+  "index": 16,
+  "machine": "1RB0RA0LB4LA4LB4LA_2LA---3LA2RB5RB4RB",
+  "halt_cells": [
+   "B1"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Counter",
+  "zoology_sub": "Pell-type recurrence, tiny tape (log width)",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 2,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "derive the sweep macro-rule as for #17, then an invariant excluding the B1 read",
+  "difficulty_analogue": "small-tape counters (like #17)",
+  "class": "Log-width nested counter (Pell-type): tiny tape, right records on an exact order-2 recurrence",
+  "summary": "Tape stays tiny: -27..26 after 6e10 steps (width ~ 2*log_2.414(t)). At every right record the tape is exactly 1 5^a 2^b 0 with the head in state B at the right end. Right-record times satisfy T(n+2)=2T(n+1)+T(n)+d(n) with d(n+2)-d(n)=-12 (verified over records 3..26, i.e. 22 records, the last five predicted before being simulated; records 22-26 come from a 6e10-step C run). Left records interleave 21-100s of steps after right ones and follow the same root 1+sqrt2 with a sign-alternating part. The only halt cell is B1, a state-B read of a 1; the unique 1 sits at the left edge and is created and erased by sweeps, but I have no invariant showing B never meets it. Run-length acceleration gives no compression (macro steps ~ steps). FAR ladders (suffix+window, k<=6: 72, k<=9: 188 abstractions) all fail: every closure reaches B1.",
+  "growth_law": "width ~ 2 log_{1+sqrt2}(t); right record times T(n+2)=2T(n+1)+T(n)+d(n), d(n+2)-d(n)=-12",
+  "ran_steps": 286000000000.0,
+  "tags": [
+   "counter",
+   "log-width",
+   "pell-recurrence",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Find the sweep macro-rule: the tape at left->right turnarounds is a short word over {0..5}; derive the return map on (a,b) of 1 5^a 2^b 0 and prove it closes.",
+   "Prove the invariant that a state-B read of 1 never happens (candidate: the 1 is only ever exposed with A to its right).",
+   "Then port to Rocq."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 1e8 steps (halting check) nor 6e10 steps (C simulator); B1 never read.",
+    "Right records 1..26: tape is 1 5^a 2^b 0 at each; T(n+2)-2T(n+1)-T(n)=d(n) with d(n+2)-d(n)=-12 for n>=2 (22 consecutive checks).",
+    "FAR: k<=6 samples 3e3/3e4/3e5 (72) and k<=9 samples 3e4/3e5 (188): all HALT-REACHABLE.",
+    "Run-length accelerated simulation does not compress this machine."
+   ],
+   "open": [
+    "No proof. The recurrence is empirical (26 records), not derived from the transition rules.",
+    "No macro-rule for the sweep, so no invariant excluding the B1 read."
+   ]
+  },
+  "_dir": "000016",
+  "ran_steps_fmt": "2.86e+11",
+  "difficulty": 4.2,
+  "dlo": 3.4,
+  "dhi": 5.0,
+  "p_resolve": 0.71,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 286000000000.0,
+    "note": "Run to 2.86e11 steps (5x). Pell recurrence T(n+2)=2T(n+1)+T(n)+d(n) now holds for 24 consecutive checks (records 1..28) with d(n+2)-d(n) = -12 exactly (two more records predicted before simulation). B1 never read. The halt symbol 1 is persistent (47 writes in 1e9 steps, lifetimes doubling up to 3.3e8), so safety still needs an invariant."
+   }
+  ],
+  "p_halt": 0.012
+ },
+ {
+  "index": 17,
+  "machine": "1RB3RA4LA0RB5RB4LB_2LA1RB4LA---5RB2LA",
+  "halt_cells": [
+   "B3"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Counter",
+  "zoology_sub": "two-mode binary counter with mod-3 tag",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 2,
+  "d_law": 0,
+  "d_arithmetic": 1,
+  "d_chaos": 0,
+  "difficulty_route": "done (paper proof); remaining work is Rocq formalisation",
+  "difficulty_analogue": "simple binary counter with tag; far easier than Skelet #17",
+  "class": "Two-mode binary counter (tag cycling 1,3,0): decided non-halting by a paper proof",
+  "summary": "Tape at each left-end visit is a tag cell p in {1,3,0} then a bit word p b1 4 b2 4 ... bm (4=1, 2=0, LSB first). Each visit increments n in 4c+2 steps (c trailing ones) and cycles the tag 1->3->0->1. At overflow with tag 3 the word grows to m+1 bits in 4m+3 steps (new n=1); at overflow with tag 0 a second counter (mode 2, 4c+4 per increment) counts the shifted word through all 2^m values and produces the m+1-bit word with n=0. The only halting path is an overflow with tag 1 (B reads the 3 just written on the tag cell). Invariant idx(p) = n - [m even] mod 3 shows overflow only occurs with tag 3 (m odd) or tag 0 (m even). Paper proof in proofs/PROOF.md; verified mechanically by proofs/verify_counter.py (all lemmas for m<=11, 3.1M visits vs the real run, 3e7 steps). FAR failed (k<=9) because the counter needs unbounded counting.",
+  "growth_law": "width logarithmic in t; left record times T(n+1)=4T(n)+quasi-polynomial; block m has 2^m visits",
+  "ran_steps": 1000000000.0,
+  "tags": [
+   "counter",
+   "binary-counter",
+   "log-width",
+   "far-failed",
+   "paper-proof"
+  ],
+  "next_steps": [
+   "Formalise the lemmas P1, P2, R1, R2, R3 and the tag invariant in Rocq.",
+   "Have the paper proof independently reviewed (earlier reviewers found holes in other drafts).",
+   "Reuse the pass-lemma style (5-block return in pairs) on other counter holdouts, e.g. #16."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts: two-mode binary counter; see proofs/PROOF.md (paper proof) and proofs/verify_counter.py (mechanical checks). Not machine-checked in Rocq."
+   ],
+   "computed": [
+    "No halt in 1e8 steps (halting check) nor 1e9 steps.",
+    "FAR ladders k<=6 (72) and k<=9 (162 abstractions): all fail, every closure reaches B3.",
+    "verify_counter.py: P1,P2 (j,i<300), R1, R2, R3a-c exhaustive for m<=11; p=1 overflow halts; 3.1M predicted visits equal the real run over 3e7 steps (m up to 21).",
+    "bb frontier (auto): right family 0 5^(4n/3-5/3) 0 every third record, T(n)=4T(n-3)-40+21n; left family 0 (24)^(2n-1) 2, T(n)=4T(n-1)-42+51n (consistent with the binary-counter structure proved in proofs/PROOF.md)."
+   ],
+   "open": [
+    "The proof is on paper; not formalised in Rocq and not independently reviewed.",
+    "Step count of the tag-0 overflow (2^{m+3}+4m-6) is empirical; not needed for the proof."
+   ]
+  },
+  "_dir": "000017",
+  "ran_steps_fmt": "1.00e+09",
+  "difficulty": 2.8,
+  "dlo": 2.4,
+  "dhi": 3.2,
+  "p_resolve": 1.0,
+  "effort": "done (formalisation only)",
+  "p_halt": 0.00055
+ },
+ {
+  "index": 18,
+  "machine": "1RB0RB3LB5RA1LB---_2LA3RB3LA4LB0RB2RA",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Bouncer",
+  "zoology_sub": "nested self-similar words 3^(2^a) 2 4^(2^(a-1)), quadratic time",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 2,
+  "d_hierarchy": 4,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 0,
+  "difficulty_route": "marker lemma needs an invariant on a self-similar word with ruler-like gaps",
+  "difficulty_analogue": "BB(2,5) 'possibly fractal' machine / nested bouncers (loose analogy)",
+  "class": "Nested self-similar bouncer: left words are tilings of 3^(2^a) 2 4^(2^(a-1)) blocks; sqrt-width, ruler-like record gaps",
+  "summary": "Width 28,672 at 1e9 steps (left -12,287, right +16,385, both ~sqrt t). Tape alphabet seen: 0,2,3,4 (5 only as a transient marker). At left record 2^k the whole word is 3^(2^(k+1)) 2 4^(2^k), and later words split it recursively (e.g. 3^8 2 4^4 -> 3^2 2 4 | 3^5 2 4^4); left record gaps are 17 at even index and, at odd index, 45 plus a term growing about x4 per level of the ruler function of (index+1) with a second correction when the index is not a power of two; the right edge records at every cell with big gaps at indices 18,34,66,130,... Only one cell 5 ever exists (checked 3e6 steps): A3=5RA writes it and the next two steps (A2/A4 moving left in B, then B5=2RA) erase it, provided the cell right of an A3 head is 2 or 4. Halting would need A reading 3 with right neighbour 0,1,3 or 5. No proof. FAR ladders (k<=9, 234 abstractions) fail.",
+  "growth_law": "both edges ~ sqrt(t) (width exponent 0.496); left record gaps ruler-like",
+  "ran_steps": 168000000000.0,
+  "tags": [
+   "bouncer",
+   "nested",
+   "self-similar",
+   "ruler-gaps",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Prove the marker lemma: whenever A reads 3, the cell to its right is 2 or 4 (needs an invariant on the self-similar word).",
+   "Derive the recursive split rule of X_a = 3^(2^a) 2 4^(2^(a-1)) and the two-parameter gap function.",
+   "Then a Rocq proof of the nested induction.",
+   "Do not retry k-window closures (docs/SAFETY_CLOSURE_15_18.md): prove the block lemmas / count relations instead."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 1e8 steps (halting check) nor 1e9 steps; A5 never read.",
+    "FAR: k<=6 (72) and k<=9 (162 abstractions) all HALT-REACHABLE.",
+    "Only one 5 on the tape at any time in 3e6 steps; always erased 2 steps after being written.",
+    "Left record gaps: 17 at even index; odd index 45 + level-dependent term (verified on 2,048 events).",
+    "Symbol tracker: symbol 5 has the single writer A3, lifetime exactly 1, at most 1 live cell; symbol 4 has the single writer B3. In the real run A3 sees right neighbour 2 and 4 equally often (38,645 each in 6e6 steps) and left neighbour 0 or 2.",
+    "bb frontier (auto): left family 0 3^(2n) 2 4^n (no exact time law found).",
+    "k-window closure (docs/SAFETY_CLOSURE_15_18.md): the invariant 'A3 has 2 or 4 on its right' is not inductive for k<=10; leaks are stable in the seed length and grow with k (language not k-local)."
+   ],
+   "open": [
+    "No proof; the marker lemma is observed, not proved.",
+    "No closed form for the odd-index left gaps or the right-record structure."
+   ]
+  },
+  "_dir": "000018",
+  "ran_steps_fmt": "1.68e+11",
+  "difficulty": 6.0,
+  "dlo": 5.2,
+  "dhi": 6.8,
+  "p_resolve": 0.38,
+  "effort": "8-20 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 168000000000.0,
+    "note": "Run to 1.68e11 (170x), A5 unread. Tracked symbol 5: 7.2M writes, every one lives exactly 2 steps, max live 1: local."
+   }
+  ],
+  "p_halt": 0.008
+ },
+ {
+  "index": 19,
+  "machine": "1RB3RB4LB0RB1RA---_2LA5LB3LA2RB3LB4RA",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "nested: 13-state prefix transducer around an inner mod-3-tag binary counter",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 1,
+  "d_arithmetic": 3,
+  "d_chaos": 0,
+  "difficulty_route": "conversion / counter / overflow lemmas as in #17, then a mod-4 invariant closing the 13-cycle",
+  "difficulty_analogue": "shift-overflow counters with a reset phase (Skelet #26/#15 class), simpler than Skelet #17",
+  "class": "Nested counter: a 13-state prefix transducer (period 13, n += 20) around an inner mod-3-tag binary counter; log-width, exponential time",
+  "summary": "Tape stays tiny (-23..42 at 7e10 steps). Each right-edge record is a configuration P 2^n 0 (P a word of <=5 cells, head on the blank, state B). The return map to the next record is exact: it depends only on (P, n mod 4) and takes 2^((n+k)/2)+c steps. From record 4 the orbit is periodic in P with period 13 records while n grows by 20 per period (time exponent +10): 1(5) 3240(5) 02410(5) 0240(7) 12413(7) 1243(9) 121(11) 3243(11) 323(13) 3(17) 0(19) 0(21) 3(23) -> 1(25). Inside one return: a conversion pass turns 2^n into (34)^(n/2), an inner binary counter (tag cycling 1,3,0; bits stored as pairs) counts to all-ones, then a sweep turns 3s back to 2s. The law predicted records 36-42 (up to 6.7e10 steps) before they were simulated; all matched. The F-law is verified for all 13 cycle states and all n up to 47 (tools/check_return_map.py); it is not proved for all n. No halt in 7e10 steps; FAR fails (k<=9, 298 abstractions).",
+  "growth_law": "width ~ 2*log(t) (exponent 0.066); right record gaps 2^e + c with c periodic mod 13 and e jumping by 10 per 13 records",
+  "ran_steps": 70000000000.0,
+  "tags": [
+   "counter",
+   "nested",
+   "period-13-cycle",
+   "mod-3-tag",
+   "log-width",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Prove the conversion pass lemma, the inner counter increment lemma (start value v0(P), tag cycle 1,3,0) and the overflow lemma giving P' from (tag, m mod 2), then close the 13-cycle with an invariant on n mod 4 (as in #17).",
+   "Check which synthetic prefixes halt (3240 with n=1 does) to see exactly which reachability invariant the proof needs.",
+   "Reuse the peel-lemma checker idea (simulate one period with an unreadable context) to make the pass lemmas mechanical."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 1e8 steps (halting check) nor 7e10 steps (C simulator); A5 never read.",
+    "FAR ladders: k<=6 (72) and k<=9 (226 abstractions), all HALT-REACHABLE.",
+    "Return map F(P,n): exact 13-state cycle with n += 20 per period; time law 2^((n+k)/2)+c; verified for every cycle state and all n up to 47 by tools/check_return_map.py (C checker src/rmap.c).",
+    "Records 36-42 predicted from the law before simulation, all exact (data/records_7e10.txt).",
+    "Symbol tracker: symbol 5 has the single writer B1 (11 writes in 5e8 steps), lifetimes 3..5 (4 or 6 transitions in the earlier counting), at most 1 live cell."
+   ],
+   "open": [
+    "No proof: F-law not proved for all n; the conversion, counter and overflow lemmas are only verified for n <= 47.",
+    "Reachability invariant (which prefixes can occur) not proved; some synthetic prefixes do halt."
+   ]
+  },
+  "_dir": "000019",
+  "ran_steps_fmt": "7.00e+10",
+  "difficulty": 4.6,
+  "dlo": 3.8,
+  "dhi": 5.4,
+  "p_resolve": 0.63,
+  "effort": "4-8 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 40000000000.0,
+    "note": "Run to 4.0e10, A5 unread. Halt symbol 5 is written only 11 times in 1e9 steps, lifetime <= 6: almost never present."
+   }
+  ],
+  "p_halt": 0.0035
+ },
+ {
+  "index": 20,
+  "machine": "1RB3LA0LA0RB1RA2RB_2LA5LA4LA4RA0LB---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "hierarchical binary counter: Q(N) -> Q(N+2) in 3*2^(N+1)-3 steps, self-similar block lemmas with wall symbol",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 0,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "mutual-induction family of block lemmas L(state, sigma, m) over a recursive '4 0 insertion' self-similarity, then an exclusion argument for the halting suffix",
+  "difficulty_analogue": "hierarchical/self-similar counters (Skelet #26/#15 class); no Collatz-like component seen",
+  "class": "Hierarchical (self-similar) counter: left-record configurations Q(N) map exactly to Q(N+2), exponential time, logarithmic width",
+  "summary": "No halt in 1e9 steps; FAR fails (k<=6 and k<=9). The right-frontier configurations C_n = 1 (40)^(n-2) 11 0 (head in B on the blank) satisfy C_n->C_(n+1) in exactly 3*4^(n-1)-1 steps (verified n=3..14), giving T(n)=4^(n-1)+6-n; I initially missed this simpler family and worked only with the left records. The left-record configurations Q(N) satisfy an exact return map Q(N)->Q(N+2) in 3*2^(N+1)-3 steps, verified for every odd N<=31 (tools/check_return_map.py). Q(N) reduces to a block lemma 3^m 2 -> 3^(m+1) 2 in 3*2^(m+1)-5 steps (state B, m odd); parity variants (B even m: 3^(m-1) 0 2 in 3*2^m-1; A even m: 3^m 0 2 in 3*2^m-3; A odd m: 3^(m-1) 2 in 3*2^m-1) form a mutually recursive family. Some contexts (suffix sigma=12) do reach the halt, so a proof needs an exclusion/reachability argument. An experimental symbolic inductive prover (bb26/macro.py) was started but is untested and proves nothing yet.",
+  "growth_law": "width ~ log_4(t) (exponent 0.063); right frontier: T(n)=4^(n-1)+6-n with tape 1 (40)^(n-2) 11 0 and C_n->C_(n+1) in 3*4^(n-1)-1 steps (n<=14); left: Q(N)->Q(N+2) in 3*2^(N+1)-3 steps",
+  "ran_steps": 39000000000.0,
+  "tags": [
+   "counter",
+   "hierarchical",
+   "self-similar",
+   "log-width",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Prove the block-lemma family L(s,sigma,m) by mutual induction on m (peel the 4 0 insertion), base cases by simulation.",
+   "Characterise the contexts sigma that reach B5 (e.g. sigma=12) and show Q(N) never presents them.",
+   "Debug and wire bb26/macro.py to the lemma table to check the induction steps mechanically."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 1e9 steps.",
+    "FAR ladders k<=6 and k<=9 fail (all HALT-REACHABLE).",
+    "Return map Q(N)->Q(N+2) in 3*2^(N+1)-3 steps verified for all odd N<=31.",
+    "Right-frontier family (first noticed by an independent ChatGPT analysis, then re-verified here): at first arrival at +n the tape is 1 (40)^(n-2) 11 0 with head in B on the blank, T(n)=4^(n-1)+6-n (n=1..15 in the 1e9 run), and C_n->C_(n+1) takes exactly 3*4^(n-1)-1 steps for n=3..14 (tools/check_frontier_map.py).",
+    "Block-lemma table for wall symbol 9 with the four parity variants listed in the summary.",
+    "bb frontier (auto) rediscovers both families: right 1 (40)^(n-2) 110 with T(n)=4T(n-1)-22+3n (= 4^(n-1)+6-n), left 0 3^(2n-1) 2 (= Q(N), N=2n-1) with T(n)=4T(n-1)-18+9n."
+   ],
+   "open": [
+    "Frontier map C_n->C_(n+1) and block lemmas not proved for all n,m (the frontier map is the simplest induction target; it must be proved through the hierarchical block lemmas).",
+    "Exclusion of halting suffix contexts not proved.",
+    "bb26/macro.py is untested."
+   ]
+  },
+  "_dir": "000020",
+  "ran_steps_fmt": "3.90e+10",
+  "difficulty": 3.7,
+  "dlo": 3.3,
+  "dhi": 4.1,
+  "p_resolve": 0.81,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 39000000000.0,
+    "note": "Run to 3.9e10, B5 unread. Halt symbol 5: 27.8M writes, every one lives exactly 2 steps."
+   }
+  ],
+  "p_halt": 0.003
+ },
+ {
+  "index": 21,
+  "machine": "1RB3LB---0RA0RB2LB_2LA1RA4LB3RB5RB4LA",
+  "halt_cells": [
+   "A2"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Counter",
+  "zoology_sub": "two-representation sweeper: exact doubling skeleton for right-record times plus a bounded, unexplained residue",
+  "zoology_confidence": "speculative",
+  "d_abstraction": 3,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 2,
+  "difficulty_route": "find the encoding of the long {0,1,3,5} / {0,2,3,4} words; explain the bounded residue d_n before any lemma can be stated",
+  "difficulty_analogue": "Skelet #1-like: exact exponential skeleton with unexplained bounded residue; a Collatz-like component cannot be excluded",
+  "class": "Two-sided sweeper with exponential time skeleton and an irregular long word; width logarithmic",
+  "summary": "No halt in 2e10 steps (left edge -38, right edge 58); FAR fails (k<=6, 72 abstractions all reach A2). At right records the whole tape lies in {0,1,3,5} (words of 10, 35, 00 pairs followed by a 5-run, 1 0 3 5 ... 5^m 0, m = n-2 or so); at left records it lies in {0,2,3,4} as 0 (32)^k followed by an irregular 2/4 tail of length about 3k. The head converts between these two representations. Time skeleton: for right records 11..57 the gap to the next record is exactly c*2^floor(n/2) + d_n, with c = 18 (odd n) or 24 (even n) and a bounded residue |d_n| <= 31 (always odd, not growing); this makes t(n+2) about 2t(n). Left records come in pairs (B then A, 1 step apart) with alternating time ratios about 2.5 and 3.4, left position about 2/3 of the right. The irregular words (e.g. a run of 17 fours at k=11) are not explained, and the next-record time depends on the word to depth >= 40 cells, so a bounded-prefix return map as in #19 does not exist here. Modified tapes do reach the halt cell A2, so a proof needs a reachability invariant on the word. No proof, no law proved.",
+  "growth_law": "width ~ log(t) (exponent 0.084); right record gaps c*2^floor(n/2)+d_n; left edge ~ 2/3 of right edge",
+  "ran_steps": 449000000000.0,
+  "tags": [
+   "two-representation",
+   "doubling-skeleton",
+   "bounded-residue",
+   "irregular-word",
+   "log-width",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Find the encoding of the long words (try reading {10,35,00} pairs and the 2/4 runs as digits of a number; test x -> 3x/2 style maps for a Collatz-like component).",
+   "Explain the residue d_n (odd, bounded by 31): check whether it depends on a bounded window of the word.",
+   "If the word is a counter in some base, extract the pass lemmas as in #17; otherwise classify as a cryptid candidate."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 2e10 steps (C simulator); records in data/rrec_2e10.txt and data/lrec_2e10.txt.",
+    "FAR ladder k<=6: 72 abstractions, all reach A2.",
+    "Right-record gaps for records 11..57 equal c*2^floor(n/2)+d_n with c in {18,24}, |d_n|<=31.",
+    "Right-record tapes contain only symbols 0,1,3,5; left-record tapes only 0,2,3,4 (checked to 3e9 steps for left, 4e7 for right tape dumps).",
+    "Return-from-snapshot checks (tools/right_return.py): next-record time depends on at least the last 40 cells of the word; blanking further cells can lead to the halt cell A2."
+   ],
+   "open": [
+    "No encoding of the words found; irregular tails unexplained.",
+    "Residue d_n unexplained and unproved bounded.",
+    "No proof of non-halting; halting not excluded beyond 2e10 steps."
+   ]
+  },
+  "_dir": "000021",
+  "ran_steps_fmt": "4.49e+11",
+  "difficulty": 7.1,
+  "dlo": 6.3,
+  "dhi": 7.9,
+  "p_resolve": 0.19,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 449000000000.0,
+    "note": "Run to 4.49e11 steps (22x), A2 unread. Halt symbol 2 is a counter-like digit (333M writes in 2e9 steps, lifetimes up to 4e8, 32 live at once): non-local. Unexplained residue d_n still open."
+   }
+  ],
+  "p_halt": 0.03
+ },
+ {
+  "index": 22,
+  "machine": "1RB3RB---5RA4LA5RB_2LA0RA4RB4RB3LB3RB",
+  "halt_cells": [
+   "A2"
+  ],
+  "status": "undecided",
+  "evidence": "empirical",
+  "zoology": "Bouncer",
+  "zoology_sub": "cubic-time bouncer whose left-record configurations form a two-parameter piecewise-affine map (a,b) with irregular, possibly chaotic parameter dynamics",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 3,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 3,
+  "difficulty_route": "prove a return-map lemma F(a,b) for the tape 0 2 3^a 4^b 2 (two-parameter sweep lemmas), then an invariant that b >= 2 / the halting synthetic contexts (b=1) are never reached",
+  "difficulty_analogue": "no clean analogue; two-parameter piecewise-affine return map as in Skelet #1/#15 or BB(6) cryptid candidates; not a simple bell/bouncer",
+  "class": "Cubic-time two-sided bouncer: width ~ t^(1/3); every left record is the tape 0 2 3^a 4^b 2 and the (a,b) sequence is irregular",
+  "summary": "No halt in 3e8 steps (width 1,573 at 3e8; 1,092 at 1e8); FAR fails (84 abstractions, k<=6, all reach A2); no frontier family found. B3/B4 account for 99.6% of reads. All 351 regular left records (of 355 up to 1e8 steps) have the tape 0 2 3^a 4^b 2 with the head in A on the left blank; a = 1 mod 3 in 348 of 351 (the 3 exceptions are the reset records, see below); b >= 2 except at the resets b=0 at left records n=2, 60 (a=172) and 100 (a=298), where the next record is the B-type tape 0 3^3 4^a 2 followed by 0 2 3^3 4^a 2, i.e. (a,0) -> (3,a): the two block lengths swap. Between resets a+b is about 3.07*n (n = left record index) but a+b-3n wanders in [-30,+51], and a mod 9 is 1, 4 or 7 (190/86/72 of 348). Left record times grow like t_n ~ n^3.1 (cubic). The return map F(a,b) (tools/left_map.py, grid in data/) is piecewise affine with da,db changing by multiples of 3 and slopes depending on b mod ~9 and on whether b is larger or smaller than a; synthetic tapes with b=1 reach the halt cell A2 (b=1 never occurs in the run). Right records have tape 0 5^x [3] 4^y 0. No exact law for F or for the orbit of (a,b) was found, and no proof.",
+  "growth_law": "width ~ t^(1/3) (exponent 0.338); left record n at step ~ n^3; a+b ~ 3.07 n with bounded-looking fluctuation",
+  "ran_steps": 10000000000000.0,
+  "tags": [
+   "bouncer",
+   "cubic",
+   "two-parameter-map",
+   "mod-3",
+   "block-swap-reset",
+   "far-failed"
+  ],
+  "next_steps": [
+   "Derive F(a,b) exactly: fit the piecewise-affine pieces in (a mod 9, b mod 9, a<b or a>b) from tools/left_map.py and verify them with build/runto on a wide grid.",
+   "Test whether the orbit of (a,b) is eventually described by a simple billiard/interval-exchange rule or is Collatz-like; look at the reset events (n=60, 100, ...) and predict the next one.",
+   "Show b=1 (the halting synthetic context) is never produced by F from the orbit."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "No halt in 3e8 steps (C simulator).",
+    "FAR ladder: 84 abstractions, all reach the halt cell A2.",
+    "351 of 355 left records up to 1e8 steps have the tape 0 2 3^a 4^b 2 (data/left_records_1e8.txt); a = 1 mod 3 except at resets.",
+    "Return map F(a,b) tabulated for 1<=a<=40, 0<=b<=40 with build/runto (data/left_map_grid_40x40.txt); b=1 reaches A2 from the synthetic tape.",
+    "Reset events (a,0)->(3,a) at left records 60 (a=172) and 100 (a=298)."
+   ],
+   "open": [
+    "No exact formula for F(a,b); no proof of its piecewise-affine form for all a,b.",
+    "Orbit of (a,b) not explained; chaotic (Collatz-like) behaviour not excluded.",
+    "No invariant excluding the halt cell A2 (synthetic b=1 tapes halt)."
+   ]
+  },
+  "_dir": "000022",
+  "ran_steps_fmt": "1.00e+13",
+  "difficulty": 7.8,
+  "dlo": 6.3,
+  "dhi": 9.3,
+  "p_resolve": 0.1,
+  "effort": "research-level, no known route",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 10000000000000.0,
+    "note": "Run to 1e13 steps (33x), 17,121 left records, A2 unread. Closure evidence: every left record is `0 2 3^a 4^b 2` except 9 (resets); a = 1 mod 3 at all 17,112 standard records (a mod 9 in {1,4,7}); b=1 never occurs although b=2 recurs; resets (a,0)->(3,a) at records 1, 59, 99, 867 and none since. Of 1,500 random synthetic (a=1 mod 3, b in 2..300) tapes 75% halt, but all 373 images of the survivors survive (expected ~25% if independent) and all 6 real reset values survive (65% of synthetic reset tapes halt). The non-halting set looks forward-closed, #29-style; no proof and no invariant formula found. a+b-3n stays in [-214,106]."
+   }
+  ],
+  "p_halt": 0.012
+ },
+ {
+  "index": 23,
+  "machine": "1RB5RA3RB2RB0LB---_2LB0RA3LB4RB3LA5RA",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "frozen-left nested ternary counter: digit cells (3 c), c in {0,2,3}; overflow of k digits is a second-level counter costing 4*3^k+4k",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 1,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "pass lemma for INC (local), then a family of lemmas for the mixed 'p 4^a T' configurations of the overflow (L part shrinks while the tail counter runs), as for #17",
+  "difficulty_analogue": "frozen-left counters #11/#12/#17; same difficulty class as #17 (which was proved), with a second counter level",
+  "class": "Frozen-left nested ternary counter, exponential time, logarithmic width; right frontier 0 5 2 4^(n-3) 0 with T(n)=3T(n-2)+6n-38",
+  "summary": "The left edge is frozen at cell 0 (width 31 at 1e8 steps); no halt in 5e6 steps checked cell by cell and 1e8 steps by the C simulator; FAR fails (72 abstractions). From step 35 every visit of the head to cell 1 in state B has the counting form Cnt(c)=0 5 3 c1 3 c2 ... 3 ck with digits ci in {0,2,3} (46,989 of 46,993 visits in the first 4e5 steps; the other 4 are before step 35). Lemma INC (verified for all 9,832 words with k<=8): if c1..c_{j-1}=3 and c_j in {0,2} then the next visit is Cnt with c1..c_{j-1}:=0 and c_j:=2 (from 0) or 3 (from 2), after exactly 4j steps. Lemma OVF (verified for k<=12): from Cnt(3^k) the next visit is Cnt(0^k,2) after exactly 4*3^k+4k steps; this overflow is itself a counter: the tape becomes 0 5 p 4^(m-1) T (p in {2,3}, T a tail of digits) with the 4-block shrinking by 2 and T gaining a digit, then T is counted up with p toggling at each step (cost 4j+4m per increment) (data/overflow_events_k4.txt, k5). The replay of the real run matches INC/OVF on 322,858 consecutive visits. Halting reduction (rigorous, from the table): symbol 5 stays on cell 1 and cell 0 stays blank after step 35, so A5 is reached iff state B reads a 4 on cell 2; in 5e6 steps B reads only a 2 there (531,437 times). No proof: the general statement of the overflow lemma (the nested 'p 4^a T' family) and the invariant 'B on cell 2 reads 2' are not proved for all k.",
+  "growth_law": "width ~ 2 log_3(t); right records 0 5 2 4^(n-3) 0 at T(n)=3T(n-2)-38+6n (exact on 28 terms); OVF(k)=4*3^k+4k",
+  "ran_steps": 854000000000.0,
+  "tags": [
+   "counter",
+   "frozen-left",
+   "ternary",
+   "nested",
+   "two-level",
+   "far-failed"
+  ],
+  "next_steps": [
+   "INC is now proved symbolically (m>=2); extend the engine/spec to the level-2 lemmas (mixed p 4^a T family, needs a parity split of the 4-block length and a reachability invariant: the synthetic tape with p=3 and an even-length 4-block reaches the halt cell).",
+   "Find the exact invariant for the mixed configurations p 4^(m-1) T (m, p, T) of the overflow: the sequence in data/overflow_events_k*.txt shows (m, p, T) evolving as one mixed-radix counter; state it with the cost 4j+4m per increment and prove it by induction on m.",
+   "Show that B arriving on cell 2 always reads 2 (the only way to halt is B reading 4 there)."
+  ],
+  "claims": {
+   "proven": [
+    "Lemma INC for all m >= 2 (0 5 (33)^m 3 c -> 0 5 (30)^m 3 c+ in 4m+4 steps, c in {0,2}) proved symbolically by the block engine bb26/induct.py (spec proofs/lemma_inc.toml, ./bb lemma 23 ...); the engine is new and not machine-checked in Rocq. This is a lemma only; the machine remains undecided."
+   ],
+   "computed": [
+    "No halt in 1e8 steps (C simulator) and 5e6 steps checked cell by cell (tools/check_halt_reduction.py).",
+    "FAR ladder: 72 abstractions, all reach A5.",
+    "INC lemma exhaustively verified for all words c in {0,2,3}^k, k<=8, including exact step counts 4j (tools/check_counter_lemmas.py).",
+    "OVF lemma: Cnt(3^k) -> Cnt(0^k,2) in exactly 4*3^k+4k steps for k=1..12.",
+    "Replay of the real run: 322,858 consecutive visits to (cell 1, B) in 3e6 steps follow INC/OVF (4 early mismatches before step 35).",
+    "Halting reduction from the transition table: A5 is reached iff B reads a 4 on cell 2; observed: B reads only 2 there."
+   ],
+   "open": [
+    "INC for m<2 and OVF are verified on finite ranges only; OVF is not proved for all k.",
+    "The nested p 4^a T family of the overflow is described by data, not by a proved lemma.",
+    "No invariant proving that B never reads a 4 on cell 2."
+   ]
+  },
+  "_dir": "000023",
+  "ran_steps_fmt": "8.54e+11",
+  "difficulty": 4.2,
+  "dlo": 3.4,
+  "dhi": 5.0,
+  "p_resolve": 0.71,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 854000000000.0,
+    "note": "Run to 8.54e11 steps (8500x the old 1e8): no halt, A5 unread, left edge frozen at 0, width 49. Symbol 5 is written exactly once (the permanent 5 on cell 1), consistent with the rigorous halting reduction."
+   }
+  ],
+  "p_halt": 0.003
+ },
+ {
+  "index": 24,
+  "machine": "1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA",
+  "halt_cells": [
+   "A2"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Bouncer",
+  "zoology_sub": "nested cubic-time bouncer: quadratic sweeps over a shrinking/growing (32)^k block, left word cycling 1,3,532 (evidence-based macro-rule family)",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 0,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "done (script-checked macro-rule proof); remaining work is a symbolic proof of the rule inductions (bb lemma) and Rocq formalisation",
+  "difficulty_analogue": "cubic-time bouncers such as #22, but with an exact closing parameter family (period-3 left word, parity invariant)",
+  "class": "Cubic-time nested bouncer: right-edge tapes Pre 5^a 1 (32)^k 3 cycle with period 3 (Pre = 1,3,532); decided non-halting by a mechanically checked macro-rule proof",
+  "summary": "At every new right edge the tape is Pre 5^a 1 (32)^k 3 with the head in B on the fresh blank, with (Pre,a,k) = (1,2j,2j+1) -> (3,2j+1,2j+1) -> (532,2j,2j+2) -> (1,2j+2,2j+3). Between edges the head bounces: a left sweep turns (32)^k into (41)^k, the right sweep turns it back, one 5 is added on the left and one 2 on the right per bounce (4k+3 steps); when (32)^k is used up a long left sweep rewrites 5^A 3 into (14)^m and changes the left word (1 -> 3 -> 532 -> 1), then a second loop (4m+5 steps per bounce) consumes the 2s. The gaps between edges are 24j^2+44j+25, 24j^2+52j+33, 24j^2+76j+61 and the edge times t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j, so width ~ t^(1/3). Seven macro rules with exact step counts and a parity invariant (parity of A = a+k+2 is fixed by the left word) close the family; state A therefore never reads 2.",
+  "growth_law": "width ~ t^(1/3) (fitted exponent 0.333): right edge 3j+4 at step t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j (~24 j^3)",
+  "ran_steps": 5275187818260.0,
+  "tags": [
+   "bouncer",
+   "cubic",
+   "macro-rules",
+   "parity-invariant",
+   "proof-draft",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Feed rules R1-R5 to the lemma engine (./bb lemma 24 ...) for symbolic proofs of the run inductions, replacing the 30-40 period grid checks.",
+   "Formalise the rule closure and the parity invariant in Rocq (skeleton as for #17 / 77045).",
+   "Have the paper proof independently reviewed."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts (proof-draft): seven macro rules R1-R5 (R3 in three left-word variants) with exact step counts carry every right-edge configuration of the family R(1,2j,2j+1) -> R(3,2j+1,2j+1) -> R(532,2j,2j+2) -> R(1,2j+2,2j+3) to the next, for all j (algebra checked for j<=100000 and by hand); the family is entered at step 72; no rule instance reads the halt cell A2. See holdout24_PROOF.md and holdout24_proof_check.py. Script-checked only: not Rocq-verified, the sweep induction (2 states, run lemma) is argued and grid-checked up to 30-40 periods."
+   ],
+   "computed": [
+    "fastsim vs naive engine: identical steps, tape, usage counts and record counts at 2e8 steps; no halt to 5.275e12 steps (90 s run); state A never reads 2 (A2 usage 0).",
+    "holdout24_proof_check.py: R1 2520, R2 84, R3 3x140, R4 2604, R5 651 rule instances with exact step counts, 0 failures; family closure for j=1..100000; direct naive simulation confirms the composed orbit through step 2025 (n=4..13).",
+    "Closed form t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j matches fastsim exactly at j=2000 (right record 6004 at step 192,392,282,072; record 6005 at 192,488,434,133).",
+    "Rule R3 applied in the wrong parity context halts (e.g. Z(3,3,b)); the family stays on the safe parity forever, so the parity invariant is essential."
+   ],
+   "open": [
+    "Not formalised in Rocq/Lean and not independently reviewed.",
+    "The run-sweep induction behind each rule is argued (2 states, eventually periodic after at most 2 periods) and checked on grids, not proved symbolically."
+   ]
+  },
+  "_dir": "000024",
+  "ran_steps_fmt": "5.28e+12",
+  "difficulty": 3.5,
+  "dlo": 3.1,
+  "dhi": 3.9,
+  "p_resolve": 1.0,
+  "effort": "done (script-checked proof); remaining work is formalisation",
+  "p_halt": 0.0006
+ },
+ {
+  "index": 25,
+  "machine": "1RB3RB5LB3LA5LA---_2LA2RB0LA4RA1RB4LB",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "validated-simulation",
+  "zoology": "Bouncer",
+  "zoology_sub": "two-sided sqrt-width bouncer with periodic zones (121)^j, (324)^k and an irregular middle word (tentative)",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 2,
+  "difficulty_route": "turning-point trace to find the family at records and the update rule of the irregular word; unknown whether a counter drives it",
+  "difficulty_analogue": "two-sided sqrt bouncers with irregular words (#9, #15, #18 class)",
+  "class": "Sqrt-width two-sided bouncer: periodic zones (121)^j on the right and (324)^k on the left around an irregular word",
+  "summary": "Width grows like t^0.5 (fitted exponent 0.499 over 2^19..2^36 steps); at 8.1e10 steps the extremes are -176,084 and +88,200 (left about twice the right) and the tape has about 23,000 periodic blocks. Right-record tapes end (121)^j 1 4 2 2 2 1 4 1 0 after an irregular word over {1,2,3,4}; left-record tapes end ... 0 4 (324)^k 3 0 5553 after an irregular prefix over {0..5}. Early right-record steps 1,8,27,58,105,166,243,330,457,564,709,848,1057,1228,1461,1700,2019,2182,2457,2670; no gap law fitted. Halt cell A5 is never read (usage A5 = 0 to 8.1e10 steps). Analysed with fastsim; no FAR/frontier tools run.",
+  "growth_law": "width ~ t^0.5 (exponent 0.499); left extent ~ 2x right extent (-176,084 / +88,200 at 8.1e10 steps)",
+  "ran_steps": 172000000000.0,
+  "tags": [
+   "bouncer",
+   "sqrt-width",
+   "periodic-zones",
+   "irregular-word",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Turning-point trace (as for #24) to find the configuration family at records and the rules of the (121)^j and (324)^k zones.",
+   "Fit the right- and left-record gap sequences and test for a hidden counter driving the irregular word.",
+   "Run the FAR ladder and ./bb frontier 25."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim vs naive engine: identical steps, tape, usage counts and record counts at 2e8 steps; no halt to 8.10e10 steps (90 s run); A5 never read.",
+    "Width exponent 0.499 over checkpoints 2^19..2^36; left/right records 176,084 / 88,200 at 8.1e10 steps.",
+    "Right-record tapes of records 9..20 all end (121)^j 1 4 2 2 2 1 4 1 0; left-record tapes end 0 4 (324)^k 3 0 5553 (records at steps 380..2318)."
+   ],
+   "open": [
+    "Nothing proven; no gap law, no macro-rules, no FAR certificate (not run).",
+    "The irregular middle word is unexplained; a counter or chaotic map cannot be excluded."
+   ]
+  },
+  "_dir": "000025",
+  "ran_steps_fmt": "1.72e+11",
+  "difficulty": 6.8,
+  "dlo": 6.0,
+  "dhi": 7.6,
+  "p_resolve": 0.25,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 172000000000.0,
+    "note": "Run to 1.72e11 steps (2x), A5 unread. Halt symbol 5 is non-local (286M writes in 2e9 steps, up to 6,941 live at once, lifetimes to 3e6)."
+   }
+  ],
+  "p_halt": 0.022
+ },
+ {
+  "index": 26,
+  "machine": "1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Bouncer",
+  "zoology_sub": "cubic-time bouncer with a closed two-parameter cycle X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6) (evidence-based macro-rule family; mod-3 residue invariant)",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 0,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "done (script-checked macro-rule proof); remaining work is a symbolic proof of the rule inductions (bb lemma) and Rocq formalisation",
+  "difficulty_analogue": "#24 (cubic-time bouncer with a closing parameter family and a residue/parity invariant), but with a single sweep level",
+  "class": "Cubic-time bouncer: right-edge tapes 2^a 1 3^b [B:0] (optionally with tail 2 1) cycle X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6); decided non-halting by a mechanically checked macro-rule proof",
+  "summary": "From step 52 on, every right-edge arrival (head in B on a fresh blank) has the tape 2^a 1 3^b with an optional tail 2 1, and the orbit is X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6) (Y = X plus tail 2 1). Exact rules: R0 (b = 0 mod 3) X(a,b) -> X(b/3+1-a, 2b/3+2a+2) in 13+20b/3-2a^2+4ab/3+2b^2/9 steps; R2 (b = 2 mod 3) X(a,b) -> Y((b+1)/3-a, (2b+2)/3+2a) in 77/9-8a/3+52b/9-2a^2+4ab/3+2b^2/9 steps; RY: Y(a,b) -> X(a+1,b+2) in 2b+11 steps; and the halting context R1: X(a,b) with b = 1 mod 3 and no tail halts (B reads 5) in 86/9-4a/3+56b/9-2a^2+4ab/3+2b^2/9 steps. The cycle costs 28a^2+96a+51 steps (R0 14a^2+40a+13, R2 14a^2+44a+19, RY 12a+19) and never enters the halting residue/tail context, so B5 is never read. Cycle a starts at tau(a) = 52+(14/3)(a-1)a(2a-1)+48a(a-1)+51(a-1); right records are exactly the three events per cycle (right extreme 3a+1 at tau(a)), the left extreme is -4a at tau(a) with new left cells at tau(a)+4a^2+11a-4 and tau(a)+18a^2+59a+20 (each a pair), width 7a+1 ~ 3.3 t^(1/3).",
+  "growth_law": "width ~ t^(1/3) (fitted exponent 0.334): width 7a+1 at tau(a) = 52+(14/3)(a-1)a(2a-1)+48a(a-1)+51(a-1) (~ 28/3 a^3); left extreme -4a, right extreme 3a+1",
+  "ran_steps": 10000000000000.0,
+  "tags": [
+   "bouncer",
+   "cubic",
+   "macro-rules",
+   "residue-invariant",
+   "proof-draft",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Feed R0, R2, RY (and the negative rule R1) to the lemma engine (./bb lemma 26 ...) for symbolic proofs of the sweep inductions, replacing the b<=150 grid evidence.",
+   "Formalise the rule closure and the residue invariant in Rocq (skeleton as for #17 / #24 / 77045).",
+   "Run the FAR ladder and ./bb frontier 26 (not available in the authoring session) and have the paper proof independently reviewed."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts (proof-draft): four macro rules R0, R2, RY (and the halting rule R1 for the excluded context b = 1 mod 3 without tail) with exact step counts carry every right-edge configuration of the orbit X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6) to the next, for all a >= 1 (algebra checked for a <= 200,000 and by hand); the orbit is entered at X(1,6) at step 52 by direct simulation and never enters the halting context, so B never reads 5. See holdout26_PROOF.md and holdout26_proof_check.py. Script-checked only: not Rocq-verified; the sweep induction (2 states, run lemma) is argued and grid-checked exhaustively to b = 150, randomly to b ~ 30,000."
+   ],
+   "computed": [
+    "fastsim vs naive engine (and an independent small C simulator): identical steps, tape, usage counts and record counts at 2e8 steps; no halt to 1e13 steps; B5 never read; width exponent 0.334.",
+    "holdout26_proof_check.py: R0 135, R2 119, R1 119, RY 473 naive rule instances (b<=45, exact tapes and steps), 5 negative checks outside the domain, 4,141 fastsim runs (b<=150 all a in the domain + 40 random cycle states a<=3000), 0 failures; cycle algebra for a<=200,000; direct naive simulation confirms the orbit tapes at all predicted event times for a<20 (to step 88,174).",
+    "Closed forms match fastsim: all 202 right records and all 270 left records of the first 3e6 steps; exact tape 2^a 1 3^(6a) at tau(a) for a=1000 (step 9.37e9) and a=9000 (step 6.807e12, min -36000, max 27001).",
+    "Negative direction: X(a,b) with b = 1 mod 3 and no tail halts (R1, exact step formula, all a in the domain); R0/R2 formulas fail for a above floor(b/3)+1, so the residue/tail invariant and the domain are essential."
+   ],
+   "open": [
+    "Not formalised in Rocq/Lean and not independently reviewed.",
+    "The run-sweep induction behind each rule is argued and checked on grids, not proved symbolically; the T formulas were fitted (exact rational least squares) and then verified, not derived.",
+    "FAR ladder and frontier tools were not run (bb toolchain unavailable)."
+   ]
+  },
+  "_dir": "000026",
+  "ran_steps_fmt": "1.00e+13",
+  "difficulty": 3.0,
+  "dlo": 2.6,
+  "dhi": 3.4,
+  "p_resolve": 1.0,
+  "effort": "done (script-checked proof); remaining work is formalisation",
+  "p_halt": 0.0004
+ },
+ {
+  "index": 27,
+  "machine": "1RB0RB1LA4LA0RB2RA_2LB3RA5LB4LA0LB---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "undecided",
+  "evidence": "validated-simulation",
+  "zoology": "Bouncer",
+  "zoology_sub": "two-sided sqrt-width bouncer with hierarchical periodic zones and an irregular word over {0..3} (tentative; counter-driven zones not excluded)",
+  "zoology_confidence": "tentative",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 2,
+  "difficulty_route": "turning-point trace plus update rule of the zone hierarchy at right records; then an invariant that no 5 is ever written next to an A that moves right into B (halting needs B to read a 5)",
+  "difficulty_analogue": "two-sided sqrt bouncers with irregular words (#25 class; #9, #15, #18)",
+  "class": "Sqrt-width two-sided bouncer: right-record tapes are a 3^n prefix followed by hierarchical periodic zones and an irregular word over {0,1,2,3}",
+  "summary": "Width grows like t^0.5 (exponent 0.500 over 2^10..2^36); at 1e11 steps min -155,092, max +219,175 (width 374,268; steps ~ 0.72 width^2). Every step-cell is a record on one side at very regular positions (right records come in pairs at cells 2k,2k+1; left records one per cell) but record times have irregular gaps (left times 5,20,45,62,99,154,219,244,295,500,... diffs 15,25,17,37,55,65,25,51,205,127,...; right times 1,10,11,32,33,82,83,132,133,194,195,344,...). Right-record tapes contain only 0..3, a 3^n prefix then periodic zones such as (333232323)^n, (233332323)^n, (30)^n with irregular lengths; the head is in A on the new blank. Usage after 1e11 steps: B5 = 0 (halt cell never read); B2 = A5 = 3,515,430,982 exactly (each 5 is written by B2 and consumed by A5, so none is on the tape at that moment). Halting analysis from the table: a 5 is written only by B2 (B reads 2, writes 5, moves left, stays B). B then reads the left neighbour: a 1 (175,977 of 176,365 cases in 5e6 steps) gives B1 = 3RA, which steps back onto the 5 in state A, and A5 = 2RA consumes it; a 0 (388 cases) gives B0 = 2LB, so that 5 is left on the tape. B reads a 5 (halt) only if a left-moving B reaches a 5 left behind, or an A that moves right (A0, A1, A4) lands on one. No law, macro-rule, or invariant found. Analysed with fastsim; no FAR/frontier tools (bb toolchain unavailable).",
+  "growth_law": "width ~ t^0.5 (exponent 0.500); t ~ 0.72 width^2; left extent ~ 0.71 right extent (-155,092 / +219,175 at 1e11 steps)",
+  "ran_steps": 168000000000.0,
+  "tags": [
+   "bouncer",
+   "sqrt-width",
+   "periodic-zones",
+   "irregular-word",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Turning-point trace (as for #24/#26) over several consecutive right records to find the update map of the zone hierarchy (unit, repeat count) between records.",
+   "Fit the left/right record time sequences (diffs come in irregular groups of four) and test for a hidden counter or ruler-like structure.",
+   "Prove the 5-lifecycle lemma: every 5 left behind after B2 + B0 is first met by A5 (via B1), never by B or by A0/A1/A4 (needs an invariant on the tape around the head).",
+   "Run the FAR ladder and ./bb frontier 27 when the bb toolchain is available."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim vs naive engine: identical steps, tape extent, usage counts and record counts at 2e8 steps; fastsim alone to 1.0e11 steps (88 s): no halt, B5 never read.",
+    "Width exponent 0.500 (checkpoints 2^10..2^36); extremes -155,092 / +219,175 at 1e11 steps; not a translated cycler (blank-sweep detector silent).",
+    "Usage at 1e11 steps: A0 1.973e10, A1 1.758e9, A2 3.5155e9, A3 1.797e10, A4 3.5153e9, A5 3.5154e9, B0 3.5156e9, B1 2.148e10, B2 3.5154e9, B3 3.5154e9, B4 1.797e10, B5 0; B2 = A5 exactly.",
+    "Table facts: 5 is written only by B2 and is consumed only by A5 (A reading a 5 after B1 steps onto it); halting needs B to read a 5. In 5e6 steps the cell left of a fresh 5 is read by B as 1 in 175,977 cases and as 0 in 388 cases (the 0 case leaves the 5 on the tape; the final B2 = A5 count equality shows all were later consumed at that step count)."
+   ],
+   "open": [
+    "Nothing proven; no record-time law, no macro-rules, no FAR certificate (not run).",
+    "The irregular word and zone repeat counts are unexplained; a counter or chaotic map cannot be excluded.",
+    "No proof that a 5 left on the tape (B2 followed by B reading 0) is never reached by a left-moving B or by an A moving right."
+   ]
+  },
+  "_dir": "000027",
+  "ran_steps_fmt": "1.68e+11",
+  "difficulty": 6.8,
+  "dlo": 6.0,
+  "dhi": 7.6,
+  "p_resolve": 0.25,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 168000000000.0,
+    "note": "Run to 1.68e11. Key new fact: tracked symbol 5 over 3e9 steps: 106,161,456 writes, all erased, max 2 live, MAX LIFETIME 22 STEPS (106,151,783 live 2-3 steps, 9,672 live 8-15, 1 live 16-22). So the 'stranded 5' case (B2 then B0) always resolves within 22 steps: bounded, finite-state-looking. Dense tapes at 29 sampled times to 1e10 held no 5 except one transient."
+   }
+  ],
+  "p_halt": 0.012
+ },
+ {
+  "index": 28,
+  "machine": "1RB3RA1LA4LA5RB1RB_2LA2RB3LB2RB5RA---",
+  "halt_cells": [
+   "B5"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Counter",
+  "zoology_sub": "nested doubling counter with tower-type levels (five exact macro rules X(P,p,q,r); r odd invariant); sqrt-width in any feasible run",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 0,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "done (script-checked macro-rule proof); remaining work is Rocq formalisation and symbolic sweep inductions",
+  "difficulty_analogue": "#26 (closed macro-rule system with a parity/residue invariant), but with a tower-recursive level counter instead of a cubic cycle",
+  "class": "Nested doubling counter: right-edge tapes P 5^p 1 5^q 2^r [B:0] (r odd, P in {1,3}) obey five exact macro rules; levels reload the counter with p=s or s+1 giving a tower s_{n+1}=2^(s_n+3 or 4)-3; decided non-halting",
+  "summary": "From step 44 on every right-edge arrival is X(P,p,q,r) = P 5^p 1 5^q 2^r [B:0] (r odd, P in {1,3}) or Z(P,m) = P 5^m 3 [A:0]. Exact rules: R1 (q>=1) X(P,p,q,r)->X(P,p,q-1,r+2) in 4r+5 steps; R2 (q=0,p>=1) -> X(P,p-1,r+1,1) in 4r+7; ALPHA (P=1,p=q=0) -> Z(3,r+1) in 4r+7; BETA (P=3,p=q=0) -> Z(1,r+2) in 4r+9; GAMMA Z(P,m)->X(P,m-1,2,1) in 10. A round E(P,p,r)->E(P,p-1,2r+3) costs 4r^2+17r+16 (r+3 doubles), a level E(P,p,r)->E(P,0,2^p(r+3)-3); levels reload p=s (P=1) or s+1 (P=3): s_0=5, s_1=253, s_{n+1}=2^(s_n+3)-3 (P=1) or 2^(s_n+4)-3 (P=3), a tower. Level boundary times W_0=44, W_1=85672, W_{n+1}=W_n+36+c_n+S(p_n). Only BETA moves the left edge (by 1): left records -1@5, -2@86436 = W_1+3*253+5. The system is closed (r odd, P in {1,3}) and no rule reads B5, so the machine never halts. fastsim: no halt to 1e13 steps, width 3,114,239 (exponent 0.499 ~ sqrt(t) within levels).",
+  "growth_law": "width ~ t^0.5 inside each level (right extent ~ r, time ~ 4r^2/3 per level); left edge -(k+1) after the k-th BETA; level sizes tower-recursive (s_1=253, s_2=2^257-3, s_3=2^(2^257+1)-3)",
+  "ran_steps": 10000000000000.0,
+  "tags": [
+   "counter",
+   "tower",
+   "macro-rules",
+   "parity-invariant",
+   "proof-draft",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Feed R1, R2, ALPHA/BETA, GAMMA to the lemma engine (./bb lemma 28 ...) for symbolic sweep proofs replacing the grid regression.",
+   "Formalise the closed macro system and the parity invariant in Rocq (skeleton as for #17/#24/#26).",
+   "Run FAR and ./bb frontier 28 (bb toolchain unavailable) and have the paper proof independently reviewed."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts (proof-draft): five exact macro rules R1, R2, ALPHA, BETA, GAMMA (sweep lemmas S-A2,S-B1,S-B2,S-B3,S-A1,S-A3,S-45 read off the table) with exact step counts carry every X(P,p,q,r), r odd, P in {1,3}, to the next configuration of the same form; the orbit is entered at X(1,0,0,5) at step 44 by direct simulation; no rule reads B5. See holdout28_PROOF.md and holdout28_proof_check.py. Script-checked only: not Rocq-verified, not independently reviewed."
+   ],
+   "computed": [
+    "fastsim vs naive engine: identical steps, tape extent, usage counts and record counts at 2e8 steps; fastsim alone to 1e13 steps: no halt, B5 never read, width 3,114,239, exponent 0.499.",
+    "holdout28_proof_check.py: R1 2,160, R2 300, ALPHA 30, BETA 30, GAMMA 158 naive rule instances (exact tapes and step counts), 39 negative checks, left-edge check on 698 configs, closure on 2,038 configs, level algebra on a grid, macro orbit = naive tape at 1,877 boundaries to 3.0e6 steps, fastsim --at --dense equals the macro tape at 12 boundaries from 1e8 to 3.4e10 steps; 0 failures.",
+    "Level times: W_1 = 85672 and left record -2 at W_1+3*253+5 = 86436 match fastsim exactly; S(5)=85565 matches the round sum."
+   ],
+   "open": [
+    "Not formalised in Rocq/Lean and not independently reviewed.",
+    "The sweep inductions are one-line table lemmas argued by hand and regression-checked on grids; not machine-checked symbolically.",
+    "FAR ladder and frontier tools were not run (bb toolchain unavailable). Closed forms of every individual right-record time were not derived (only level boundary times)."
+   ]
+  },
+  "_dir": "000028",
+  "ran_steps_fmt": "1.00e+13",
+  "difficulty": 3.0,
+  "dlo": 2.6,
+  "dhi": 3.4,
+  "p_resolve": 1.0,
+  "effort": "done (script-checked proof); remaining work is formalisation",
+  "p_halt": 0.0005
+ },
+ {
+  "index": 29,
+  "machine": "1RB3RA4LA1LA5LB0LA_2LA1RB---2LA1LB5LA",
+  "halt_cells": [
+   "B2"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Bouncer",
+  "zoology_sub": "cubic-time nested bouncer: one sweep level (A1=3R / A3=1L) inside a closed two-parameter superround C(a,b) -> C((a+3b+3)/2,(a-b+1)/2) with a>b, a-b odd; left record t_k=(k+1)^3-3 (evidence-based macro-rule family)",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 0,
+  "d_arithmetic": 1,
+  "d_chaos": 0,
+  "difficulty_route": "done (script-checked macro-rule proof); remaining work is Rocq formalisation and symbolic sweep inductions",
+  "difficulty_analogue": "#24 and #26 (cubic-time bouncers with a closed parameter family and a parity invariant), with a single sweep level and an end-word automaton",
+  "class": "Cubic-time bouncer: left arrivals are C(a,b) = [A:blank] 1^a 4 5^b with a>b, a-b odd; one superround maps C(a,b) -> C((a+3b+3)/2,(a-b+1)/2); decided non-halting (B never reads 2)",
+  "summary": "From step 5 on, every new left record (head in A on a fresh blank at -k) has the tape 0 1^a 4 5^b, with (a,b) = (floor(3(k-1)/2)+1, floor(k/2)) and time t_k=(k+1)^3-3. A superround is a setup (C(a,b) -> pivot P(a+1,0,5^b) in a+6 steps), a+1 pivot rounds P(j,m,E) -> P(j-1,m',E') of time 2m+3 or 2m+7 (A1=3R over 1^m, an end-word transient, A3=1L back), and a final rule P(0,m,2 5^c) -> C(m+1,c) in 2m+2 steps. The end word E is an automaton over {5^c, 0 5^c, '', 4 5^c, 2 5^c} (five rules). For b>=1, a>b, a-b odd the composite is C(a,b) -> C((a+3b+3)/2,(a-b+1)/2) with a'-b'=2b+1 odd and a'>b', so the domain is closed; superround times are 12n^2+18n+7 (C(3n-1,n)) and 12n^2+30n+19 (C(3n+1,n)), which sum to (2n+2)^3-(2n+1)^3 and (2n+3)^3-(2n+2)^3. a-b even gives the end word 4 5^c at j=0, a garbage tape that halts after m+1 steps (B reads 2), so the parity invariant is essential; the orbit never leaves the domain, so B2 is never read. Right records: t_R(k) = k^3+k^2/2+2k-4 (k even), k^3+(k^2-1)/2+3k-3 (k odd), verified on 4000 records. fastsim: no halt to 1e12 steps, width 19,999, exponent 0.333, B2 usage 0.",
+  "growth_law": "width ~ t^(1/3) (exponent 0.333): left record k at t_k=(k+1)^3-3, position -k; right record k at k^3+k^2/2+2k-4 (k even) or k^3+(k^2-1)/2+3k-3 (k odd)",
+  "ran_steps": 1000000000000.0,
+  "tags": [
+   "bouncer",
+   "cubic",
+   "macro-rules",
+   "parity-invariant",
+   "proof-draft",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Feed the pivot rules (five end words), the setup lemma and the final rule to the lemma engine (./bb lemma 29 ...) for symbolic sweep proofs replacing the grid regression.",
+   "Formalise the closed superround map and the a-b odd invariant in Rocq (skeleton as for #24/#26/#28).",
+   "Run FAR and ./bb frontier 29 (bb toolchain unavailable) and have the paper proof independently reviewed."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts (proof-draft): setup lemma, five pivot-round rules and two final rules with exact step counts compose to C(a,b) -> C((a+3b+3)/2,(a-b+1)/2) for all a>b, a-b odd, b>=1 (and C(1,0) -> C(2,1)); the domain is closed; the orbit is entered at C(1,0) after 5 steps by direct simulation; B is entered only via A0/A4 onto 5, 0 or 3 and never reads a 2 on the orbit. See holdout29_PROOF.md and holdout29_proof_check.py. Script-checked only: not Rocq-verified, not independently reviewed."
+   ],
+   "computed": [
+    "fastsim vs naive engine: identical steps, tape extent, usage counts and record counts at 2e8 steps; fastsim alone to 1e12 steps (15.5 s): no halt, B2 never read, width 19,999, exponent 0.333.",
+    "holdout29_proof_check.py: setup 1066, round rules 8060, final rules 480, superround 1066 grid points (a-b even gives garbage that halts after m+1 steps; a<b off-orbit), family n<200 with exact superround times, domain closure, left record formula k<3000, macro orbit = naive tape at 157 left arrivals to 4.0e6 steps, fastsim --at --dense equals the macro tape at k=10..9999 (t up to 999,999,999,997), 4000 left and 4000 right records match; 0 failures.",
+    "Left record k at t_k=(k+1)^3-3 (9999 records to 1e12 steps); right records t_R(k)=k^3+k^2/2+2k-4 (k even), k^3+(k^2-1)/2+3k-3 (k odd), 4000 verified."
+   ],
+   "open": [
+    "Not formalised in Rocq/Lean and not independently reviewed.",
+    "The sweep inductions (A1=3R over 1^m, A3=1L over 3^k) and the five end-word transients are one-line table lemmas argued by hand and regression-checked on grids; not machine-checked symbolically.",
+    "FAR ladder and frontier tools were not run (bb toolchain unavailable)."
+   ]
+  },
+  "_dir": "000029",
+  "ran_steps_fmt": "1.00e+12",
+  "difficulty": 2.6,
+  "dlo": 2.2,
+  "dhi": 3.0,
+  "p_resolve": 1.0,
+  "effort": "done (formalisation only)",
+  "p_halt": 0.0003
+ },
+ {
+  "index": 30,
+  "machine": "1RB3LA4RA1RB5LA0LA_2LA5RB4RB3RA---0LB",
+  "halt_cells": [
+   "B4"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "nested Fibonacci-type counter, log-width, golden-ratio record times",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 2,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "macro-rules for the nested Fibonacci cascade (turns per cycle 18,30,50,82,...) are not closed; need a two-level induction plus a razor-edge balance invariant j=k-3",
+  "difficulty_analogue": "Fibonacci-type counters #5 and #16, but with an irregular intermediate word and a balance condition",
+  "class": "Log-width nested Fibonacci-type counter; exact record laws and a one-parameter tape family F(k) with an exact return rule",
+  "summary": "No halt to 5.16e10 steps; B4 (halt cell) never read; width exponent ~0.06. Left records n=1..47 (to 1.41e11 steps) at t_n=34F_n+22F_{n-1}-9n-22; right records E_m=t_m+3m at cell 2m (cell 2m+1 at E_m+1, m<=40). At left records the tape is the family F(k)=0 3^k (23)^(k-3) 2 0232 (head on fresh blank, state A), and F(k)->F(k+1) takes exactly 34F_{k-1}+22F_{k-2}-9 steps (checked from synthetic tapes k=3..33). Negative test: 0 3^k (23)^j 2 0232 halts for every j!=k-3 (k=3..8, j=0..13), so the real orbit sits on a razor edge. Halting reduction: 4 is written only by one transition and B reads a 4 only in three ways, none observed. No closed macro-rule system or inductive proof of the inner cascade.",
+  "growth_law": "width ~ 2 log_phi t (exponent 0.06); left record n at 34F_n+22F_{n-1}-9n-22 (position -n); right record 2m at t_m+3m",
+  "ran_steps": 148000000000.0,
+  "tags": [
+   "counter",
+   "fibonacci-recurrence",
+   "log-width",
+   "verified-law",
+   "razor-edge"
+  ],
+  "next_steps": [
+   "Derive macro-rules for the inner cascade (turn counts 18,30,50,82,...) from F(k) and prove F(k)->F(k+1) by induction.",
+   "Prove the balance invariant j=k-3 is preserved (the negative test shows any other j halts).",
+   "Prove B never reads 4, then formalise (skeleton as #17/#24)."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim equals naive engine at 2e8 steps; no halt to 5.16e10 steps; B4 never read.",
+    "Left records t_n=34F_n+22F_{n-1}-9n-22 exact for n=1..47 (to 1.41e11 steps).",
+    "Right records E_m=t_m+3m at cell 2m and E_m+1 at 2m+1, m<=40.",
+    "Tape at left records is F(k)=0 3^k (23)^(k-3) 2 0232 for k=3..44.",
+    "Rule F(k)->F(k+1) in 34F_{k-1}+22F_{k-2}-9 steps verified from synthetic tapes k=3..33 (holdout30_proof_check.py).",
+    "Negative test: 0 3^k (23)^j 2 0232 halts for all j!=k-3 (k=3..8, j=0..13 within 3e6 steps)."
+   ],
+   "open": [
+    "No inductive proof of F(k)->F(k+1) for all k; intermediate configs are irregular words over {1,3,4}.",
+    "No proof that B never reads 4.",
+    "FAR ladder not run."
+   ]
+  },
+  "_dir": "000030",
+  "ran_steps_fmt": "1.48e+11",
+  "difficulty": 4.4,
+  "dlo": 3.6,
+  "dhi": 5.2,
+  "p_resolve": 0.67,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 148000000000.0,
+    "note": "Run to 1.48e11, B4 unread. Halt symbol 4 bounded: 89M writes in 1e9 steps, max lifetime 216, max 36 live."
+   }
+  ],
+  "p_halt": 0.005
+ },
+ {
+  "index": 31,
+  "machine": "1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA",
+  "halt_cells": [
+   "B2"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "rotor-router (cyclic-rotor) walk with boundary carry; sqrt-width right frontier, log-width left side, Narayana-cows (rho=1.4656) record growth",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 2,
+  "d_hierarchy": 3,
+  "d_law": 3,
+  "d_arithmetic": 3,
+  "d_chaos": 2,
+  "difficulty_route": "left-record skeleton obeys s(n+1)=s(n)+s(n-2)+O(10) but with irregular +-15 corrections: no fixed-order linear recurrence, no closed tape family, no return rule; need a rotor-router / odometer invariant for the whole tape",
+  "difficulty_analogue": "Narayana-type counters, but the right side is a diffusive rotor walk (width ~ sqrt t) as in the rotor-router models; no close analogue among #17-#30",
+  "class": "Rotor-router counter: bulk cells cycle 1->3->4->5->1 with exit directions R,L,L,R; B is a boundary/carry state; sqrt-width right, log-width left, left record times grow by rho^2=2.148 per record",
+  "summary": "No halt to 9.68e10 steps; B2 (halt cell) never read; width exponent ~0.49 (sqrt type). fastsim equals naive at 2e6/2e7/2e8. Left records n=1..39 (to 6.8e10) at 3,10,39,70,103,200,... with consecutive ratio -> rho^2=2.148 (rho=1.4656, x^3=x^2+1); NO linear recurrence of order<=13 (with constant, n, n^2, parity) fits them. Right records at cell m: pairs (m, m+1 at +1), head on a fresh blank, the frontier leaves 1 2 pattern and the tape holds no 2. Left record tape = 0 (455)^k <irregular skeleton> (45)^h [3] with (n-2)//3<=k<=n//3; skeleton run lengths (4-runs, 5-runs, alternating-region length 313,463,673,979,1431,2099,... ) form ONE sequence s(n) shifted one index per record with s(n+1)-s(n)-s(n-2) in [-16,3] (not constant). Rotor-router model: A on 1,3,4,5 cycles 1->3->4->5->1 exiting R,L,L,R; visit counts form a tent (slope 4 right, ~11/3 left). Halting reduction: only B0 writes 2, and B reads a 2 only if it enters B moving right (A0 or B4 transitions) onto a 2 at the frontier. No macro-rule system, no tape family, no proof.",
+  "growth_law": "width ~ sqrt(t) (exponent 0.49); left record n at t_n with t_{n+1}/t_n -> rho^2 (1.4656^2=2.148), t_n ~ c*rho^(2n); right records pair (m,m+1) at E, E+1",
+  "ran_steps": 173000000000.0,
+  "tags": [
+   "counter",
+   "rotor-router",
+   "narayana",
+   "sqrt-width",
+   "log-width-left",
+   "verified-law",
+   "irregular"
+  ],
+  "next_steps": [
+   "Prove the rotor-router/odometer description (visit counts mod 4 give the symbol) and state the tent profile as an invariant.",
+   "Find a renormalisation map T_n -> T_{n+1} for the left-record skeleton (the O(10) irregular correction in s(n+1)=s(n)+s(n-2) is the obstruction).",
+   "Prove B never reads 2: the frontier cell is always entered by A reading 0 and B reads the 2 only from A0 or B4 right-moves."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Transition-table lemmas: only B0 writes 2, B2 is the only halt, entry into B moving right only via A0 or B4 read off the table (holdout31_proof_check.py section 0).",
+    "fastsim equals naive at 2e6, 2e7 (checker) and 2e8 steps; no halt to 9.68e10 steps; B2 never read.",
+    "Left records n=1..33 (to 6.98e8; 39 to 6.8e10 offline) listed in the checker; ratio -> rho^2 within 0.02.",
+    "Left-record tape starts 0 (455)^k with (n-2)//3<=k<=n//3, no 2 on tape (n=8..33).",
+    "Right records come in pairs (m at E, m+1 at E+1); head on a fresh blank at each record (m<=40).",
+    "No fixed-order linear recurrence (order<=13, with 1,n,n^2, parity) fits t_n; skeleton sequence s(n) satisfies s(n+1)=s(n)+s(n-2)+e with e in [-16,3] for n=26..41 (offline)."
+   ],
+   "open": [
+    "No tape family / return rule at left records; no macro-rule table.",
+    "No proof that B never reads 2.",
+    "FAR ladder not run."
+   ]
+  },
+  "_dir": "000031",
+  "ran_steps_fmt": "1.73e+11",
+  "difficulty": 6.8,
+  "dlo": 6.0,
+  "dhi": 7.6,
+  "p_resolve": 0.25,
+  "effort": "20+ sessions, outcome uncertain",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 173000000000.0,
+    "note": "Run to 1.73e11. Tracked symbol 2 (the halting precursor): 18,121 writes, max live 1, max lifetime 28 (18,120 live 4-7): local."
+   }
+  ],
+  "p_halt": 0.011
+ },
+ {
+  "index": 32,
+  "machine": "1RB2LA1LA4LB2RB---_2LA5LA3RB5RB3RA4LA",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "base-3 nested counter with exact 3-rule first-arrival macro law A(m)->B(m)->C(m+1)->A(m+4); log-width, 81=3^4 record-time ratio per 3 right records",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 1,
+  "d_arithmetic": 1,
+  "d_chaos": 0,
+  "difficulty_route": "inner base-3 counter producing the 24*3^m+7, 72*3^m+5, 324*3^m-15 times is unexplained: need sweep lemmas on the (23)^m region giving a self-similar recursion in m, plus a prefix-digit invariant (prefixes 135/155 halt at A5) and an argument that A5 is never read",
+  "difficulty_analogue": "closest to #30 (nested counter, log width) but with an exact closed-form record law and a clean right-edge tape family; unlike #29 no single sweep level",
+  "class": "Log-width nested ternary counter; right-edge records at 133(23)^m 0 / 3320 / 33230 with exact times; T_{j+1}=81 T_j+240 j+177",
+  "summary": "No halt to 2.2e10 steps; A5 (halt cell) never read. fastsim equals naive at 2e8. Width exponent ~0.05 (log width, width=2m+4). Right records r=2..17 are exact: tape 133(23)^m followed by 0 / 3320 / 33230, head on the right edge in B. Exact macro law (m=0..13 checked, first-arrival): A(m)=133(23)^m 0 -> B(m)=133(23)^m 3320 in 24*3^m+7; B(m)->C(m+1)=133(23)^(m+1) 33230 in 72*3^m+5; C(m+1)->A(m+4) in 324*3^m-15; composite A(m)->A(m+4) in 420*3^m-3. Orbit visits A(4j) at t=(21*81^j-12j+3)/4 (6, 423, 34440, 2790057, 225995274, 18305618091). Conditional on the rules for all m the machine never halts. Not proved: the inner counter and A5 unreachability for all m; prefixes 135/155 halt, so a prefix invariant is needed.",
+  "growth_law": "width ~ 2*log_3 t (A(m): 2m+4 cells, t~(21/4)81^(m/4)); right record time at A(4j)=(21*81^j-12j+3)/4; t_{r+3}=81 t_r+240j+177",
+  "ran_steps": 1480000000000.0,
+  "tags": [
+   "counter",
+   "nested",
+   "log-width",
+   "macro-law",
+   "verified-law",
+   "base-3"
+  ],
+  "next_steps": [
+   "Find sweep lemmas for the region (23)^m (turn-point trace at m=3 shows the middle filling with 4s and prefix digits 1ab cycling with period 160) and prove R1-R3 by induction on m.",
+   "Prove an invariant for the prefix digits (135.. and 155.. halt at A5) and hence that A5 is never read.",
+   "Check the prediction A(24) at t=(21*81^6-69)/4 ~ 1.48e12 with a faster engine."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim equals naive at 2e8 steps; no halt to 2.2e10; A5 never read; width exponent 0.05.",
+    "Right records r=2..17 (t to 1.83e10) are exactly the configurations 133(23)^m followed by 0, 3320, 33230 (checker).",
+    "Macro-rules R1 A(m)->B(m) in 24*3^m+7, R2 B(m)->C(m+1) in 72*3^m+5, R3 C(m+1)->A(m+4) in 324*3^m-15 hold exactly (tape, head, state, first arrival) for m=0..13.",
+    "A(4j) reached at t=(21*81^j-12j+3)/4, j<=5; T_{j+1}=81T_j+240j+177.",
+    "Prefix variants: 153(23)^m0->133(23)^(m+1)0 in 6*3^m+3; 123(23)^m0->133(23)^(m+1)0 in 18*3^m-1 (m<=3); 135.., 155.. prefixes halt at A5."
+   ],
+   "open": [
+    "Rules R1-R3 for all m (inner counter) unproved.",
+    "No proof that A5 is never read.",
+    "FAR ladder not run (bb toolchain unavailable)."
+   ]
+  },
+  "_dir": "000032",
+  "ran_steps_fmt": "1.48e+12",
+  "difficulty": 3.5,
+  "dlo": 2.7,
+  "dhi": 4.3,
+  "p_resolve": 1.0,
+  "effort": "about 1 session",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 1000000000.0,
+    "note": "The stored prediction was tested: at t = (21*81^6-69)/4 = 1,482,755,066,508 the real orbit is in state B on tape `1 3 3 (23)^24 0` = A(24) exactly (fastsim --at --dump), 5,682 s run, A5 unread (usage has no A5). That is the first exact check beyond the m<=13 range of the macro law (j=6 of the A(4j) chain). Halt symbol 5 is a long-lived digit (83M writes in 1e9 steps, lifetimes to 2.6e8), so the prefix invariant is still the missing piece."
+   }
+  ],
+  "p_halt": 0.003
+ },
+ {
+  "index": 33,
+  "machine": "1RB2RA3LB4LB---2LB_2LA5RB1RA1LB1LA1LA",
+  "halt_cells": [
+   "A4"
+  ],
+  "status": "proven-nonhalting",
+  "evidence": "proof-draft",
+  "zoology": "Counter",
+  "zoology_sub": "Collatz-shaped but unconditional 3/2 map on pure 1^n blocks (n=1 mod 4 -> (3n+3)/2, n=3 mod 4 -> (3n-7)/2, odd n>=17 closed); seven macro rules built from four sweep lemmas; sqrt width",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 0,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "done (script-checked macro-rule proof); remaining work: symbolic run-length proof of the six rules (the grid/shape-stability check is not symbolic) and Rocq formalisation",
+  "difficulty_analogue": "#29 and #28 (closed macro-rule system with a parity/residue invariant); the map n -> 3n/2 looks Collatz-like but has no branching on the orbit that escapes the domain",
+  "class": "Sqrt-width bouncer/counter: pure blocks 1^n (head in A on a fresh blank) obey n -> (3n+3)/2 (n=1 mod 4) or (3n-7)/2 (n=3 mod 4); cycle times 175m^2+390m-9 / 175m^2+530m+22 for n=7+10m; decided non-halting",
+  "summary": "From t=715 the orbit sits in the closed family of pure blocks P(n)=1^n, odd n>=17, entered at P(27). One cycle is P(n) -> E(0,(n-17)/2) in 2n+55 steps, then (E -> D in 151, D(a,k) -> E(a+6,k-2) in 137+28a/3, k>=2) repeated (n-17)/4 times, then D(a,0) -> F(a+6) in 111+14a or D(a,1) -> F(a+4) in 91+28a/3, F(X) -> G(X) in 141 and G(X) -> P(X+21) in 235. Configurations: E(a,k)=12 1^6 (12)^5 1^a (12)^k 2, D(a,k)=1^15 (12)^2 1^a (12)^k 2, F(X)=111 (12)^8 1^X, G(X)=12 1^12 (12)^3 1^X. All rules are loops of four sweep lemmas (RA: A over 1s, RB: B over 1s, ALT5, DL: an 11-step iteration over 2 2 2). The composite map is n -> (3n+3)/2 for n=1 mod 4 and (3n-7)/2 for n=3 mod 4, always odd and >=17, so the family is closed and the orbit is unconditional (no free branching). Halting needs A to read a 4; every written 4 is read at once by B (A3 count = B4 count), A4 never on the orbit. fastsim: exact tape P(n) at 22 predicted cycle times to 4.6e10 steps.",
+  "growth_law": "width ~ sqrt(t) (exponent 0.498); pure block P(n_j) at t_j with n_{j+1}=(3n_j+3)/2 or (3n_j-7)/2; n=7+10m costs 175m^2+390m-9 (m even) or 175m^2+530m+22 (m odd) steps; P(27) at t=715, P(37) 2186, P(57) 5373, P(87) 12420, P(127) 26731",
+  "ran_steps": 46416650493.0,
+  "tags": [
+   "bouncer",
+   "sqrt-width",
+   "macro-rules",
+   "sweep-lemmas",
+   "3/2-map",
+   "proof-draft",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Symbolic run-length proof of rules E->D, D->E, D->F, F->G, G->P, P->E (replace the shape-stability check by exponents-affine execution; a first symbolic executor was started but not finished).",
+   "Formalise the closed map and the sweep lemmas in Rocq.",
+   "Independent review; FAR ladder not run (bb toolchain unavailable)."
+  ],
+  "claims": {
+   "proven": [
+    "Never halts (proof-draft): the family P(n), odd n>=17, is closed under seven exact macro rules (E->D 151 steps; D(a,k)->E(a+6,k-2) 137+28a/3; D(a,0)->F(a+6) 111+14a; D(a,1)->F(a+4) 91+28a/3; F->G 141; G->P(X+21) 235; P(n)->E(0,(n-17)/2) 2n+55) giving n->(3n+3)/2 or (3n-7)/2; orbit entered at P(27), t=715; A4 never read since every written 4 is consumed by B3 immediately. See holdout33_PROOF.md and holdout33_proof_check.py. Script-checked only; rule proofs rest on a four-lemma loop decomposition with grid and shape-stability checks, not on a symbolic induction; not Rocq-verified, not independently reviewed."
+   ],
+   "computed": [
+    "holdout33_proof_check.py (full mode, 6 s, 0 failures): naive 3e6 steps, A4 never read, A3 reads = B4 reads; DL 11-step identity for all 36 neighbour pairs; rules on grids (E->D a<=45,k<=30; D(a,k)->E a=0..45 step 3, k=2..30; D(a,0)->F and D(a,1)->F a<=90; F->G and G->P X<100; P->E odd n 17..299); D(3i,k) loop skeleton constant (46 items; 35 for k=1) for i=2..30 with loop counts affine in i and in k; closure of odd n in [17,20001]; cycle-time formulas; macro orbit = naive arrive() chain for 9 cycles (exact tapes and step counts); naive run in state A on a fresh blank before 1^n at the 6 first predicted (t,n).",
+    "fastsim --at --dense gives state A, head on the new blank, tape 1^n exactly at the predicted times for 22 consecutive cycles (j=1..22, n up to 182,067, t up to 4.64e10).",
+    "Width exponent 0.498; usage A3 = B4 throughout."
+   ],
+   "open": [
+    "Rules are verified on finite grids and by loop-shape stability, not proved symbolically for all parameters.",
+    "Not formalised in Rocq/Lean, not independently reviewed; FAR/frontier tools not run."
+   ]
+  },
+  "_dir": "000033",
+  "ran_steps_fmt": "4.64e+10",
+  "difficulty": 3.0,
+  "dlo": 2.6,
+  "dhi": 3.4,
+  "p_resolve": 1.0,
+  "effort": "done (script-checked proof); remaining work is formalisation",
+  "p_halt": 0.0008
+ },
+ {
+  "index": 34,
+  "machine": "1RB3RA4LB5LA1RB3RB_2LA---5RB3LB1LA4RA",
+  "halt_cells": [
+   "B1"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "log-width hierarchical binary counter: pass P(m) -> P(m+4) in 28*2^m-17 steps (m=1 mod 4, doubling T(m+1)=2T(m)+17 inside a pass); exact arrival times t_n=(896*16^n-191)/15-17n",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 1,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "pass lemma P(m)->P(m+4) by induction on a doubling sub-pass (T(m+1)=2T(m)+17), then closure m=1 mod 4 and a no-B1 invariant",
+  "difficulty_analogue": "#32 and #3 (log-width nested counters with an exact first-arrival law); same method as #17",
+  "class": "Log-width hierarchical counter: orbit sits in P(m)=[A:0] 5^m 3 4, m=1 mod 4, with P(m)->P(m+4) in 28*2^m-17 steps",
+  "summary": "From t=47 the head is in A on a blank before 5^5 3 4 = P(5) and the orbit runs P(5)->P(9)->P(13)... Exact pass law (m=1..25 checked on synthetic tapes, naive m<=15): odd m: P(m)->P(m+4) in 28*2^m-17 steps; even m: P(m)->P(m+1) in 3.5*2^m-3 (never on the orbit). Arrival times t_n=(896*16^n-191)/15-17n (t_0=47, t_1=926, t_7=16,034,544,440), t_{n+1}=16t_n+255n+174. Inside a pass the left word over {1,3,4} runs through a binary-counter-like cycle; T(m+1)=2T(m)+17. fastsim --at --dense gives the exact tape P(5+4n) at t_n for n=1,3,5,6,7. B1 never read to 4.3e10 steps; usage A0=15 A2=15 B0=16 B2=1 in 2e8 steps. Not proved: the pass lemma for all m (internal counter) hence closure and the no-B1 invariant.",
+  "growth_law": "width ~ log2 t: P(m) has m+3 cells; arrival t_n=(896*16^n-191)/15-17n at tape 5^(5+4n) 3 4, left edge -(n+3) approx",
+  "ran_steps": 260000000000.0,
+  "tags": [
+   "counter",
+   "log-width",
+   "hierarchical",
+   "doubling",
+   "verified-law",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Derive the sub-pass family inside a pass (left word over {1,3,4}, right shapes 4555534/1551334/45551334/15555534) and prove P(m)->P(m+4) by induction using T(m+1)=2T(m)+17.",
+   "Prove B never reads 1 inside a pass (B entered via A0/A2/A4/A5 only onto non-1 cells).",
+   "Rocq formalisation; FAR ladder and bb frontier not run."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim equals naive at 2e8 steps; no halt to 4.3e10 steps (60 s); B1 never read; width exponent 0.05.",
+    "Pass law P(m)->P(m+4) in 28*2^m-17 steps (odd m) verified naive m<=15 and fastsim synthetic m<=25; even m: P(m)->P(m+1) in 3.5*2^m-3.",
+    "Orbit enters P(5) at t=47; arrival times t_n=(896*16^n-191)/15-17n, t_{n+1}=16t_n+255n+174; exact tape P(5+4n) in state A at t_n for n=1,3,5,6,7 (t to 1.6e10) via fastsim --at --dense.",
+    "holdout34_proof_check.py (full, 5 s): 0 failures.",
+    "Usage 2e8 steps: A1=28,571,438 A3=57,142,832 A4=14,285,723 A5=28,571,406 B3=28,571,412 B4=14,285,715 B5=28,571,427; A0=15 A2=15 B0=16 B2=1 B1=0."
+   ],
+   "open": [
+    "Pass lemma not proved for all m: internal counter not abstracted, so no proof that the orbit stays in the family or that B never reads 1.",
+    "Not formalised; FAR ladder and frontier tools not run."
+   ]
+  },
+  "zoo_family": "Counter, nested or multi-mode",
+  "zoo_family_code": "C3",
+  "zoo_measured": "frozen/log both sides (exp 0.05), width 35 at 3e9, 9 left records, usage dominated by 7 transitions; A0,A2,B0,B2 used 15,15,16,1 times in 2e8 steps",
+  "zoo_regularity": "left records exact t_{n+1}=16t_n+255n+174 (order-1 exponential); right records exp-type, no quasi-polynomial",
+  "zoo_flags": [
+   "only 9 left records at 3e9: law rests on exact arrival-tape checks (n<=7), not on many records"
+  ],
+  "zoo_proof_direction": "Sub-pass lemma Q(j) with Q(j+1)=2*Q(j)+17 steps on the left word over {1,3,4}, then closure of m=1 mod 4 and a no-B1 invariant.",
+  "_dir": "000034",
+  "ran_steps_fmt": "2.60e+11",
+  "difficulty": 3.9,
+  "dlo": 3.1,
+  "dhi": 4.7,
+  "p_resolve": 0.77,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 130000000000.0,
+    "note": "t_8 = 256,552,712,999 confirmed exactly: left record 11 occurs at that step and the tape is P(37) = `[A:0] 5^37 3 4` (law (896*16^n-191)/15-17n predicted it before simulation). Run to 1.3e11 separately, B1 unread; halt symbol 1 long-lived."
+   }
+  ],
+  "p_halt": 0.003
+ },
+ {
+  "index": 35,
+  "machine": "1RB2RB1RB3LA0LA---_2LA5RB3RB4LB2LB3RA",
+  "halt_cells": [
+   "A5"
+  ],
+  "status": "undecided",
+  "evidence": "verified-law",
+  "zoology": "Counter",
+  "zoology_sub": "bounce-counter: sqrt-width left, log-width right; first-arrival law F(a,b)=3^a 1 3^b [B:0] -> F(a+2^b-1,b+2) (b odd) in [(14*2^b-4)a+7*4^b+33*2^b-6b-31]/3 steps; 2^b left records per pass; orbit b_n=2n-5",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 3,
+  "d_law": 1,
+  "d_arithmetic": 3,
+  "d_chaos": 0,
+  "difficulty_route": "sub-pass lemma on the counter word w (ruler-like depth sequence, three-bounce cycle), induction on b for F(a,b)->F(a+2^b-1,b+2), then closure of odd b and an A-never-enters-onto-5 invariant",
+  "difficulty_analogue": "#34 and #28 (hierarchical binary counters with an exact pass law), with a second counter level and sqrt left growth",
+  "class": "Bounce-counter: orbit in F(a,b)=3^a 1 3^b [B:0], b odd, F(a,b)->F(a+2^b-1,b+2) in an exact closed-form number of steps",
+  "summary": "From t=40 every right record is F(a,b) = 3^a 1 3^b with the head in B on a fresh blank, b = 2n-5 odd, a_n = (2^(2n-5)-32)/3+14-n. Exact pass law for odd b (naive b<=9, fastsim b<=15, a to 12345): F(a,b)->F(a+2^b-1,b+2) in T(a,b)=[(14*2^b-4)a+7*4^b+33*2^b-6b-31]/3 steps, left edge moving exactly 2^b cells. Right-record times 40, 333, 4386, 67839, 1083908, 17372081, 278220806, 4453209859 match fastsim exactly (tape and state). Even b gives a different shape 3^(a+2^b-1) 2 3^(b+1) (off orbit). Inside a pass: 2^b left records in a three-bounce cycle, ruler-like right turning depths, a counter word over {2,3,4}. No halt to 5.8e10 steps; A5 never read. Not proved: the pass lemma for all odd b (inner counter) hence closure and the A5-never-read invariant.",
+  "growth_law": "left ~ sqrt(t) (exponent 0.499), right logarithmic: right records at t_{n+1}=t_n+T(a_n,b_n) (ratio -> 16), width ~ 2^(2n-5)/3 at record n",
+  "ran_steps": 1140000000000.0,
+  "tags": [
+   "counter",
+   "bounce-counter",
+   "hierarchical",
+   "ruler-gaps",
+   "verified-law",
+   "fastsim"
+  ],
+  "next_steps": [
+   "Decode the counter word w (b=7: left-record words) and derive a sub-pass recursion Q(j); prove F(a,b)->F(a+2^b-1,b+2) by induction on b.",
+   "Prove A never enters onto a 5 (5s are written only by B1, erased only by B5) inside the pass.",
+   "Rocq formalisation; FAR ladder and bb frontier not run."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "fastsim equals naive at 2e8 steps; no halt to 5.8e10 steps; A5 never read; left width exponent 0.499, right log.",
+    "Pass law F(a,b)->F(a+2^b-1,b+2) in [(14*2^b-4)a+7*4^b+33*2^b-6b-31]/3 steps, left extent -2^b: naive b=1,3,5,7,9 x a=0..10; fastsim synthetic b<=15 (a up to 100) and b<=7 (a up to 12345).",
+    "Orbit enters F(2,3) at t=40; b_n=2n-5, a_{n+1}=a_n+2^b_n-1=4a_n+3n-11, a_n=(2^(2n-5)-32)/3+14-n; right records t_4..t_11 = 40, 333, 4386, 67839, 1083908, 17372081, 278220806, 4453209859 equal fastsim records and exact tapes.",
+    "Even b: first new right cell has tape 3^(a+2^b-1) 2 3^(b+1) (negative check).",
+    "Table: A5 only halt; 5 written only by B1, erased only by B5; A entered by A3,A4,B0 (left) and B5 (right).",
+    "holdout35_proof_check.py: 0 failures."
+   ],
+   "open": [
+    "Pass lemma for all odd b not proved (inner counter word and ruler-like depth sequence not abstracted).",
+    "No proof that A never reads a 5; FAR ladder and frontier tools not run; not formalised."
+   ]
+  },
+  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+  "zoo_family_code": "BC",
+  "zoo_measured": "left sqrt (exp 0.499), right log; fastsim 5.8e10 steps; 11 right records known (t_4..t_11 exact)",
+  "zoo_regularity": "right records exact: t_{n+1}=t_n+T(a_n,b_n) with a_n=(2^(2n-5)-32)/3+14-n, b_n=2n-5 (ratio -> 16)",
+  "zoo_flags": [
+   "law rests on exact first-arrival checks on a two-parameter family, not on a derived macro-rule; left records ~ sqrt(t)"
+  ],
+  "zoo_proof_direction": "Sub-pass lemma on the counter word w (recursion in the counter depth), induction on b, closure of b odd, A-never-onto-5 invariant.",
+  "_dir": "000035",
+  "ran_steps_fmt": "1.14e+12",
+  "difficulty": 4.4,
+  "dlo": 3.6,
+  "dhi": 5.2,
+  "p_resolve": 0.67,
+  "effort": "2-4 sessions",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 172000000000.0,
+    "note": "Two more out-of-sample predictions confirmed exactly: t_12 = 71,260,506,280 with tape 3^174754 1 3^19 [B:0], and t_13 = 1,140,214,473,973 with tape 3^699041 1 3^21 [B:0] (predicted from F(a,b) -> F(a+2^b-1,b+2) and the closed-form step count). Run to 1.72e11 on the real orbit, A5 unread. Halt symbol 5 bounded (max lifetime 26)."
+   }
+  ],
+  "p_halt": 0.0022
+ },
+ {
+  "index": 77045,
+  "machine": "1RB5RB2LA4RA5RA1LA_2LB3RA2LB------4LA",
+  "halt_cells": [
+   "B3",
+   "B4"
+  ],
+  "status": "undecided",
+  "evidence": "proof-draft",
+  "zoology": "Counter",
+  "zoology_sub": "base-3 mixed-radix with reflecting wall",
+  "zoology_confidence": "evidence-based",
+  "d_abstraction": 1,
+  "d_hierarchy": 2,
+  "d_law": 1,
+  "d_arithmetic": 2,
+  "d_chaos": 0,
+  "difficulty_route": "pump lemmas via the learned grammar; port the Rocq draft",
+  "difficulty_analogue": "shift-overflow counters, mixed digits",
+  "class": "Exponential counter (base-3 mixed-radix) with reflecting wall",
+  "summary": "A permanent 2 acts as a reflecting wall; the tape between wall and left edge is a counter (top bit in {1,5}, even-position digits in {3,4,5}, odd positions 5). Each macro-step increments the counter by 1 and the total step counts give T(m+2) = 3T(m) + 14(m+1). A Rocq formalisation of the invariant and macro-steps is written but NOT compiled (no Rocq in the authoring sandbox); every lemma statement was checked on 929 instances with a Python port.",
+  "growth_law": "left records at T(m): T(m+2) = 3 T(m) + 14(m+1); T(m) = 18*3^(m/2) - 7m - 14 (even m), 10*3^((m+1)/2) - 7m - 14 (odd m)",
+  "ran_steps": 65000000000.0,
+  "tags": [
+   "exponential-counter",
+   "reflecting-wall",
+   "rocq-draft"
+  ],
+  "next_steps": [
+   "Port the learned grammar (analysis/grammar.json) into the Rocq draft as the macro-step statements and compare with proofs/BB26_holdout_nonhalt.v.",
+   "Compile proofs/BB26_holdout_nonhalt.v with Rocq and fix tactic errors.",
+   "Have the lemma statements independently reviewed (an earlier reviewer thought there were holes)."
+  ],
+  "claims": {
+   "proven": [],
+   "computed": [
+    "Simulated to ~7e9 steps without halting; B3/B4 never read.",
+    "T(m+2) = 3T(m)+14(m+1) verified for m<=36 (6.97e9 steps).",
+    "Python port of the Rocq definitions passes 929 instance checks of every lemma statement (macro-steps, parity, shape lemmas).",
+    "Brute-force check over all counter configurations n=2..11 (1,452 configs) of the macro-step rules.",
+    "Counter model (./bb counters 77045): block starts per parity class 18*3^k - 12k - 9 and 30*3^k - 12k - 19 (exact for 10 blocks each); same-length event gap = 2p + {0,4}.",
+    "Pumping grammar (./bb grammar 77045): 11 pump families (units 55 -> 53, 55 -> 35, 5 -> 5, +4 each) learned from 40,181 events (3e5 steps) reproduce all 4,094,337 events to 3e7 steps with exact step times; 1,378 rule instances x 13 random tails re-run on the machine: 0 failures."
+   ],
+   "open": [
+    "Rocq file is not machine-checked: expect small tactic/syntax errors on first compile.",
+    "No independent verification of the pen-and-paper argument yet."
+   ]
+  },
+  "_dir": "077045",
+  "ran_steps_fmt": "6.50e+10",
+  "difficulty": 3.5,
+  "dlo": 2.7,
+  "dhi": 4.3,
+  "p_resolve": 0.85,
+  "effort": "about 1 session",
+  "horizon_log": [
+   {
+    "date": "2026-10-28",
+    "steps": 65000000000.0,
+    "note": "Run to 6.5e10, B3/B4 unread; halt symbols long-lived counter digits but the macro-step rules were brute-forced in the project."
+   }
+  ],
+  "p_halt": 0.0018
+ }
+]

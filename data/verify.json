@@ -1,0 +1,14 @@
+{
+ "14": {"args": ["--quick"], "note": "full run (no --quick) compiles a C simulator and takes ~20 s; add --fastsim {FASTSIM} --with-naive for the 4-engine check"},
+ "17": {"args": ["6", "300000"]},
+ "24": {"args": []},
+ "26": {"args": ["{FASTSIM}"], "env": {"BMAX": "24"}},
+ "28": {"args": []},
+ "29": {"args": ["--fastsim", "{FASTSIM}"], "note": "several minutes with the fastsim big-time checks; drop the args for the grid-only run"},
+ "30": {"args": ["{FASTSIM}", "8"]},
+ "31": {"args": ["{FASTSIM}", "12"]},
+ "32": {"args": ["--fastsim", "{FASTSIM}", "--mmax", "6"]},
+ "33": {"args": ["--quick"]},
+ "34": {"args": ["--fast", "--fastsim={FASTSIM}"]},
+ "35": {"args": ["--fast", "--fastsim={FASTSIM}"]}
+}
