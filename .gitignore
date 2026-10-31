@@ -1,0 +1,6 @@
+generated/
+work/
+__pycache__/
+*.pyc
+04_tools_code/fastsim/fastsim
+bb26_bundle.zip
