@@ -1,5 +1,8 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-01 - cleanup stage 2b: observations in one place
+- A record's prose (summary, proven/computed/open claims, next steps, horizon log) moved from `meta.json` into a marked block at the top of `machines/NNNNNN/notes.md` (`generate/observations.py`); `meta.json` keeps only structured fields. Every machine now has a `notes.md`. Records load byte-for-byte as before; the `bb cat claim/horizon/set/phalt` and `bb add` commands write to the right file. Free-form narrative below the block is never touched.
+
 ## 2026-11-01 - cleanup stage 2: machine folders vs generation
 - `machines/NNNNNN/` now holds only `meta.json` (the catalogue record, previously one entry of `data/machines.json`), `notes.md` (observations) and `proof/{proof.md,check.py}`. All 36 catalogued machines have a folder.
 - `data/machines.json` removed: `generated/machines.json` is built from the folders. Derived fields (`difficulty`, `ran_steps_fmt`, `_dir`) are no longer stored.

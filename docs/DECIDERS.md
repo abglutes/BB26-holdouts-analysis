@@ -22,4 +22,4 @@ def run(M, ctx):                       # ctx: budget, secs, machine number, help
 Closed-position-set / FAR, WFAR, NGramCPS, RepWL, CTL, finned-style certificates, translated-cycler via macro rules. Each fits as a cost-2/3 decider returning `nonhalting` at level `proven` with a verifiable certificate saved in `machines/NNNNNN/`.
 
 ## Per-machine deliverables
-`machines/NNNNNN/meta.json` (record, via `bb add N`), `notes.md` (observations), `proof/proof.md` + `proof/check.py` (built on `bb/proof.py`, exits 0; register quick args in `data/verify.json`; `bb lint` enforces the pair), then `bb add N`, `make publish`.
+`machines/NNNNNN/meta.json` + the observations block of `notes.md` (via `bb add N`; free-form analysis goes below the block), `proof/proof.md` + `proof/check.py` (built on `bb/proof.py`, exits 0; register quick args in `data/verify.json`; `bb lint` enforces the pair), then `bb add N`, `make publish`.

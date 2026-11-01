@@ -17,7 +17,6 @@
  "difficulty_route": "turning-point trace plus update rule of the zone hierarchy at right records; then an invariant that no 5 is ever written next to an A that moves right into B (halting needs B to read a 5)",
  "difficulty_analogue": "two-sided sqrt bouncers with irregular words (#25 class; #9, #15, #18)",
  "class": "Sqrt-width two-sided bouncer: right-record tapes are a 3^n prefix followed by hierarchical periodic zones and an irregular word over {0,1,2,3}",
- "summary": "Width grows like t^0.5 (exponent 0.500 over 2^10..2^36); at 1e11 steps min -155,092, max +219,175 (width 374,268; steps ~ 0.72 width^2). Every step-cell is a record on one side at very regular positions (right records come in pairs at cells 2k,2k+1; left records one per cell) but record times have irregular gaps (left times 5,20,45,62,99,154,219,244,295,500,... diffs 15,25,17,37,55,65,25,51,205,127,...; right times 1,10,11,32,33,82,83,132,133,194,195,344,...). Right-record tapes contain only 0..3, a 3^n prefix then periodic zones such as (333232323)^n, (233332323)^n, (30)^n with irregular lengths; the head is in A on the new blank. Usage after 1e11 steps: B5 = 0 (halt cell never read); B2 = A5 = 3,515,430,982 exactly (each 5 is written by B2 and consumed by A5, so none is on the tape at that moment). Halting analysis from the table: a 5 is written only by B2 (B reads 2, writes 5, moves left, stays B). B then reads the left neighbour: a 1 (175,977 of 176,365 cases in 5e6 steps) gives B1 = 3RA, which steps back onto the 5 in state A, and A5 = 2RA consumes it; a 0 (388 cases) gives B0 = 2LB, so that 5 is left on the tape. B reads a 5 (halt) only if a left-moving B reaches a 5 left behind, or an A that moves right (A0, A1, A4) lands on one. No law, macro-rule, or invariant found. Analysed with fastsim; no FAR/frontier tools (bb toolchain unavailable).",
  "growth_law": "width ~ t^0.5 (exponent 0.500); t ~ 0.72 width^2; left extent ~ 0.71 right extent (-155,092 / +219,175 at 1e11 steps)",
  "ran_steps": 168000000000.0,
  "tags": [
@@ -27,36 +26,9 @@
   "irregular-word",
   "fastsim"
  ],
- "next_steps": [
-  "Turning-point trace (as for #24/#26) over several consecutive right records to find the update map of the zone hierarchy (unit, repeat count) between records.",
-  "Fit the left/right record time sequences (diffs come in irregular groups of four) and test for a hidden counter or ruler-like structure.",
-  "Prove the 5-lifecycle lemma: every 5 left behind after B2 + B0 is first met by A5 (via B1), never by B or by A0/A1/A4 (needs an invariant on the tape around the head).",
-  "Run the FAR ladder and ./bb frontier 27 when the bb toolchain is available."
- ],
- "claims": {
-  "proven": [],
-  "computed": [
-   "fastsim vs naive engine: identical steps, tape extent, usage counts and record counts at 2e8 steps; fastsim alone to 1.0e11 steps (88 s): no halt, B5 never read.",
-   "Width exponent 0.500 (checkpoints 2^10..2^36); extremes -155,092 / +219,175 at 1e11 steps; not a translated cycler (blank-sweep detector silent).",
-   "Usage at 1e11 steps: A0 1.973e10, A1 1.758e9, A2 3.5155e9, A3 1.797e10, A4 3.5153e9, A5 3.5154e9, B0 3.5156e9, B1 2.148e10, B2 3.5154e9, B3 3.5154e9, B4 1.797e10, B5 0; B2 = A5 exactly.",
-   "Table facts: 5 is written only by B2 and is consumed only by A5 (A reading a 5 after B1 steps onto it); halting needs B to read a 5. In 5e6 steps the cell left of a fresh 5 is read by B as 1 in 175,977 cases and as 0 in 388 cases (the 0 case leaves the 5 on the tape; the final B2 = A5 count equality shows all were later consumed at that step count)."
-  ],
-  "open": [
-   "Nothing proven; no record-time law, no macro-rules, no FAR certificate (not run).",
-   "The irregular word and zone repeat counts are unexplained; a counter or chaotic map cannot be excluded.",
-   "No proof that a 5 left on the tape (B2 followed by B reading 0) is never reached by a left-moving B or by an A moving right."
-  ]
- },
  "dlo": 6.0,
  "dhi": 7.6,
  "p_resolve": 0.25,
  "effort": "20+ sessions, outcome uncertain",
- "horizon_log": [
-  {
-   "date": "2026-10-28",
-   "steps": 168000000000.0,
-   "note": "Run to 1.68e11. Key new fact: tracked symbol 5 over 3e9 steps: 106,161,456 writes, all erased, max 2 live, MAX LIFETIME 22 STEPS (106,151,783 live 2-3 steps, 9,672 live 8-15, 1 live 16-22). So the 'stranded 5' case (B2 then B0) always resolves within 22 steps: bounded, finite-state-looking. Dense tapes at 29 sampled times to 1e10 held no 5 except one transient."
-  }
- ],
  "p_halt": 0.012
 }

@@ -17,7 +17,6 @@
  "difficulty_route": "done (script-checked macro-rule proof); remaining work is a symbolic proof of the rule inductions (bb lemma) and Rocq formalisation",
  "difficulty_analogue": "cubic-time bouncers such as #22, but with an exact closing parameter family (period-3 left word, parity invariant)",
  "class": "Cubic-time nested bouncer: right-edge tapes Pre 5^a 1 (32)^k 3 cycle with period 3 (Pre = 1,3,532); decided non-halting by a mechanically checked macro-rule proof",
- "summary": "At every new right edge the tape is Pre 5^a 1 (32)^k 3 with the head in B on the fresh blank, with (Pre,a,k) = (1,2j,2j+1) -> (3,2j+1,2j+1) -> (532,2j,2j+2) -> (1,2j+2,2j+3). Between edges the head bounces: a left sweep turns (32)^k into (41)^k, the right sweep turns it back, one 5 is added on the left and one 2 on the right per bounce (4k+3 steps); when (32)^k is used up a long left sweep rewrites 5^A 3 into (14)^m and changes the left word (1 -> 3 -> 532 -> 1), then a second loop (4m+5 steps per bounce) consumes the 2s. The gaps between edges are 24j^2+44j+25, 24j^2+52j+33, 24j^2+76j+61 and the edge times t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j, so width ~ t^(1/3). Seven macro rules with exact step counts and a parity invariant (parity of A = a+k+2 is fixed by the left word) close the family; state A therefore never reads 2.",
  "growth_law": "width ~ t^(1/3) (fitted exponent 0.333): right edge 3j+4 at step t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j (~24 j^3)",
  "ran_steps": 5275187818260.0,
  "tags": [
@@ -28,26 +27,6 @@
   "proof-draft",
   "fastsim"
  ],
- "next_steps": [
-  "Feed rules R1-R5 to the lemma engine (./bb lemma 24 ...) for symbolic proofs of the run inductions, replacing the 30-40 period grid checks.",
-  "Formalise the rule closure and the parity invariant in Rocq (skeleton as for #17 / 77045).",
-  "Have the paper proof independently reviewed."
- ],
- "claims": {
-  "proven": [
-   "Never halts (proof-draft): seven macro rules R1-R5 (R3 in three left-word variants) with exact step counts carry every right-edge configuration of the family R(1,2j,2j+1) -> R(3,2j+1,2j+1) -> R(532,2j,2j+2) -> R(1,2j+2,2j+3) to the next, for all j (algebra checked for j<=100000 and by hand); the family is entered at step 72; no rule instance reads the halt cell A2. See proof.md and check.py. Script-checked only: not Rocq-verified, the sweep induction (2 states, run lemma) is argued and grid-checked up to 30-40 periods."
-  ],
-  "computed": [
-   "fastsim vs naive engine: identical steps, tape, usage counts and record counts at 2e8 steps; no halt to 5.275e12 steps (90 s run); state A never reads 2 (A2 usage 0).",
-   "check.py: R1 2520, R2 84, R3 3x140, R4 2604, R5 651 rule instances with exact step counts, 0 failures; family closure for j=1..100000; direct naive simulation confirms the composed orbit through step 2025 (n=4..13).",
-   "Closed form t(j) = 72 + 12j(j-1)(2j-1) + 134j(j-1) + 263j matches fastsim exactly at j=2000 (right record 6004 at step 192,392,282,072; record 6005 at 192,488,434,133).",
-   "Rule R3 applied in the wrong parity context halts (e.g. Z(3,3,b)); the family stays on the safe parity forever, so the parity invariant is essential."
-  ],
-  "open": [
-   "Not formalised in Rocq/Lean and not independently reviewed.",
-   "The run-sweep induction behind each rule is argued (2 states, eventually periodic after at most 2 periods) and checked on grids, not proved symbolically."
-  ]
- },
  "dlo": 3.1,
  "dhi": 3.9,
  "p_resolve": 1.0,

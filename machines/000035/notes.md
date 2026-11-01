@@ -1,5 +1,34 @@
 # Holdout #35 — `1RB2RB1RB3LA0LA---_2LA5RB3RB4LB2LB3RA`
 
+<!-- BB:OBSERVATIONS (read by generate/; edit here, keep the headings) -->
+## Observations
+
+### Summary
+From t=40 every right record is F(a,b) = 3^a 1 3^b with the head in B on a fresh blank, b = 2n-5 odd, a_n = (2^(2n-5)-32)/3+14-n. Exact pass law for odd b (naive b<=9, fastsim b<=15, a to 12345): F(a,b)->F(a+2^b-1,b+2) in T(a,b)=[(14*2^b-4)a+7*4^b+33*2^b-6b-31]/3 steps, left edge moving exactly 2^b cells. Right-record times 40, 333, 4386, 67839, 1083908, 17372081, 278220806, 4453209859 match fastsim exactly (tape and state). Even b gives a different shape 3^(a+2^b-1) 2 3^(b+1) (off orbit). Inside a pass: 2^b left records in a three-bounce cycle, ruler-like right turning depths, a counter word over {2,3,4}. No halt to 5.8e10 steps; A5 never read. Not proved: the pass lemma for all odd b (inner counter) hence closure and the A5-never-read invariant.
+
+### Proven claims
+
+### Computed claims
+- fastsim equals naive at 2e8 steps; no halt to 5.8e10 steps; A5 never read; left width exponent 0.499, right log.
+- Pass law F(a,b)->F(a+2^b-1,b+2) in [(14*2^b-4)a+7*4^b+33*2^b-6b-31]/3 steps, left extent -2^b: naive b=1,3,5,7,9 x a=0..10; fastsim synthetic b<=15 (a up to 100) and b<=7 (a up to 12345).
+- Orbit enters F(2,3) at t=40; b_n=2n-5, a_{n+1}=a_n+2^b_n-1=4a_n+3n-11, a_n=(2^(2n-5)-32)/3+14-n; right records t_4..t_11 = 40, 333, 4386, 67839, 1083908, 17372081, 278220806, 4453209859 equal fastsim records and exact tapes.
+- Even b: first new right cell has tape 3^(a+2^b-1) 2 3^(b+1) (negative check).
+- Table: A5 only halt; 5 written only by B1, erased only by B5; A entered by A3,A4,B0 (left) and B5 (right).
+- check.py: 0 failures.
+
+### Open claims
+- Pass lemma for all odd b not proved (inner counter word and ruler-like depth sequence not abstracted).
+- No proof that A never reads a 5; FAR ladder and frontier tools not run; not formalised.
+
+### Next steps
+- Decode the counter word w (b=7: left-record words) and derive a sub-pass recursion Q(j); prove F(a,b)->F(a+2^b-1,b+2) by induction on b.
+- Prove A never enters onto a 5 (5s are written only by B1, erased only by B5) inside the pass.
+- Rocq formalisation; FAR ladder and bb frontier not run.
+
+### Horizon log
+- 2026-10-28 · 172000000000.0 steps · Two more out-of-sample predictions confirmed exactly: t_12 = 71,260,506,280 with tape 3^174754 1 3^19 [B:0], and t_13 = 1,140,214,473,973 with tape 3^699041 1 3^21 [B:0] (predicted from F(a,b) -> F(a+2^b-1,b+2) and the closed-form step count). Run to 1.72e11 on the real orbit, A5 unread. Halt symbol 5 bounded (max lifetime 26).
+<!-- /BB:OBSERVATIONS -->
+
 Halt cell: **A5** (state A reading 5). Table: A0=1RB A1=2RB A2=1RB A3=3LA A4=0LA A5=---; B0=2LA B1=5RB B2=3RB B3=4LB B4=2LB B5=3RA.
 Source: line 35 of the holdout list (see `data/lists/holdouts_1-5000_and_77045.txt`).
 Status: **UNDECIDED**. Evidence: **verified-law** (exact two-parameter pass law with closed-form step count, exact orbit and exact right-record times; no inductive proof of the pass law).

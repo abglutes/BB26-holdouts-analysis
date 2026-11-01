@@ -25,8 +25,8 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 
 ## Layout
 - `bb/` CLI; `bb/deciders/` and `bb/stages/` are plug-ins (drop in a file, it is discovered; `_template.py` is the scaffold)
-- `machines/NNNNNN/` **one folder per machine, nothing else in it:** `meta.json` (catalogue record: status, evidence, observations, difficulty inputs), `notes.md` (observations, optional), `proof/` (`proof.md` + `check.py`, optional)
-- `generate/` **output generation only:** `store.py` (reads/writes the records), `catalogue.py` (md/html/xlsx builders and edit commands), `templates/`
+- `machines/NNNNNN/` **one folder per machine, nothing else in it:** `meta.json` (structured fields: status, evidence, difficulty inputs), `notes.md` (**observations**: a marked block with summary, claims, next steps, horizon log, then free-form analysis), `proof/` (`proof.md` + `check.py`, optional)
+- `generate/` **output generation only:** `store.py` + `observations.py` (read/write a record from meta.json + the notes.md block), `catalogue.py` (md/html/xlsx builders and edit commands), `templates/`
 - `data/` inputs that belong to no single machine: holdout list, `verify.json` (how to run each checker), `extra_sheets.json` (cross-machine sheets)
 - `tools/` fastsim (C, exact accelerated simulator), symlife.c
 - `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker, naive steppers, fastsim parsing); `bb lint` keeps the layout honest

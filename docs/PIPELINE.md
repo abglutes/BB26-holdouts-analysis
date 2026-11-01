@@ -42,7 +42,7 @@ triage status?
 ## 2. Deliverables for every machine (this is the whole housekeeping list)
 | file | when |
 |---|---|
-| `machines/NNNNNN/notes.md` | observations, always: status, evidence, what was run, results, what is NOT established, next steps |
+| `machines/NNNNNN/notes.md` | observations, always (block is written by `bb add`/`bb cat claim`; narrative below it): status, evidence, what was run, results, what is NOT established, next steps |
 | `machines/NNNNNN/proof/proof.md` + `check.py` | proof-draft / proven, or a conditional reduction; the checker must exit 0 (use `bb.proof`) |
 | `work/NNNNNN/meta.json` -> `make add N=N` | always: becomes `machines/NNNNNN/meta.json` (the record) and regenerates `generated/` |
 | `make horizon N=.. STEPS=.. NOTE=..` | whenever a longer no-halt run was done |

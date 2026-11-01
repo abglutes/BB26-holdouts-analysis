@@ -1,5 +1,35 @@
 # Holdout #31: `1RB3RA3LA4LA5LA1RA_2LB1LA---3LA5RB0LA`
 
+<!-- BB:OBSERVATIONS (read by generate/; edit here, keep the headings) -->
+## Observations
+
+### Summary
+No halt to 9.68e10 steps; B2 (halt cell) never read; width exponent ~0.49 (sqrt type). fastsim equals naive at 2e6/2e7/2e8. Left records n=1..39 (to 6.8e10) at 3,10,39,70,103,200,... with consecutive ratio -> rho^2=2.148 (rho=1.4656, x^3=x^2+1); NO linear recurrence of order<=13 (with constant, n, n^2, parity) fits them. Right records at cell m: pairs (m, m+1 at +1), head on a fresh blank, the frontier leaves 1 2 pattern and the tape holds no 2. Left record tape = 0 (455)^k <irregular skeleton> (45)^h [3] with (n-2)//3<=k<=n//3; skeleton run lengths (4-runs, 5-runs, alternating-region length 313,463,673,979,1431,2099,... ) form ONE sequence s(n) shifted one index per record with s(n+1)-s(n)-s(n-2) in [-16,3] (not constant). Rotor-router model: A on 1,3,4,5 cycles 1->3->4->5->1 exiting R,L,L,R; visit counts form a tent (slope 4 right, ~11/3 left). Halting reduction: only B0 writes 2, and B reads a 2 only if it enters B moving right (A0 or B4 transitions) onto a 2 at the frontier. No macro-rule system, no tape family, no proof.
+
+### Proven claims
+
+### Computed claims
+- Transition-table lemmas: only B0 writes 2, B2 is the only halt, entry into B moving right only via A0 or B4 read off the table (check.py section 0).
+- fastsim equals naive at 2e6, 2e7 (checker) and 2e8 steps; no halt to 9.68e10 steps; B2 never read.
+- Left records n=1..33 (to 6.98e8; 39 to 6.8e10 offline) listed in the checker; ratio -> rho^2 within 0.02.
+- Left-record tape starts 0 (455)^k with (n-2)//3<=k<=n//3, no 2 on tape (n=8..33).
+- Right records come in pairs (m at E, m+1 at E+1); head on a fresh blank at each record (m<=40).
+- No fixed-order linear recurrence (order<=13, with 1,n,n^2, parity) fits t_n; skeleton sequence s(n) satisfies s(n+1)=s(n)+s(n-2)+e with e in [-16,3] for n=26..41 (offline).
+
+### Open claims
+- No tape family / return rule at left records; no macro-rule table.
+- No proof that B never reads 2.
+- FAR ladder not run.
+
+### Next steps
+- Prove the rotor-router/odometer description (visit counts mod 4 give the symbol) and state the tent profile as an invariant.
+- Find a renormalisation map T_n -> T_{n+1} for the left-record skeleton (the O(10) irregular correction in s(n+1)=s(n)+s(n-2) is the obstruction).
+- Prove B never reads 2: the frontier cell is always entered by A reading 0 and B reads the 2 only from A0 or B4 right-moves.
+
+### Horizon log
+- 2026-10-28 · 173000000000.0 steps · Run to 1.73e11. Tracked symbol 2 (the halting precursor): 18,121 writes, max live 1, max lifetime 28 (18,120 live 4-7): local.
+<!-- /BB:OBSERVATIONS -->
+
 Status: **undecided**. Evidence: **verified-law** (exact observations by fastsim; no proof). Difficulty 6.8/10 (A2 H3 L3 R3 C2). Halt cell **B2** (list line 31).
 
 ## Pipeline summary

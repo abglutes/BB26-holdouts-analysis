@@ -1,5 +1,33 @@
 # Holdout #26 — analysis report (2026-10-17)
 
+<!-- BB:OBSERVATIONS (read by generate/; edit here, keep the headings) -->
+## Observations
+
+### Summary
+From step 52 on, every right-edge arrival (head in B on a fresh blank) has the tape 2^a 1 3^b with an optional tail 2 1, and the orbit is X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6) (Y = X plus tail 2 1). Exact rules: R0 (b = 0 mod 3) X(a,b) -> X(b/3+1-a, 2b/3+2a+2) in 13+20b/3-2a^2+4ab/3+2b^2/9 steps; R2 (b = 2 mod 3) X(a,b) -> Y((b+1)/3-a, (2b+2)/3+2a) in 77/9-8a/3+52b/9-2a^2+4ab/3+2b^2/9 steps; RY: Y(a,b) -> X(a+1,b+2) in 2b+11 steps; and the halting context R1: X(a,b) with b = 1 mod 3 and no tail halts (B reads 5) in 86/9-4a/3+56b/9-2a^2+4ab/3+2b^2/9 steps. The cycle costs 28a^2+96a+51 steps (R0 14a^2+40a+13, R2 14a^2+44a+19, RY 12a+19) and never enters the halting residue/tail context, so B5 is never read. Cycle a starts at tau(a) = 52+(14/3)(a-1)a(2a-1)+48a(a-1)+51(a-1); right records are exactly the three events per cycle (right extreme 3a+1 at tau(a)), the left extreme is -4a at tau(a) with new left cells at tau(a)+4a^2+11a-4 and tau(a)+18a^2+59a+20 (each a pair), width 7a+1 ~ 3.3 t^(1/3).
+
+### Proven claims
+- Never halts (proof-draft): four macro rules R0, R2, RY (and the halting rule R1 for the excluded context b = 1 mod 3 without tail) with exact step counts carry every right-edge configuration of the orbit X(a,6a) -> X(a+1,6a+2) -> Y(a,6a+4) -> X(a+1,6a+6) to the next, for all a >= 1 (algebra checked for a <= 200,000 and by hand); the orbit is entered at X(1,6) at step 52 by direct simulation and never enters the halting context, so B never reads 5. See proof.md and check.py. Script-checked only: not Rocq-verified; the sweep induction (2 states, run lemma) is argued and grid-checked exhaustively to b = 150, randomly to b ~ 30,000.
+
+### Computed claims
+- fastsim vs naive engine (and an independent small C simulator): identical steps, tape, usage counts and record counts at 2e8 steps; no halt to 1e13 steps; B5 never read; width exponent 0.334.
+- check.py: R0 135, R2 119, R1 119, RY 473 naive rule instances (b<=45, exact tapes and steps), 5 negative checks outside the domain, 4,141 fastsim runs (b<=150 all a in the domain + 40 random cycle states a<=3000), 0 failures; cycle algebra for a<=200,000; direct naive simulation confirms the orbit tapes at all predicted event times for a<20 (to step 88,174).
+- Closed forms match fastsim: all 202 right records and all 270 left records of the first 3e6 steps; exact tape 2^a 1 3^(6a) at tau(a) for a=1000 (step 9.37e9) and a=9000 (step 6.807e12, min -36000, max 27001).
+- Negative direction: X(a,b) with b = 1 mod 3 and no tail halts (R1, exact step formula, all a in the domain); R0/R2 formulas fail for a above floor(b/3)+1, so the residue/tail invariant and the domain are essential.
+
+### Open claims
+- Not formalised in Rocq/Lean and not independently reviewed.
+- The run-sweep induction behind each rule is argued and checked on grids, not proved symbolically; the T formulas were fitted (exact rational least squares) and then verified, not derived.
+- FAR ladder and frontier tools were not run (bb toolchain unavailable).
+
+### Next steps
+- Feed R0, R2, RY (and the negative rule R1) to the lemma engine (original-repo tool `lemma` 26 ...) for symbolic proofs of the sweep inductions, replacing the b<=150 grid evidence.
+- Formalise the rule closure and the residue invariant in Rocq (skeleton as for #17 / #24 / 77045).
+- Run the FAR ladder and original-repo tool `frontier` 26 (not available in the authoring session) and have the paper proof independently reviewed.
+
+### Horizon log
+<!-- /BB:OBSERVATIONS -->
+
 Machine `1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---` (line 26 of the list), halt cell B5. Result: **non-halting proof-draft** (`proof/proof.md`, `proof/check.py`). Not Rocq-verified.
 
 ## Pipeline run (PIPELINE.md v3)

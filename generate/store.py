@@ -1,10 +1,12 @@
 """generate.store - the per-machine records.
 
-Source of truth: machines/NNNNNN/meta.json (one catalogue record per machine: status, evidence, observations, difficulty inputs).
+A machine's catalogue record is split over its folder: structured fields in machines/NNNNNN/meta.json (status, evidence, difficulty inputs, ...),
+prose observations (summary, claims, next steps, horizon log) in the marked block of machines/NNNNNN/notes.md (see generate/observations.py).
 Derived values are never stored: `difficulty` (from the five d_* inputs), `ran_steps_fmt`, `_dir` are added on load.
 Judgement values (dlo, dhi, p_resolve, effort, p_halt) are stored.  Everything in generated/ is built from these files.
 """
 import glob, json, math, os
+from generate import observations as OBS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MACHINES = os.path.join(ROOT, 'machines')
@@ -59,11 +61,16 @@ def complete(m):
 def load(n):
     """record of machine n with derived fields, or None if it has no meta.json"""
     p = meta_path(n)
-    return complete(json.load(open(p, encoding='utf-8'))) if os.path.exists(p) else None
+    return _read(p) if os.path.exists(p) else None
+def _read(p):
+    m = json.load(open(p, encoding='utf-8')); o = OBS.read(ROOT, m['index'])
+    if o is None: raise SystemExit('machines/%06d/notes.md has no observations block (see generate/observations.py)' % m['index'])
+    m.update({k: v for k, v in o.items() if k != 'horizon_log' or v})        # horizon_log stays absent when empty
+    return complete(m)
 def load_all():
-    return sorted((complete(json.load(open(p, encoding='utf-8'))) for p in glob.glob(os.path.join(MACHINES, '*', 'meta.json'))), key=lambda m: m['index'])
+    return sorted((_read(p) for p in glob.glob(os.path.join(MACHINES, '*', 'meta.json'))), key=lambda m: m['index'])
 def save(m):
-    """write machine m to machines/NNNNNN/meta.json (derived fields stripped)"""
-    rec = {k: v for k, v in ordered(m).items() if k not in DERIVED}
-    p = meta_path(m['index']); os.makedirs(os.path.dirname(p), exist_ok=True)
+    """write machine m: structured fields to meta.json, observations to the block in notes.md (derived fields are dropped)"""
+    full = ordered(m); rec = {k: v for k, v in full.items() if k not in DERIVED and k not in OBS.KEYS}
+    p = meta_path(m['index']); os.makedirs(os.path.dirname(p), exist_ok=True); OBS.write(ROOT, full)
     with open(p, 'w', encoding='utf-8') as f: json.dump(rec, f, indent=1, ensure_ascii=False); f.write('\n')

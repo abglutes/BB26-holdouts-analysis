@@ -1,5 +1,35 @@
 # Holdout #30: `1RB3LA4RA1RB5LA0LA_2LA5RB4RB3RA---0LB`
 
+<!-- BB:OBSERVATIONS (read by generate/; edit here, keep the headings) -->
+## Observations
+
+### Summary
+No halt to 5.16e10 steps; B4 (halt cell) never read; width exponent ~0.06. Left records n=1..47 (to 1.41e11 steps) at t_n=34F_n+22F_{n-1}-9n-22; right records E_m=t_m+3m at cell 2m (cell 2m+1 at E_m+1, m<=40). At left records the tape is the family F(k)=0 3^k (23)^(k-3) 2 0232 (head on fresh blank, state A), and F(k)->F(k+1) takes exactly 34F_{k-1}+22F_{k-2}-9 steps (checked from synthetic tapes k=3..33). Negative test: 0 3^k (23)^j 2 0232 halts for every j!=k-3 (k=3..8, j=0..13), so the real orbit sits on a razor edge. Halting reduction: 4 is written only by one transition and B reads a 4 only in three ways, none observed. No closed macro-rule system or inductive proof of the inner cascade.
+
+### Proven claims
+
+### Computed claims
+- fastsim equals naive engine at 2e8 steps; no halt to 5.16e10 steps; B4 never read.
+- Left records t_n=34F_n+22F_{n-1}-9n-22 exact for n=1..47 (to 1.41e11 steps).
+- Right records E_m=t_m+3m at cell 2m and E_m+1 at 2m+1, m<=40.
+- Tape at left records is F(k)=0 3^k (23)^(k-3) 2 0232 for k=3..44.
+- Rule F(k)->F(k+1) in 34F_{k-1}+22F_{k-2}-9 steps verified from synthetic tapes k=3..33 (check.py).
+- Negative test: 0 3^k (23)^j 2 0232 halts for all j!=k-3 (k=3..8, j=0..13 within 3e6 steps).
+
+### Open claims
+- No inductive proof of F(k)->F(k+1) for all k; intermediate configs are irregular words over {1,3,4}.
+- No proof that B never reads 4.
+- FAR ladder not run.
+
+### Next steps
+- Derive macro-rules for the inner cascade (turn counts 18,30,50,82,...) from F(k) and prove F(k)->F(k+1) by induction.
+- Prove the balance invariant j=k-3 is preserved (the negative test shows any other j halts).
+- Prove B never reads 4, then formalise (skeleton as #17/#24).
+
+### Horizon log
+- 2026-10-28 · 148000000000.0 steps · Run to 1.48e11, B4 unread. Halt symbol 4 bounded: 89M writes in 1e9 steps, max lifetime 216, max 36 live.
+<!-- /BB:OBSERVATIONS -->
+
 Status: **undecided**. Evidence: **verified-law** (exact laws checked by fastsim; no proof). Difficulty 4.4/10. Halt cell **B4**.
 
 ## Pipeline summary

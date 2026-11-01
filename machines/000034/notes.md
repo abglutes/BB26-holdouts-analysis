@@ -1,5 +1,33 @@
 # Holdout #34 — `1RB3RA4LB5LA1RB3RB_2LA---5RB3LB1LA4RA`
 
+<!-- BB:OBSERVATIONS (read by generate/; edit here, keep the headings) -->
+## Observations
+
+### Summary
+From t=47 the head is in A on a blank before 5^5 3 4 = P(5) and the orbit runs P(5)->P(9)->P(13)... Exact pass law (m=1..25 checked on synthetic tapes, naive m<=15): odd m: P(m)->P(m+4) in 28*2^m-17 steps; even m: P(m)->P(m+1) in 3.5*2^m-3 (never on the orbit). Arrival times t_n=(896*16^n-191)/15-17n (t_0=47, t_1=926, t_7=16,034,544,440), t_{n+1}=16t_n+255n+174. Inside a pass the left word over {1,3,4} runs through a binary-counter-like cycle; T(m+1)=2T(m)+17. fastsim --at --dense gives the exact tape P(5+4n) at t_n for n=1,3,5,6,7. B1 never read to 4.3e10 steps; usage A0=15 A2=15 B0=16 B2=1 in 2e8 steps. Not proved: the pass lemma for all m (internal counter) hence closure and the no-B1 invariant.
+
+### Proven claims
+
+### Computed claims
+- fastsim equals naive at 2e8 steps; no halt to 4.3e10 steps (60 s); B1 never read; width exponent 0.05.
+- Pass law P(m)->P(m+4) in 28*2^m-17 steps (odd m) verified naive m<=15 and fastsim synthetic m<=25; even m: P(m)->P(m+1) in 3.5*2^m-3.
+- Orbit enters P(5) at t=47; arrival times t_n=(896*16^n-191)/15-17n, t_{n+1}=16t_n+255n+174; exact tape P(5+4n) in state A at t_n for n=1,3,5,6,7 (t to 1.6e10) via fastsim --at --dense.
+- check.py (full, 5 s): 0 failures.
+- Usage 2e8 steps: A1=28,571,438 A3=57,142,832 A4=14,285,723 A5=28,571,406 B3=28,571,412 B4=14,285,715 B5=28,571,427; A0=15 A2=15 B0=16 B2=1 B1=0.
+
+### Open claims
+- Pass lemma not proved for all m: internal counter not abstracted, so no proof that the orbit stays in the family or that B never reads 1.
+- Not formalised; FAR ladder and frontier tools not run.
+
+### Next steps
+- Derive the sub-pass family inside a pass (left word over {1,3,4}, right shapes 4555534/1551334/45551334/15555534) and prove P(m)->P(m+4) by induction using T(m+1)=2T(m)+17.
+- Prove B never reads 1 inside a pass (B entered via A0/A2/A4/A5 only onto non-1 cells).
+- Rocq formalisation; FAR ladder and bb frontier not run.
+
+### Horizon log
+- 2026-10-28 · 130000000000.0 steps · t_8 = 256,552,712,999 confirmed exactly: left record 11 occurs at that step and the tape is P(37) = `[A:0] 5^37 3 4` (law (896*16^n-191)/15-17n predicted it before simulation). Run to 1.3e11 separately, B1 unread; halt symbol 1 long-lived.
+<!-- /BB:OBSERVATIONS -->
+
 Halt cell: **B1** (state B reading 1). Table: A0=1RB A1=3RA A2=4LB A3=5LA A4=1RB A5=3RB; B0=2LA B1=--- B2=5RB B3=3LB B4=1LA B5=4RA.
 Status: **UNDECIDED**. Evidence: **verified-law** (exact pass law + exact orbit tapes to 1.6e10 steps; not a full inductive proof).
 Pipeline v3.2, fastsim (not rebuilt). Checker: `machines/000034/proof/check.py` (0 failures). Proof note: `machines/000034/proof/proof.md`.

@@ -1,6 +1,6 @@
 """bb lint - structural checks for the repository (fast, no simulation).  `python3 -m bb lint`, exit 1 on any problem.
 
-1. machine folders hold exactly meta.json (record, required fields, no derived fields), notes.md (optional) and proof/ (proof.md + check.py as a
+1. machine folders hold exactly meta.json (structured fields, no derived or observation fields), notes.md (required: carries the observations block) and proof/ (proof.md + check.py as a
    pair, registered in data/verify.json and vice versa); a catalogued proven-*/proof-draft machine has the pair.
 2. dead references: backticked repo paths in docs/code must exist; names of files from the pre-restructure layout must not appear.
 Skipped: archive/ (history), docs/CHANGELOG.md (history), data/lists (data), machines/*/meta.json (data), .git, work/, generated/."""
@@ -38,8 +38,13 @@ def lint_machines(problems):
         if 'meta.json' not in have: problems.append('machines/%s: no meta.json' % d); continue
         m = json.load(open(os.path.join(path, 'meta.json'), encoding='utf-8'))
         if m.get('index') != n: problems.append('machines/%s/meta.json: index %s does not match the folder' % (d, m.get('index')))
-        miss = [k for k in FIELDS if k not in m]
+        from generate.observations import KEYS as OBS_KEYS, parse as parse_obs
+        miss = [k for k in FIELDS if k not in m and k not in OBS_KEYS]
         if miss: problems.append('machines/%s/meta.json: missing fields %s' % (d, miss))
+        for k in OBS_KEYS:
+            if k in m: problems.append('machines/%s/meta.json: %r belongs in the observations block of notes.md' % (d, k))
+        if 'notes.md' not in have: problems.append('machines/%s: no notes.md (it holds the observations block)' % d)
+        elif parse_obs(open(os.path.join(path, 'notes.md'), encoding='utf-8').read()) is None: problems.append('machines/%s/notes.md: no BB:OBSERVATIONS block' % d)
         if m.get('status') not in STATUS_LABEL: problems.append('machines/%s/meta.json: bad status %r' % (d, m.get('status')))
         for k in ('difficulty', '_dir', 'ran_steps_fmt'):
             if k in m: problems.append('machines/%s/meta.json: derived field %r must not be stored' % (d, k))
