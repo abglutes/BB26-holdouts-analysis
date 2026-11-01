@@ -1,5 +1,11 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-01 - cleanup stage 2: machine folders vs generation
+- `machines/NNNNNN/` now holds only `meta.json` (the catalogue record, previously one entry of `data/machines.json`), `notes.md` (observations) and `proof/{proof.md,check.py}`. All 36 catalogued machines have a folder.
+- `data/machines.json` removed: `generated/machines.json` is built from the folders. Derived fields (`difficulty`, `ran_steps_fmt`, `_dir`) are no longer stored.
+- New `generate/` (store.py = read/write records, catalogue.py = md/html/xlsx builders and edit commands, templates/) replaces `bb/catalogue.py` and `data/templates/`; cross-machine sheets are `data/extra_sheets.json`.
+- `bb lint` enforces the folder layout. Generated md/html/xlsx are unchanged apart from the new file paths.
+
 ## 2026-10-31 - cleanup stages 0 and 1
 - Stage 0: all old file names (`holdoutNN_PROOF.md`, `02_analysis_notes/`, `./bb`, `meta.toml`, `tools/zoo_*`) replaced in docs, notes, checkers and `machines.json`; `tools/extract_project_docs.py` removed; `make horizon` added; new `bb lint` (also run by `make setup`).
 - Stage 1: new `bb/proof.py` (Checker, `table`, `mk`/`dense`, `run_to_edge`, `Sim`, fastsim `fs`/`parse_at`/`parse_records`). All 12 `machines/*/check.py` now use it: 8 copies of the parser, 9 PASS/FAIL variants and the per-file fastsim regexes are gone; `tools/tmsim.py` and `core.Checker` folded in. Every checker was compared with its pre-change output (identical bodies, exit 0).

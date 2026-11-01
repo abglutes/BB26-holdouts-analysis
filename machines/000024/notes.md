@@ -1,6 +1,6 @@
 # Holdouts #24 and #25 — analysis report (2026-10-16)
 
-- #24 `1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA` (halt cell A2) — **non-halting proof-draft** (see `proof.md`).
+- #24 `1RB3RB---0LB1RA4LB_2LA5RA1LB4LB2RA1LA` (halt cell A2) — **non-halting proof-draft** (see `proof/proof.md`).
 - #25 `1RB3RB5LB3LA5LA---_2LA2RB0LA4RA1RB4LB` (halt cell A5) — **empirical only**.
 
 ## Tooling
@@ -9,7 +9,7 @@
 - #24: width exponent 0.333, ~10 blocks; #25: exponent 0.499, 23k blocks at 8.1e10.
 
 ## #24 results
-Right-edge family `Pre 5^a 1 (32)^k 3 [B:0]`, cycle (1,2j,2j+1) → (3,2j+1,2j+1) → (532,2j,2j+2) → (1,2j+2,2j+3); gaps 24j²+44j+25 / 24j²+52j+33 / 24j²+76j+61; edge time t(j) = 72+12j(j−1)(2j−1)+134j(j−1)+263j (matches fastsim exactly at 1.9e11 steps). Macro rules R1–R5 with exact step counts and the parity invariant are in `proof.md`; checker `check.py`.
+Right-edge family `Pre 5^a 1 (32)^k 3 [B:0]`, cycle (1,2j,2j+1) → (3,2j+1,2j+1) → (532,2j,2j+2) → (1,2j+2,2j+3); gaps 24j²+44j+25 / 24j²+52j+33 / 24j²+76j+61; edge time t(j) = 72+12j(j−1)(2j−1)+134j(j−1)+263j (matches fastsim exactly at 1.9e11 steps). Macro rules R1–R5 with exact step counts and the parity invariant are in `proof/proof.md`; checker `proof/check.py`.
 Level: proof-draft (not Rocq-verified; sweep induction argued, grid-checked up to 30–40 periods).
 
 ## #25 results (empirical)

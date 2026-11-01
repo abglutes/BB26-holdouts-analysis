@@ -1,4 +1,4 @@
-"""Stage horizon: run fastsim to a larger budget; record the longest no-halt run in machines.json (horizon_log)."""
+"""Stage horizon: run fastsim to a larger budget; record the longest no-halt run in machines/NNNNNN/meta.json (horizon_log)."""
 import argparse, os, subprocess, sys
 from bb.core import *
 

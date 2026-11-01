@@ -12,12 +12,12 @@ Status: **undecided**. Evidence: **verified-law** (exact observations by fastsim
 7. **Halting reduction.** A5 is read only by A, and 5 is written only by B1 (5LA) and B3 (5RB). Not excluded in general; excluded only along the tested orbit.
 
 ## Not achieved
-The inner mechanism of the 3^m factor (middle of the tape fills with 4s, prefix `1ab` cycles, period 160 steps at m=3) is not turned into sweep lemmas, so R1-R3 are verified, not proved. No proof that A5 is never read. Conditional result: if R1-R3 hold for all m, the machine never halts (see `machines/000032/proof.md`).
+The inner mechanism of the 3^m factor (middle of the tape fills with 4s, prefix `1ab` cycles, period 160 steps at m=3) is not turned into sweep lemmas, so R1-R3 are verified, not proved. No proof that A5 is never read. Conditional result: if R1-R3 hold for all m, the machine never halts (see `machines/000032/proof/proof.md`).
 
 ## Next steps
 Sweep lemmas / induction on m for the (23)^m region; a prefix-digit invariant; test A(24) at t~1.48e12 with a faster engine.
 
-Checker: `machines/000032/check.py` (73 checks at --mmax 13, 0 failures; `--big` adds r=14..17 to 1.83e10).
+Checker: `machines/000032/proof/check.py` (73 checks at --mmax 13, 0 failures; `--big` adds r=14..17 to 1.83e10).
 
 ## Zoology update (v3.3, 2026-10-25)
 - **#32**: fine family **C3** (Counter, nested or multi-mode); coarse label Counter. Measured at 3e9 steps: width exp 0.053 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: too few records.

@@ -34,7 +34,7 @@ def run(argv):
     rec = catalogue_record(a.n)
     if rec:
         print('CATALOGUE: status=%s evidence=%s p_halt=%s ran_steps=%.2e difficulty=%s family=%s' % (rec['status'], rec['evidence'], rec.get('p_halt'), rec['ran_steps'], rec['difficulty'], rec.get('zoo_family_code')))
-        print('  -> already catalogued: read its notes (machines/%06d/notes.md, proof.md) before re-running; extend the horizon only if it is short.' % a.n)
+        print('  -> already catalogued: read its notes (machines/%06d/meta.json, notes.md, proof/) before re-running; extend the horizon only if it is short.' % a.n)
     else: print('CATALOGUE: not yet catalogued (new machine)')
     ensure_fastsim()
     if not a.skip_validate:
@@ -57,7 +57,7 @@ def run(argv):
     json.dump(meta, open(os.path.join(wd, 'meta.json'), 'w'), indent=1)
     print('wrote %s/{triage.txt,meta.json}  (edit meta.json, then: python3 -m bb add %d)' % (os.path.relpath(wd, ROOT), a.n))
     if s.get('status') == 'halt':
-        print('NEXT: HALT FOUND at step %d (read %s). Confirm: python3 machines/000014/check.py style (second engine); status proven-halting.' % (s['steps'], s.get('halt_read')))
+        print('NEXT: HALT FOUND at step %d (read %s). Confirm: python3 machines/000014/proof/check.py style (second engine); status proven-halting.' % (s['steps'], s.get('halt_read')))
     elif s.get('status') == 'nonhalt_translated_cycler':
         print('NEXT: translated cycler = non-halting proof of that pattern. Record it and stop.')
     else:

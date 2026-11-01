@@ -17,4 +17,4 @@ Rules are verified on grids and via loop-skeleton stability, not by a symbolic i
 ## Next steps
 Symbolic proof of R1-R7; Rocq; independent review.
 
-Checker: `machines/000033/check.py` (pure Python, ~6 s; `--quick`).
+Checker: `machines/000033/proof/check.py` (pure Python, ~6 s; `--quick`).

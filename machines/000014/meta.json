@@ -1,0 +1,57 @@
+{
+ "index": 14,
+ "machine": "1RB3LA1RA1LA0LA0LA_2LA5LB4RB2RB---0RB",
+ "halt_cells": [
+  "B4"
+ ],
+ "status": "proven-halting",
+ "evidence": "proven",
+ "zoology": "Collatz-like (cryptid candidate)",
+ "zoology_sub": "HALTS at step 4,192,172,638: two-sided bouncer with two periodic zones plus an irregular right word (former cryptid candidate; no law was ever found)",
+ "zoology_confidence": "tentative",
+ "d_abstraction": 0,
+ "d_hierarchy": 0,
+ "d_law": 0,
+ "d_arithmetic": 0,
+ "d_chaos": 0,
+ "difficulty_route": "done: the machine halts; the halt (observed by three independent engines) is a complete proof, no lemma needed",
+ "difficulty_analogue": "none needed; calibration point for lawless machines checked to only ~1e9 steps (cf. #9, #21, #25, #7)",
+ "class": "Two-sided bouncer with a chaotic right tail; HALTS at step 4,192,172,638 when state B reads a 4 (B4)",
+ "summary": "Resolved 2026-10-28: the machine HALTS. At step 4,192,172,638 state B reads a 4 at cell 714 and the table has no rule there. The catalogue's earlier horizon was 1e9 steps (3e9 in the zoology run), so the halt lay about 1.4x beyond the longest run. Three independent engines agree on step, state, symbol, head position and extents: fastsim (accelerated), fastsim --naive (one cell per step) and a separate C simulator (embedded in machines/000014/proof/check.py); a pure-Python simulator agrees with the C one for the first 2e6 steps. Final tape width 57,617 (-56,737..+879), 56,737 left records, 879 right records, width exponent 0.489. Halting event: the symbol 4 is written only by B2 (4RB). B2 followed by B1 (5LB) steps back onto the freshly written 4: that needs state B to read a 2 with a 1 immediately to its right. Over the 4.19e9 steps B read 2 about 465 million times with right neighbour 3 (232,428,166), 5 (232,905,040), 2 (67,205) or 0 (7,724) and never 1 or 4 until the final occurrence. In the last two steps B reads a 2 at cell 714 (written one step earlier; the cell held 0 since step 4,178,013,791), writes 4 and moves right onto a 1 at cell 715 that had been on the tape since step 4,178,013,744 (14.2 million steps before the halt); B1 writes 5 and moves left back onto the new 4: halt. No law, return map or reason for the timing was found; the halt is an observation, and the proof is the run itself.",
+ "growth_law": "|lo| ~ 0.88 sqrt(t) up to the halt (left edge -56,737 at 4.19e9), right edge 879; halts at step 4,192,172,638",
+ "ran_steps": 4192172638.0,
+ "tags": [
+  "halts",
+  "resolved-by-simulation",
+  "bouncer",
+  "chaotic-tail",
+  "was-cryptid-candidate",
+  "fastsim"
+ ],
+ "next_steps": [
+  "None needed for the decision: #14 is decided (halting).",
+  "Optional: explain why the context 'B reads 2 with a 1 on its right' first occurs at 4.19e9 (compare right-word evolution over the last 1e8 steps with --records and --at --dense); a halting machine with no law is a calibration case for the other lawless machines #9, #21, #25, #7.",
+  "Optional: BB(2,6) halt-time bookkeeping: record 4,192,172,638 steps as this machine's halting time in any list of long-running halters."
+ ],
+ "claims": {
+  "proven": [
+   "HALTS: deterministic run from the blank tape reaches state B reading 4 (halt cell B4) after exactly 4,192,172,638 steps (final head 714, extents -56,737..+879). A halt observed by exact simulation is a complete proof. Reproduced by fastsim, fastsim --naive, an independent C simulator and (first 2e6 steps) a pure-Python simulator. See proof.md and check.py."
+  ],
+  "computed": [
+   "fastsim (6 s) and fastsim --naive (27 s): status=halt steps=4192172638 halt_read=B4, state B, cur 4, pos 714, min -56737, max 879, left_records 56737, right_records 879, width_exponent 0.489; usage tables identical to the C simulator (A0 349,203,566; A1 815,413,232; A2 466,182,653; A3 233,025,871; A4 465,383,533; A5 77,356; B0 349,203,565; B1 232,982,405; B2 465,408,136; B3 582,387,281; B5 232,905,040; B4 not executed).",
+   "B2 reads by right neighbour 0..5 over the whole run: 7,724 / 1 / 67,205 / 232,428,166 / 0 / 232,905,040 (the single '1' is the halting occurrence); by left neighbour 0..5: 232,434,555 / 116,417,961 / 116,486,539 / 0 / 69,081 / 0.",
+   "Last steps (cell=symbol@step last written): at step 4,192,172,636 state B stands on cell 714 holding 2 (written at step 635) with cell 715 = 1 (written at step 4,178,013,744, 14.2M steps earlier); step 637: B2 writes 4 at 714, moves right; step 638: B1 (5LB) writes 5 at 715, moves left; B reads the 4 at 714: halt. Window 706..722 at the halt = 2 4 4 1 4 0 4 1 4 5 | 1 1 3 3 3 0 2; the last right record (cell 879) was at step 4,125,410,793.",
+   "Symbol 4: single writer B2; up to 8,503 live 4s at once, lifetimes to 1e9 (symlife.c); symbol-4 lifetimes cannot be bounded, so no local safety structure existed.",
+   "Earlier project evidence: no halt in 1e8 (halting check) / 1e9 (analysis) / 3e9 (zoology) steps; FAR ladders (k<=6 and k<=9, 500 abstractions) fail, consistent with the machine halting."
+  ],
+  "open": [
+   "No law for the left gaps X_k or the right word was ever found, so the timing of the halt (4.19e9) is unexplained and unpredicted; the halt was found by a plain horizon extension, not by theory.",
+   "Not machine-checked (Rocq/Lean): the proof is the simulation itself, which three independent engines reproduce."
+  ]
+ },
+ "dlo": 0.6,
+ "dhi": 1.4,
+ "p_resolve": 1.0,
+ "effort": "done (halts; proof is the run itself)",
+ "p_halt": 1.0
+}

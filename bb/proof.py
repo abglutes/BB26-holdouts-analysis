@@ -1,7 +1,7 @@
-"""bb.proof - shared building blocks for the per-machine proof checkers (machines/NNNNNN/check.py).
+"""bb.proof - shared building blocks for the per-machine proof checkers (machines/NNNNNN/proof/check.py).
 
 A checker starts with
-    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
     from bb.proof import *
 and then only contains what is specific to its machine: the macro rules, the family definitions, the closed forms.
 

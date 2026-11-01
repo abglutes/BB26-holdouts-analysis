@@ -16,7 +16,7 @@ No closed tape family and no return rule (the skeleton changes irregularly each 
 ## Next steps
 Prove the rotor-router/odometer description; find a renormalisation T_n -> T_{n+1} explaining the O(10) correction; prove B never reads 2.
 
-Checker: `machines/000031/check.py`.
+Checker: `machines/000031/proof/check.py`.
 
 ## Zoology update (v3.3, 2026-10-25)
 - **#31**: fine family **BC** (Bounce-counter (one sqrt-moving side, one counter/log side)); coarse label Counter. Measured at 3e9 steps: width exp 0.497 (L frozen/log, R sqrt); records L exp / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: no quasi-polynomial (d<=4,p<=24).

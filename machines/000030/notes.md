@@ -16,7 +16,7 @@ No closed macro-rule system for the inner cascade (turns per cycle 18, 30, 50, 8
 ## Next steps
 Derive the cascade macro-rules, prove F(k)->F(k+1) and preservation of j=k-3, then prove B never reads 4. Compare with #5 and #16 (Fibonacci/Pell-type).
 
-Checker: `machines/000030/check.py`.
+Checker: `machines/000030/proof/check.py`.
 
 ## Zoology update (v3.3, 2026-10-25)
 - **#30**: fine family **C2** (Counter, linear-recurrence record times (Fibonacci/Pell/Narayana-type)); coarse label Counter. Measured at 3e9 steps: width exp 0.064 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.40; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: no quasi-polynomial (d<=4,p<=24).

@@ -16,7 +16,7 @@ def run(M, ctx):
             o2 = fastsim(['--naive', '--no-detect', '-n', str(n + 1)], M, timeout=900); s2 = summary(o2)
             conf = '; naive engine %s' % ('AGREES (steps %d)' % s2['steps'] if s2.get('status') == 'halt' and s2['steps'] == n else 'DISAGREES: %s' % s2)
             if not (s2.get('status') == 'halt' and s2['steps'] == n): return Result('unknown', 'evidence', 'fast halt not confirmed' + conf, s)
-        return Result('halts', 'proven', 'halt at step %d reading %s, pos %s extent [%s,%s]%s. Also confirm with an independent simulator (see machines/000014/check.py).' % (n, s.get('halt_read'), s.get('pos'), s.get('min'), s.get('max'), conf), s)
+        return Result('halts', 'proven', 'halt at step %d reading %s, pos %s extent [%s,%s]%s. Also confirm with an independent simulator (see machines/000014/proof/check.py).' % (n, s.get('halt_read'), s.get('pos'), s.get('min'), s.get('max'), conf), s)
     if s.get('status') == 'nonhalt_translated_cycler':
         return Result('nonhalting', 'proven', 'translated cycler detected at step %d' % s.get('steps', 0), s)
     return Result('unknown', 'evidence', 'no halt to %.3e steps (%s); width exponent %s' % (s.get('steps', 0), s.get('status'), s.get('width_exponent')), s)

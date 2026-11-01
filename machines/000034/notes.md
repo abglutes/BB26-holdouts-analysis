@@ -2,7 +2,7 @@
 
 Halt cell: **B1** (state B reading 1). Table: A0=1RB A1=3RA A2=4LB A3=5LA A4=1RB A5=3RB; B0=2LA B1=--- B2=5RB B3=3LB B4=1LA B5=4RA.
 Status: **UNDECIDED**. Evidence: **verified-law** (exact pass law + exact orbit tapes to 1.6e10 steps; not a full inductive proof).
-Pipeline v3.2, fastsim (not rebuilt). Checker: `machines/000034/check.py` (0 failures). Proof note: `machines/000034/proof.md`.
+Pipeline v3.2, fastsim (not rebuilt). Checker: `machines/000034/proof/check.py` (0 failures). Proof note: `machines/000034/proof/proof.md`.
 
 ## Stage 1 – validate and triage
 * fastsim equals `--naive` at 2e8 steps (steps, tape, usage identical). No halt to 4.3e10 steps (60 s wall limit); B1 never read.

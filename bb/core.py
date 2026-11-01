@@ -13,13 +13,15 @@ ROOT = os.path.dirname(HERE)
 LIST = os.path.join(ROOT, 'data', 'lists', 'holdouts_1-5000_and_77045.txt')
 FASTSIM_DIR = os.path.join(ROOT, 'tools', 'fastsim')
 FASTSIM = os.path.join(FASTSIM_DIR, 'fastsim')
-MACHINES_JSON = os.path.join(ROOT, 'data', 'machines.json')
 MACHINE_DIR = os.path.join(ROOT, 'machines')
 
 def machine_dir(n, create=False):
+    """machines/NNNNNN/ : meta.json (record), notes.md (observations), proof/ (proof.md + check.py)"""
     d = os.path.join(MACHINE_DIR, '%06d' % n)
     if create: os.makedirs(d, exist_ok=True)
     return d
+
+def proof_dir(n): return os.path.join(machine_dir(n), 'proof')
 
 def parse(machine):
     """-> (table, nstates, nsyms); table[(state, sym)] = (write, +1/-1, next) or None for halt."""
@@ -81,9 +83,9 @@ def summary(out):
     return d
 
 def catalogue_record(n):
-    for m in json.load(open(MACHINES_JSON)):
-        if m['index'] == n: return m
-    return None
+    """catalogue record of machine n (machines/NNNNNN/meta.json plus derived fields) or None"""
+    from generate.store import load
+    return load(n)
 
 # ------------------------------------------------------------------ plug-ins
 @dataclasses.dataclass
@@ -105,6 +107,6 @@ def discover(kind):
     return dict(sorted(out.items(), key=lambda kv: (getattr(kv[1], 'COST', 0), kv[0])))
 
 def verify_spec():
-    """data/verify.json: {"N": {"args": [...], "note": "..."}} - how to run each machine's machines/NNNNNN/check.py quickly."""
+    """data/verify.json: {"N": {"args": [...], "note": "..."}} - how to run each machine's machines/NNNNNN/proof/check.py quickly."""
     p = os.path.join(ROOT, 'data', 'verify.json')
     return json.load(open(p)) if os.path.exists(p) else {}

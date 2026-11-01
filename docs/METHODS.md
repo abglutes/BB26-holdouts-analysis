@@ -40,7 +40,7 @@ Everything is an observation. A detected law means "exact on this data", not "ho
 
 * Record detection uses the first 20,000 records per side; extremely fast-growing machines may need `--records`.
 * The growth classifier needs ≥ 5 checkpoints at t ≥ 1000.
-* Hand analyses live in `machines/NNNNNN/check.py`; they are not part of the portable toolkit.
+* Hand analyses live in `machines/NNNNNN/proof/check.py`; they are not part of the portable toolkit.
 
 ## FAR certificate search (tool not in this repo; planned as a decider, see docs/DECIDERS.md)
 k-gram window DFAs (dead sink makes them total) for the left/right half-tapes; the abstract closure is explored and, if it never contains a halting cell, the machine never halts. `far.verify_certificate` re-checks independently. Result files: `analysis/far.json` (failure log) or `analysis/far_certificate.json`. Failure is common (#3, #5): invariants needing counters are not window properties. Never use window-pruned variants (unsound).
