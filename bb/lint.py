@@ -2,7 +2,8 @@
 
 1. machine folders hold exactly meta.json (structured fields, no derived or observation fields), notes.md (required: carries the observations block) and proof/ (proof.md + check.py as a
    pair, registered in data/verify.json and vice versa); a catalogued proven-*/proof-draft machine has the pair.
-2. dead references: backticked repo paths in docs/code must exist; names of files from the pre-restructure layout must not appear.
+2. generation: the five files in generate/templates/ exist, the html template has its two placeholders.
+3. dead references: backticked repo paths in docs/code must exist; names of files from the pre-restructure layout must not appear.
 Skipped: archive/ (history), docs/CHANGELOG.md (history), data/lists (data), machines/*/meta.json (data), .git, work/, generated/."""
 import json, os, re
 from bb.core import ROOT, verify_spec
@@ -13,7 +14,7 @@ TEXT_EXT = ('.md', '.py', '.json', '.txt', '.c') + ('Makefile',)
 TOP = ('bb', 'generate', 'tools', 'data', 'docs', 'machines', 'archive')
 OPTIONAL_ROOTS = ('work/', 'generated/')          # exist only after a run
 STALE = re.compile(r'holdout\d+_(?:PROOF|proof_check|verify_counter)|HOLDOUT_[\d_]+ANALYSIS|0[1-5]_[a-z_]+/|00_README_INDEX|FILES\.md|'
-                   r'bb26_catalogue/|tools/(?:zoo_|bbcommon|machine\.py|tmsim)|data/machines\.json|data/templates|bb/catalogue|machines/(?:\d{6}|NNNNNN)/(?:check\.py|proof\.md)|meta\.toml|\./bb |extract_project_docs')
+                   r'bb26_catalogue/|tools/(?:zoo_|bbcommon|machine\.py|tmsim)|data/machines\.json|data/templates|data.{1,6}templates|meta_template|md_static|html_template|xlsx_spec|bb/catalogue|machines/(?:\d{6}|NNNNNN)/(?:check\.py|proof\.md)|meta\.toml|\./bb |extract_project_docs')
 PATH_TOKEN = re.compile(r'`((?:%s)/[A-Za-z0-9_./*{}<>-]+)`' % '|'.join(TOP))
 
 def files():
@@ -75,8 +76,17 @@ def lint_refs(problems):
                         and not p.startswith(OPTIONAL_ROOTS):
                     problems.append('%s:%d: `%s` does not exist' % (rel, i, t))
 
+REQUIRED_TEMPLATES = ('catalogue.html', 'keys.md', 'cross_machine.md', 'template.xlsx', 'new_machine.json')
+
+def lint_generate(problems):
+    for t in REQUIRED_TEMPLATES:
+        if not os.path.exists(os.path.join(ROOT, 'generate', 'templates', t)): problems.append('generate/templates/%s is missing' % t)
+    h = open(os.path.join(ROOT, 'generate', 'templates', 'catalogue.html'), encoding='utf-8').read() if not problems else ''
+    for ph in ('@@DATA@@', '@@CROSS@@'):
+        if h and h.count(ph) != 1: problems.append('generate/templates/catalogue.html: placeholder %s must occur exactly once' % ph)
+
 def main(argv=()):
-    problems = []; lint_machines(problems); lint_refs(problems)
+    problems = []; lint_machines(problems); lint_generate(problems); lint_refs(problems)
     for p in problems: print('LINT', p)
     for w in WARNINGS: print('WARN', w)
     print('lint: %s' % ('%d problem(s)' % len(problems) if problems else 'OK'))

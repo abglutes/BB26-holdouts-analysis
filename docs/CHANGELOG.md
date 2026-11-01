@@ -1,5 +1,11 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-01 - cleanup stage 3: generator split, real templates
+- `generate/catalogue.py` (was one 18 KB file) split into `render_md.py`, `render_html.py`, `render_xlsx.py`, `common.py` and a command-only `catalogue.py` with an `OUTPUTS` list: a new output format is one renderer module plus one line.
+- Templates are real files: `catalogue.html` (placeholders `@@DATA@@`, `@@CROSS@@`), `keys.md`, `cross_machine.md` (stored once; it was duplicated in `md_static.json` as `cross` and `cross_html_source`), `new_machine.json` (was `meta_template.json`). Removed `md_static.json`, `html_template.json`, and `xlsx_spec.json` with its never-used `workbook_from_spec` fallback (`template.xlsx` is the single styled source).
+- Fixed: `bb machine` still read the template from `data/templates/` and would have failed; lint now catches that pattern and checks the template files exist.
+- Generated `CATALOGUE.md`, html and `machines.json` are byte-identical to the previous build; the xlsx has no cell or style differences.
+
 ## 2026-11-01 - cleanup stage 2b: observations in one place
 - A record's prose (summary, proven/computed/open claims, next steps, horizon log) moved from `meta.json` into a marked block at the top of `machines/NNNNNN/notes.md` (`generate/observations.py`); `meta.json` keeps only structured fields. Every machine now has a `notes.md`. Records load byte-for-byte as before; the `bb cat claim/horizon/set/phalt` and `bb add` commands write to the right file. Free-form narrative below the block is never touched.
 

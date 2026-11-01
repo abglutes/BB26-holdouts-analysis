@@ -51,7 +51,7 @@ def run(argv):
     print('TRIAGE  status=%s steps=%.3e width=%s exponent=%s records L/R=%s/%s' % (s.get('status'), s.get('steps', 0), s.get('width'), s.get('width_exponent'), s.get('left_records'), s.get('right_records')))
     unread = [h for h in halt_cells(M) if h not in s.get('usage', {})]
     if s.get('status') != 'halt': print('        halt cell(s) %s unread: %s' % (halt_cells(M), 'yes' if unread == halt_cells(M) else 'NO - read %s' % [h for h in halt_cells(M) if h not in unread]))
-    meta = json.load(open(os.path.join(ROOT, 'data', 'templates', 'meta_template.json')))
+    meta = json.load(open(os.path.join(ROOT, 'generate', 'templates', 'new_machine.json')))
     meta.update(index=a.n, machine=M, halt_cells=halt_cells(M), ran_steps=s.get('steps', 0), status='undecided', evidence='validated-simulation')
     meta['claims'] = {'proven': [], 'computed': ['fastsim vs naive engine identical at 2e7 steps; %s at %.2e steps; halt cell unread.' % (s.get('status'), s.get('steps', 0))], 'open': ['Nothing proven.']}
     json.dump(meta, open(os.path.join(wd, 'meta.json'), 'w'), indent=1)
