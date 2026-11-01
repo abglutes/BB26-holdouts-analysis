@@ -42,11 +42,9 @@ A *round* E(P,p,r) = X(P,p,0,r) -> R2 -> r+1 R1s -> E(P,p-1,2r+3) doubles r+3 an
 ## What is not done
 Rocq/Lean formalisation and independent review; FAR/frontier/lemma tools; closed forms of every right-record time beyond the level structure. Next machine: #29.
 
-## Files
-
 ## Zoology update (v3.3, 2026-10-25)
 - **#28**: fine family **BC** (Bounce-counter (one sqrt-moving side, one counter/log side)); coarse label Counter. Measured at 3e9 steps: width exp 0.487 (L frozen/log, R sqrt); records L too few records / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: no quasi-polynomial (d<=4,p<=24).
   - WARNING: the measured width exponent is 0.487-0.499 (right side sqrt), but the proof shows a tower of doubling levels; only 2 left records exist up to 1e13 steps. Treat finite-horizon exponents as observations only. Family BC (bounce-counter), coarse label Counter.
   - Flag: finite-horizon exponent 0.5 on the right is NOT the asymptotic law: proven tower of levels
-  - Proof direction (family): Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

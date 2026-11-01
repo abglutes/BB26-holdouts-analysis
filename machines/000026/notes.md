@@ -46,10 +46,8 @@ Machine `1RB3LB5LB4LA1LB1RB_2LA4RA3RB2LB2RA---` (line 26 of the list), halt cell
 - The sweep induction behind R0/R2/RY/R1 is argued and grid-checked, not formalised; a symbolic proof (bb lemma engine) or a Rocq formalisation would make the result `proven`. Not independently reviewed.
 - FAR/frontier tools not run.
 
-## Files
-
 ## Zoology update (v3.3, 2026-10-25)
 - **#26**: fine family **CU** (Cubic-time bouncer with closed parameter cycle); coarse label Bouncer. Measured at 3e9 steps: width exp 0.335 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps). Records: left: EXACT quasi-polynomial deg 3 period 4 over 2000 records; right: EXACT quasi-polynomial deg 3 period 3 over 2000 records.
   - Exactly quasi-polynomial record times (degree 3, periods 4 left / 3 right), 2,000 records per side. Top-1 transition share 0.9966.
-  - Proof direction (family): Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

@@ -1,4 +1,10 @@
-# Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
+# Changelog (newest first; older entries: `docs/history/CHANGELOG_ARCHIVE.md`)
+
+## 2026-11-01 - cleanup stage 4: prose and duplication
+- `archive/` moved to `docs/history/` with an index (`docs/history/README.md`); `docs/DECIDERS.md` renamed `docs/EXTEND.md` and its per-machine-deliverables section dropped (it repeated `docs/PIPELINE.md` section 2).
+- `docs/METHODS.md` now describes the tools that exist (`bb stage triage|zoo`); the sections about the earlier repository's tools (analyze.py battery, FAR search, frontier maps, lemma engine) moved to `docs/history/METHODS_original_repo_tools.md`.
+- Machine notes: removed empty sections left by earlier cleanups (`## Files`, `## Deliverables and what they replace`) and 9 copies of family-level proof-direction text that is a constant in `bb/zoo/classify.py`. No analysis finding was removed.
+- Measured: only ~44 of ~1,000 prose lines are near-duplicates across files; the clutter was structural, not copied text.
 
 ## 2026-11-01 - cleanup stage 3: generator split, real templates
 - `generate/catalogue.py` (was one 18 KB file) split into `render_md.py`, `render_html.py`, `render_xlsx.py`, `common.py` and a command-only `catalogue.py` with an `OUTPUTS` list: a new output format is one renderer module plus one line.

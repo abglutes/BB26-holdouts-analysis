@@ -53,10 +53,8 @@ Components A1 H2 L0 R1 C0 → 2.6 (range 2.2–3.0). Zoology Bouncer (cubic-time
 ## What is not done
 Rocq/Lean formalisation and independent review; FAR/frontier/lemma tools; symbolic proof of the sweep lemmas (grid-checked only). Next machine: #30.
 
-## Files
-
 ## Zoology update (v3.3, 2026-10-25)
 - **#29**: fine family **CU** (Cubic-time bouncer with closed parameter cycle); coarse label Bouncer. Measured at 3e9 steps: width exp 0.334 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps). Records: left: EXACT quasi-polynomial deg 3 period 1 over 1441 records; right: EXACT quasi-polynomial deg 3 period 2 over 1442 records.
   - Exactly quasi-polynomial record times (degree 3, periods 1 left / 2 right), 1,441 records per side. Top-1 transition share 0.9984.
-  - Proof direction (family): Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

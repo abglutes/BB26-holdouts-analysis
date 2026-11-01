@@ -4,14 +4,15 @@
    pair, registered in data/verify.json and vice versa); a catalogued proven-*/proof-draft machine has the pair.
 2. generation: the five files in generate/templates/ exist, the html template has its two placeholders.
 3. dead references: backticked repo paths in docs/code must exist; names of files from the pre-restructure layout must not appear.
-Skipped: archive/ (history), docs/CHANGELOG.md (history), data/lists (data), machines/*/meta.json (data), .git, work/, generated/."""
+Skipped: docs/history/ (history), docs/CHANGELOG.md (history), data/lists (data), machines/*/meta.json (data), .git, work/, generated/."""
 import json, os, re
 from bb.core import ROOT, verify_spec
 
-SKIP_DIRS = {'.git', 'archive', 'work', 'generated', '__pycache__'}
+SKIP_DIRS = {'.git', 'work', 'generated', '__pycache__'}
+SKIP_PATHS = ('docs/history',)                  # history is kept as written
 SKIP_FILES = {'docs/CHANGELOG.md', 'bb/lint.py'}
 TEXT_EXT = ('.md', '.py', '.json', '.txt', '.c') + ('Makefile',)
-TOP = ('bb', 'generate', 'tools', 'data', 'docs', 'machines', 'archive')
+TOP = ('bb', 'generate', 'tools', 'data', 'docs', 'machines')
 OPTIONAL_ROOTS = ('work/', 'generated/')          # exist only after a run
 STALE = re.compile(r'holdout\d+_(?:PROOF|proof_check|verify_counter)|HOLDOUT_[\d_]+ANALYSIS|0[1-5]_[a-z_]+/|00_README_INDEX|FILES\.md|'
                    r'bb26_catalogue/|tools/(?:zoo_|bbcommon|machine\.py|tmsim)|data/machines\.json|data/templates|data.{1,6}templates|meta_template|md_static|html_template|xlsx_spec|bb/catalogue|machines/(?:\d{6}|NNNNNN)/(?:check\.py|proof\.md)|meta\.toml|\./bb |extract_project_docs')
@@ -19,7 +20,7 @@ PATH_TOKEN = re.compile(r'`((?:%s)/[A-Za-z0-9_./*{}<>-]+)`' % '|'.join(TOP))
 
 def files():
     for dp, dn, fn in os.walk(ROOT):
-        dn[:] = [d for d in dn if d not in SKIP_DIRS and not (os.path.relpath(os.path.join(dp, d), ROOT) == 'data/lists')]
+        dn[:] = [d for d in dn if d not in SKIP_DIRS and os.path.relpath(os.path.join(dp, d), ROOT) not in SKIP_PATHS + ('data/lists',)]
         for f in fn:
             rel = os.path.relpath(os.path.join(dp, f), ROOT)
             if rel in SKIP_FILES or (rel.startswith('machines/') and rel.endswith('/meta.json')) or not (f.endswith(TEXT_EXT) or f == 'Makefile'): continue

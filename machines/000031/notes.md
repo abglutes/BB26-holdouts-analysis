@@ -51,5 +51,5 @@ Checker: `machines/000031/proof/check.py`.
 ## Zoology update (v3.3, 2026-10-25)
 - **#31**: fine family **BC** (Bounce-counter (one sqrt-moving side, one counter/log side)); coarse label Counter. Measured at 3e9 steps: width exp 0.497 (L frozen/log, R sqrt); records L exp / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: no quasi-polynomial (d<=4,p<=24).
   - Sqrt right side, log left side (34 left records); no quasi-polynomial law on the right. Family BC; the odometer (visit-count) description is the target, not the record times.
-  - Proof direction (family): Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

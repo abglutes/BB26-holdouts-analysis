@@ -30,9 +30,9 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 - `data/` inputs that belong to no single machine: holdout list, `verify.json` (how to run each checker), `extra_sheets.json` (cross-machine sheets)
 - `tools/` fastsim (C, exact accelerated simulator), symlife.c
 - `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker, naive steppers, fastsim parsing); `bb lint` keeps the layout honest
-- `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, CHANGELOG
-- `archive/` old long-form notes; not needed in sessions
+- `docs/` the live documents: PIPELINE (decision tree), EXTEND (add deciders/stages), METHODS, DIFFICULTY, CHANGELOG
+- `docs/history/` old long-form notes and measurements, indexed in its README; not needed in sessions
 - `work/`, `generated/` scratch/output (git-ignored)
 
 ## Extend
-New decider or stage: see `docs/DECIDERS.md`. Fallback without GitHub: `make pack`.
+New decider or stage: see `docs/EXTEND.md`. Fallback without GitHub: `make pack`.

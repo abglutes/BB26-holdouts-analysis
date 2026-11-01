@@ -51,5 +51,5 @@ Checker: `machines/000030/proof/check.py`.
 ## Zoology update (v3.3, 2026-10-25)
 - **#30**: fine family **C2** (Counter, linear-recurrence record times (Fibonacci/Pell/Narayana-type)); coarse label Counter. Measured at 3e9 steps: width exp 0.064 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.40; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: no quasi-polynomial (d<=4,p<=24).
   - Log width on both sides; left records 38, right 77 at 3e9 steps, too few for the quasi-polynomial test (n/a); the right side fits no quasi-polynomial in 77 records, as expected for Fibonacci growth. Family C2 together with #5 and #16: prove the shared mechanism once.
-  - Proof direction (family): Prove the return rule F(k)->F(k+1) by sweep lemmas, then a balance invariant on the free parameter (razor edge); linear recurrence is then an induction.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

@@ -3,7 +3,7 @@ import json, os, sys
 from bb.core import *
 
 NAME = 'zoo'; COST = 2
-HELP = 'bb stage zoo N [3e9]  - zoo features + record regularity (see bb/zoo/*, archive/ZOOLOGY_FINDINGS.md); labels are observations, never proofs'
+HELP = 'bb stage zoo N [3e9]  - zoo features + record regularity (see bb/zoo/*, docs/history/ZOOLOGY_FINDINGS.md); labels are observations, never proofs'
 
 def run(argv):
     from bb.zoo import features, regularity

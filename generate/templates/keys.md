@@ -6,7 +6,7 @@
 * **Collatz-like (cryptid candidate)** — Behaviour governed by an apparently chaotic piecewise-affine map; no proof of halting or non-halting is known (cf. Antihydra and the BB(5) Skelet cryptids).
 * **Sporadic / unclassified** — Does not yet fit any known family cleanly; kept separate until a law is found.
 
-## Zoology, fine families (v3.3; measured with fastsim at 3e9 steps, see archive/ZOOLOGY_FINDINGS.md)
+## Zoology, fine families (v3.3; measured with fastsim at 3e9 steps, see docs/history/ZOOLOGY_FINDINGS.md)
 
 The coarse label above is kept for continuity. Each machine also carries a fine, wiki-aligned family plus the measurements behind it. Labels are observations at a finite horizon, never proofs (#28 is a proven tower whose width exponent is 0.5 to 1e13 steps).
 

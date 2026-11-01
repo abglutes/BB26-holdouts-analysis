@@ -51,5 +51,5 @@ Checker: `machines/000032/proof/check.py` (73 checks at --mmax 13, 0 failures; `
 ## Zoology update (v3.3, 2026-10-25)
 - **#32**: fine family **C3** (Counter, nested or multi-mode); coarse label Counter. Measured at 3e9 steps: width exp 0.053 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: too few records; right: too few records.
   - Log width, 24 left / 15 right records at 3e9 steps (test n/a). Family C3; negative tests for neighbouring prefixes (135, 155 halt) belong to the same razor-edge pattern as #30.
-  - Proof direction (family): Two-level induction: inner counter lemma, outer wall/overflow lemma, parity or tag invariant closing the domain.
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

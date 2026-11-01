@@ -45,13 +45,11 @@ Level: proof-draft (not Rocq-verified; sweep induction argued, grid-checked up t
 - A5 never read (usage A5 = 0 at 8.1e10). Nothing proved; no FAR or frontier tool run (bb toolchain not available in this session).
 - Suggested next: turning-point trace to find the family at records and the update rule of the irregular word.
 
-## Deliverables and what they replace
-
 ## Zoology update (v3.3, 2026-10-25)
 - **#24**: fine family **CU** (Cubic-time bouncer with closed parameter cycle); coarse label Bouncer. Measured at 3e9 steps: width exp 0.333 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps). Records: left: EXACT quasi-polynomial deg 3 period 3 over 1500 records; right: EXACT quasi-polynomial deg 3 period 3 over 1499 records.
   - Exactly quasi-polynomial record times (degree 3, period 3) on both sides: the signature that made the macro-rule proof possible. Unlike #26/#29 the usage is spread (top-1 share 0.50), so the usage share is not a predictor.
-  - Proof direction (family): Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
 - **#25**: fine family **B2** (Two-sided bouncer with periodic zones); coarse label Bouncer. Measured at 3e9 steps: width exp 0.498 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.36; halt cell read: no (budget 3e+09 steps). Records: left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24).
   - Records at 3e9 steps: no quasi-polynomial law on either side (2,000 records each). Same family and same measured fingerprint as #27, #18, #15: do not look for a polynomial in the record times; look for the update map of the irregular middle word.
-  - Proof direction (family): Macro-rule table with periodic-zone parameters; the obstacle is the irregular word: first fit its update map (turning-point trace across consecutive records).
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.

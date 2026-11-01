@@ -46,10 +46,8 @@ Machine `1RB0RB1LA4LA0RB2RA_2LB3RA5LB4LA0LB---` (line 27 of the list), halt cell
 - No record-time law, macro-rules or closed cycle (unlike #24/#26); no hidden counter identified; no FAR certificate.
 - Next: turning-point trace across consecutive right records (`tp.py`-style), fit the update map of the zone hierarchy, prove the 5-lifecycle lemma.
 
-## Files
-
 ## Zoology update (v3.3, 2026-10-25)
 - **#27**: fine family **B2** (Two-sided bouncer with periodic zones); coarse label Bouncer. Measured at 3e9 steps: width exp 0.5 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.41; halt cell read: no (budget 3e+09 steps). Records: left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24).
   - No quasi-polynomial law (2,000 records per side), sqrt width on both sides, same fingerprint as #25. The halt-writer/reader facts (only B2 writes 5, only A5 consumes it) remain the smallest checkable reduction.
-  - Proof direction (family): Macro-rule table with periodic-zone parameters; the obstacle is the irregular word: first fit its update map (turning-point trace across consecutive records).
-See `ZOOLOGY_FINDINGS.md` and `PROOF_DIRECTIONS.md`.
+  - Proof direction (family): see the family table in `bb/zoo/classify.py` (same text for every machine of this family)
+See `docs/history/ZOOLOGY_FINDINGS.md` and `docs/history/PROOF_DIRECTIONS.md`.
