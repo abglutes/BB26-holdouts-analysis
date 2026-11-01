@@ -1,14 +1,15 @@
 """bb - command line for the BB(2,6) holdout project.   python3 -m bb <command> ...   (run from the repo root)
 
-  show N                       compact record of machine N from data/machines.json (status, evidence, claims, files)
+  show N                       compact record of machine N from machines/NNNNNN/meta.json (status, evidence, claims, files)
   machine N [triage args]      stage 0/1: lookup, halt-symbol facts, validate fastsim, triage, scaffold work/NNNNNN/meta.json
   decide N [--only a,b] [--max-cost 1|2|3] [--budget 1e10] [--secs 60] [--record]
                                run the deciders cheapest-first; stop at the first rigorous verdict (halts / nonhalting at level proven)
   deciders | stages            list the plug-ins (bb/deciders/*.py, bb/stages/*.py)
   stage NAME N [args]          run one analysis stage (triage, horizon, symlife, zoo, ...)
-  add N                        add/replace machine N in data/machines.json from work/NNNNNN/meta.json, rebuild generated/
-  cat ...                      pass through to bb/catalogue.py (build, check, next, set, claim, horizon, phalt)
-  verify [N ...]               run machines/NNNNNN/check.py as listed in data/verify.json (default: all)
+  add N                        add/replace machine N: work/NNNNNN/meta.json -> machines/NNNNNN/meta.json, rebuild generated/
+  cat ...                      pass through to generate/catalogue.py (build, check, next, set, claim, horizon, phalt)
+  lint                         structural checks: machine folders complete, files registered, no dead/old references
+  verify [N ...]               run machines/NNNNNN/proof/check.py as listed in data/verify.json (default: all)
 """
 import json, os, subprocess, sys
 from bb.core import *
@@ -21,10 +22,10 @@ def cmd_show(a):
     print('class: ' + m['class']); print('growth: ' + m['growth_law']); print('summary: ' + m['summary'][:400])
     for k in ('proven', 'computed', 'open'):
         for c in m['claims'][k][:5]: print('  [%s] %s' % (k, c[:170]))
-        if len(m['claims'][k]) > 5: print('  [%s] ... +%d more (data/machines.json)' % (k, len(m['claims'][k]) - 5))
+        if len(m['claims'][k]) > 5: print('  [%s] ... +%d more (machines/%06d/meta.json)' % (k, n, len(m['claims'][k]) - 5))
     for h in m.get('horizon_log', [])[-2:]: print('  [horizon %s %.2e] %s' % (h['date'], h['steps'], h['note'][:200]))
     print('next: ' + ' | '.join(x[:160] for x in m['next_steps']))
-    d = machine_dir(n); print('files: ' + (', '.join(sorted(os.listdir(d))) if os.path.isdir(d) else 'none') + '  (machines/%06d/)' % n)
+    d = machine_dir(n); pd = proof_dir(n); print('files: ' + (', '.join(sorted(os.listdir(d))) if os.path.isdir(d) else 'none') + (' | proof/: ' + ', '.join(sorted(os.listdir(pd))) if os.path.isdir(pd) else '') + '  (machines/%06d/)' % n)
     return 0
 
 def cmd_decide(a):
@@ -59,7 +60,7 @@ def cmd_list(kind):
 def cmd_verify(a):
     spec = verify_spec(); ns = [str(x) for x in a] or sorted(spec, key=int); ensure_fastsim(); bad = 0
     for n in ns:
-        chk = os.path.join(machine_dir(int(n)), 'check.py'); sp = spec.get(n, {}); args = [x.replace('{FASTSIM}', FASTSIM) for x in sp.get('args', [])]
+        chk = os.path.join(proof_dir(int(n)), 'check.py'); sp = spec.get(n, {}); args = [x.replace('{FASTSIM}', FASTSIM) for x in sp.get('args', [])]
         r = subprocess.run([sys.executable, chk] + args, capture_output=True, text=True, env=dict(os.environ, **sp.get('env', {})), cwd=ROOT)
         print('#%-5s %s  %s' % (n, 'ok  ' if r.returncode == 0 else 'FAIL', (r.stdout.strip().splitlines() or [''])[-1][:100])); bad += r.returncode != 0
     return 1 if bad else 0
@@ -77,8 +78,9 @@ def main():
     if c == 'add':
         w = os.path.join(ROOT, 'work', '%06d' % int(rest[0]), 'meta.json'); return subprocess.call([sys.executable, '-m', 'bb', 'cat', 'add', w], cwd=ROOT)
     if c == 'cat':
-        sys.argv = ['catalogue'] + rest; import runpy; runpy.run_module('bb.catalogue', run_name='__main__'); return 0
+        sys.argv = ['catalogue'] + rest; import runpy; runpy.run_module('generate.catalogue', run_name='__main__'); return 0
     if c == 'verify': return cmd_verify(rest)
+    if c == 'lint': import bb.lint; return bb.lint.main(rest)
     print(__doc__); return 1
 
 if __name__ == '__main__': sys.exit(main())

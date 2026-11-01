@@ -4,22 +4,22 @@ Goal per machine: either **decide it with a real proof** or leave it **undecided
 History, per-machine lessons and the old stage-by-stage text: `archive/PIPELINE_LESSONS_ARCHIVE.md` (section names are cited below as `[archive: #NN]`).
 
 ## 0. Start of every session (2 minutes)
-1. Clone the repo (`add_repo` abglutes/BB26-holdouts-analysis with push access, one `git clone --depth 1`), then `make setup`. No GitHub? `make pack` zip or `tools/extract_project_docs.py` (see README).
+1. Clone the repo (`add_repo` abglutes/BB26-holdouts-analysis with push access, one `git clone --depth 1`), then `make setup`. No GitHub? `make pack` makes a zip.
 2. `make machine N=<list line>` (does: lookup, halt-symbol facts, catalogue record, fastsim validation fast==naive at 2e7, triage run to 1e11 steps, `work/NNNNNN/meta.json` scaffold).
-3. Read the existing notes for the machine if it is already catalogued (`machines/NNNNNN/`).
+3. If it is already catalogued, `bb show N`, then read `machines/NNNNNN/notes.md` (observations) and `proof/` (proofs) as needed.
 
 ## 1. Decision tree
 ```
 triage status?
- ├─ halt ........................ CONFIRM with a 2nd engine (fastsim --naive + an independent C/Python simulator; template machines/000014/check.py).
+ ├─ halt ........................ CONFIRM with a 2nd engine (fastsim --naive + an independent C/Python simulator; template machines/000014/proof/check.py).
  │                                 status=proven-halting, evidence=proven, p_halt=1. STOP. [archive: #14]
  ├─ nonhalt_translated_cycler ... proof of that pattern. Record, STOP.
  └─ budget/timeout (the normal case)
       │
       ├─ ran_steps < 1e11 and no exact law?  -> EXTEND THE HORIZON FIRST (-n 1e12 -t 200; bouncers reach 1e11-1e13 in minutes, counters ~5e8 steps/s).
-      │       Lawless machines checked only to ~1e9 are the likeliest halters (#14 halted at 4.19e9). Record with `make horizon`.  [archive: #14]
+      │       Lawless machines checked only to ~1e9 are the likeliest halters (#14 halted at 4.19e9). Record with `make horizon N=.. STEPS=.. NOTE=..`.  [archive: #14]
       │
-      ├─ records/zoology (fastsim --records 2000 --at <record times> --dense; tools/zoo_features.py, zoo_regularity.py)
+      ├─ records/zoology (fastsim --records 2000 --at <record times> --dense; `bb stage zoo N` = bb/zoo/features.py, regularity.py)
       │     Exact quasi-polynomial record times (d<=4, p<=24)?   -> cubic-type bouncer (CU): go to MACRO RULES.
       │     Log width, exponential record times?                 -> counter: fit linear recurrence (exact rationals); look for first-arrival family F(params). 
       │     sqrt width on one side only, other side frozen/log?  -> look for a TOWER (#28) before trusting the exponent: build the first-arrival table first.
@@ -42,9 +42,9 @@ triage status?
 ## 2. Deliverables for every machine (this is the whole housekeeping list)
 | file | when |
 |---|---|
-| `machines/NNNNNN/notes.md` | always: status, evidence, what was run, results, what is NOT established, next steps |
-| `machines/NNNNNN/proof.md` + `check.py` | proof-draft / proven, or a conditional reduction; the checker must exit 0 (use `bb.core.Checker`) |
-| `work/NNNNNN/meta.json` -> `make add N=N` | always (updates `machines.json`, regenerates `generated/`) |
+| `machines/NNNNNN/notes.md` | observations, always: status, evidence, what was run, results, what is NOT established, next steps |
+| `machines/NNNNNN/proof/proof.md` + `check.py` | proof-draft / proven, or a conditional reduction; the checker must exit 0 (use `bb.proof`) |
+| `work/NNNNNN/meta.json` -> `make add N=N` | always: becomes `machines/NNNNNN/meta.json` (the record) and regenerates `generated/` |
 | `make horizon N=.. STEPS=.. NOTE=..` | whenever a longer no-halt run was done |
 | `CHANGELOG.md` (3 lines) | always |
 | lesson | only if it changes the tree above: edit this file, do not append a diary |

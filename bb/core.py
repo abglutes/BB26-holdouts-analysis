@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""bb.core - shared helpers for BB(2,6) holdout work: machine parsing, list lookup, fastsim access, Result, plug-in discovery, Checker.
+"""bb.core - shared helpers for BB(2,6) holdout work: machine parsing, list lookup, fastsim access, Result, plug-in discovery.  Proof-checker helpers (Checker, naive steppers, fastsim parsing) are in bb/proof.py.
 
 Import:  from bb.core import *   (run scripts from the repo root, or add the repo root to sys.path)
 Machine format: rows separated by '_', each row = 3 chars per symbol WRITE,DIR,NEXT ('---' = halt), e.g. 1RB3RB0LB4RA3LA4LA_2LA---4RB3RB5LB5RA
@@ -13,13 +13,15 @@ ROOT = os.path.dirname(HERE)
 LIST = os.path.join(ROOT, 'data', 'lists', 'holdouts_1-5000_and_77045.txt')
 FASTSIM_DIR = os.path.join(ROOT, 'tools', 'fastsim')
 FASTSIM = os.path.join(FASTSIM_DIR, 'fastsim')
-MACHINES_JSON = os.path.join(ROOT, 'data', 'machines.json')
 MACHINE_DIR = os.path.join(ROOT, 'machines')
 
 def machine_dir(n, create=False):
+    """machines/NNNNNN/ : meta.json (record), notes.md (observations), proof/ (proof.md + check.py)"""
     d = os.path.join(MACHINE_DIR, '%06d' % n)
     if create: os.makedirs(d, exist_ok=True)
     return d
+
+def proof_dir(n): return os.path.join(machine_dir(n), 'proof')
 
 def parse(machine):
     """-> (table, nstates, nsyms); table[(state, sym)] = (write, +1/-1, next) or None for halt."""
@@ -81,20 +83,9 @@ def summary(out):
     return d
 
 def catalogue_record(n):
-    for m in json.load(open(MACHINES_JSON)):
-        if m['index'] == n: return m
-    return None
-
-class Checker:
-    """Tiny PASS/FAIL collector for proof_check scripts:  c = Checker(); c.ok(cond, 'message'); sys.exit(c.summary())"""
-    def __init__(self): self.fails = []
-    def ok(self, cond, msg):
-        print(('PASS  ' if cond else 'FAIL  ') + msg)
-        if not cond: self.fails.append(msg)
-        return cond
-    def summary(self):
-        print('\nALL CHECKS PASSED' if not self.fails else '\n%d CHECK(S) FAILED' % len(self.fails)); return 1 if self.fails else 0
-
+    """catalogue record of machine n (machines/NNNNNN/meta.json plus derived fields) or None"""
+    from generate.store import load
+    return load(n)
 
 # ------------------------------------------------------------------ plug-ins
 @dataclasses.dataclass
@@ -116,6 +107,6 @@ def discover(kind):
     return dict(sorted(out.items(), key=lambda kv: (getattr(kv[1], 'COST', 0), kv[0])))
 
 def verify_spec():
-    """data/verify.json: {"N": {"args": [...], "note": "..."}} - how to run each machine's machines/NNNNNN/check.py quickly."""
+    """data/verify.json: {"N": {"args": [...], "note": "..."}} - how to run each machine's machines/NNNNNN/proof/check.py quickly."""
     p = os.path.join(ROOT, 'data', 'verify.json')
     return json.load(open(p)) if os.path.exists(p) else {}

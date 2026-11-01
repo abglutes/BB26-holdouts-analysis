@@ -1,0 +1,62 @@
+{
+ "index": 13,
+ "machine": "1RB3RB5RA1LA2LA4RA_2LA5LB4RB---3RA4RA",
+ "halt_cells": [
+  "B3"
+ ],
+ "status": "undecided",
+ "evidence": "verified-law",
+ "zoology": "Bouncer",
+ "zoology_sub": "quadratic with 2-adic (ruler) correction",
+ "zoology_confidence": "evidence-based",
+ "d_abstraction": 1,
+ "d_hierarchy": 3,
+ "d_law": 2,
+ "d_arithmetic": 3,
+ "d_chaos": 0,
+ "difficulty_route": "2-adic invariant for the ruler/popcount correction",
+ "difficulty_analogue": "Skelet #17-like Gray-code/overflow structure (loose analogy)",
+ "class": "Quadratic bouncer with a 2-adic (ruler-function) correction; slow left counter",
+ "summary": "Right edge grows ~sqrt(t) (223,647 cells at 5e10 steps), left edge almost frozen (-6, last left record at step 1,328). Right-record gaps after record 42 follow an exact generator: gap[42+8k+r] = A_r + 16(k-1) + 2*v2(k)*[r=1] for k>=1 (A = 19,27,23,27,27,33,31,35; first block 1,3,7,11,11,17,15,19), where v2 is the 2-adic valuation. Hence record times are quadratic plus a popcount term: T(42+8K) = T(42) + 84 + 222(K-1) + 64(K-1)(K-2) + 2((K-1) - popcount(K-1)). Verified on all 223,604 gaps and 27,950 block boundaries to 5e10 steps (the generator was fitted on the first ~20,000). A4 and B2 account for ~99.99% of steps; halt cell B3 never read. FAR ladder fails.",
+ "growth_law": "right edge ~ sqrt(t) (t ~ n^2), gaps ~ 8k+...; correction 2*v2(k) (ruler function)",
+ "ran_steps": 2.14e+17,
+ "tags": [
+  "bouncer",
+  "quadratic",
+  "2-adic",
+  "popcount",
+  "verified-law",
+  "far-failed"
+ ],
+ "next_steps": [
+  "Explain the 2-adic term: a binary counter of block index sits in the tape; prove the block rule (gap += 16 per block, +2*v2(k) at one position) by induction.",
+  "Understand the left side: left records at 7,10,11,1324,1327,1328 (segment lengths 2, 6, 34, then >223,000 gaps): find the rule giving the next left record (no left record up to 5e10 steps).",
+  "Prove B never reads 3; formalise in Rocq; try FAR with parity/counting states once the counter layout is known."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "Right-record gap generator (tools/check_law.py) matches all 223,604 gaps after record 42 up to 5e10 steps, exact integers; block-boundary closed form with popcount matches 27,950 boundaries.",
+   "Left records only at steps 7, 10, 11, 1324, 1327, 1328 (left edge -6); none in the next 5e10 steps.",
+   "Transition usage at 1e9 steps: A4 and B2 ~5e8 each; A0 8, B1 6, B4 2, B5 2 times (rare transitions mark segment events).",
+   "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): every abstraction reaches B3."
+  ],
+  "open": [
+   "Nothing proven; why the generator holds (counter mechanism) is not derived.",
+   "Rule for next left record unknown.",
+   "Generator verified only after record 42; earlier segments (lengths 2, 6, 34) are different."
+  ]
+ },
+ "dlo": 4.0,
+ "dhi": 5.6,
+ "p_resolve": 0.59,
+ "effort": "4-8 sessions",
+ "horizon_log": [
+  {
+   "date": "2026-10-28",
+   "steps": 2.14e+17,
+   "note": "Run to 2.14e17 steps (4 million times the old horizon; 1e13 took 0.7 s), no halt, B3 unread, still exactly 6 left records (left edge -6 since step 1,328) and width 4.6e8 (exponent 0.500). Rare transitions have not fired since the start: A0=8, B1=6, B4=2, B5=2 are the same at 1e15, 1e17 and 2e17. Tower fingerprint cannot be excluded by simulation (a #28-style second level could sit at astronomical size) but the machine is in a steady regime."
+  }
+ ],
+ "p_halt": 0.006
+}

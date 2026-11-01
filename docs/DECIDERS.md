@@ -12,7 +12,7 @@ def run(M, ctx):                       # ctx: budget, secs, machine number, help
 ```
 - verdict: `halts` | `nonhalting` | `unknown`
 - level: `proven` (rigorous, mechanical) | `proof-draft` (checked but paper-proof incomplete) | `evidence`
-- `bb decide N` runs cheapest first and stops at the first `proven` verdict. `--record` writes status + evidence + a proven claim to machines.json (never done for lower levels).
+- `bb decide N` runs cheapest first and stops at the first `proven` verdict. `--record` writes status + evidence + a proven claim to `machines/NNNNNN/meta.json` (never done for lower levels).
 - Rules: a budget/timeout is `unknown`; a halt is `proven` only if confirmed by a second engine; certificates must be re-checkable by code in the repo.
 
 ## Stage (`bb/stages/NAME.py`)
@@ -22,4 +22,4 @@ def run(M, ctx):                       # ctx: budget, secs, machine number, help
 Closed-position-set / FAR, WFAR, NGramCPS, RepWL, CTL, finned-style certificates, translated-cycler via macro rules. Each fits as a cost-2/3 decider returning `nonhalting` at level `proven` with a verifiable certificate saved in `machines/NNNNNN/`.
 
 ## Per-machine deliverables
-`machines/NNNNNN/notes.md` (always), `proof.md` + `check.py` (checker exits 0; register quick args in `data/verify.json`), then `bb add N`, `make publish`.
+`machines/NNNNNN/meta.json` (record, via `bb add N`), `notes.md` (observations), `proof/proof.md` + `proof/check.py` (built on `bb/proof.py`, exits 0; register quick args in `data/verify.json`; `bb lint` enforces the pair), then `bb add N`, `make publish`.

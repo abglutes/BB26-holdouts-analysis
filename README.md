@@ -1,6 +1,6 @@
 # BB(2,6) holdouts
 
-Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Single source of truth: `data/machines.json`. Everything in `generated/` is rebuilt from it.
+Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Each machine is one folder of observations and proofs; everything in `generated/` (catalogue md, html, xlsx, machines.json) is built from those folders by `generate/`.
 
 ## Start a session (cheap)
 ```
@@ -9,7 +9,7 @@ python3 -m bb show 14      # compact record of one machine (~1 KB)
 make machine N=36          # triage a new list line: lookup, fastsim, meta scaffold
 python3 -m bb decide 36    # run all deciders cheapest-first; first rigorous verdict wins
 ```
-Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/*`, or `machines.json` whole.
+Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/*`, or `generated/machines.json` whole.
 
 ## Commands (`python3 -m bb`)
 | command | does |
@@ -18,15 +18,18 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 | `decide N [--only a,b] [--max-cost k] [--budget S] [--record]` | run deciders (plug-ins) |
 | `stage NAME N` | run a pipeline stage: triage, horizon, symlife, zoo |
 | `deciders` / `stages` | list plug-ins |
-| `add N` | ingest `work/NNNNNN/meta.json` into machines.json |
-| `cat build/check/set/claim/horizon/phalt` | catalogue maintenance |
+| `add N` | ingest `work/NNNNNN/meta.json` as `machines/NNNNNN/meta.json` and rebuild |
+| `cat build/check/set/claim/horizon/phalt` | edit a record / rebuild `generated/` (generate/catalogue.py) |
 | `verify [N...]` | run proof checkers |
+| `lint` | structural checks: machine folders complete, checkers registered, no dead or old file references |
 
 ## Layout
 - `bb/` CLI; `bb/deciders/` and `bb/stages/` are plug-ins (drop in a file, it is discovered; `_template.py` is the scaffold)
-- `machines/NNNNNN/{notes.md,proof.md,check.py}` per-machine, read on demand
-- `data/` machines.json, verify.json, holdout list, templates
-- `tools/` fastsim (C, exact accelerated simulator), tmsim.py, symlife.c
+- `machines/NNNNNN/` **one folder per machine, nothing else in it:** `meta.json` (catalogue record: status, evidence, observations, difficulty inputs), `notes.md` (observations, optional), `proof/` (`proof.md` + `check.py`, optional)
+- `generate/` **output generation only:** `store.py` (reads/writes the records), `catalogue.py` (md/html/xlsx builders and edit commands), `templates/`
+- `data/` inputs that belong to no single machine: holdout list, `verify.json` (how to run each checker), `extra_sheets.json` (cross-machine sheets)
+- `tools/` fastsim (C, exact accelerated simulator), symlife.c
+- `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker, naive steppers, fastsim parsing); `bb lint` keeps the layout honest
 - `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, CHANGELOG
 - `archive/` old long-form notes; not needed in sessions
 - `work/`, `generated/` scratch/output (git-ignored)

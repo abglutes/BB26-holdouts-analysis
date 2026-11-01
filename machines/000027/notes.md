@@ -18,7 +18,6 @@ Machine `1RB0RB1LA4LA0RB2RA_2LB3RA5LB4LA0LB---` (line 27 of the list), halt cell
 - Next: turning-point trace across consecutive right records (`tp.py`-style), fit the update map of the zone hierarchy, prove the 5-lifecycle lemma.
 
 ## Files
-New: `HOLDOUT_27_ANALYSIS.md`, `bb26_catalogue/meta/000027.json`. Updated: `bb26_catalogue/data/machines.json` and the generated `CATALOGUE.md`, `bb26_catalogue.html`, `BB26_holdouts_catalogue.xlsx`; `FILES.md`, `00_README_INDEX.md`, `PIPELINE.md`.
 
 ## Zoology update (v3.3, 2026-10-25)
 - **#27**: fine family **B2** (Two-sided bouncer with periodic zones); coarse label Bouncer. Measured at 3e9 steps: width exp 0.5 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.41; halt cell read: no (budget 3e+09 steps). Records: left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24).
