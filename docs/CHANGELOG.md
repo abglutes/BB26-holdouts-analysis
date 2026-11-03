@@ -1,5 +1,9 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-03 - holdouts #36 and #37 (first GitHub-only session)
+- #36 binary-3^j engine: even left records `5^(2j) W(3^j-4)`, exact rule R F(n,v)->F(n+2,v+2*3^floor(n/2)) for v odd, even v halts on B4; verified-law, conditional theorem. #37 frozen-right self-similar counter: F(n)->F(n+2) in 46*2^(n/2)-22 steps, exact record times, Pass lemma with induction, phase 1 open; verified-law. Both p_halt <= 0.003.
+- Fixes: `bb/stages/triage.py` read the removed `data/templates/` (crashed after triage); scaffold now blanks the example machine's labels. PIPELINE: decode-the-record-tapes step, macro-jump skeleton, invariant and foreground-horizon rules.
+
 ## 2026-11-01 - cleanup stage 2: machine folders vs generation
 - `machines/NNNNNN/` now holds only `meta.json` (the catalogue record, previously one entry of `data/machines.json`), `notes.md` (observations) and `proof/{proof.md,check.py}`. All 36 catalogued machines have a folder.
 - `data/machines.json` removed: `generated/machines.json` is built from the folders. Derived fields (`difficulty`, `ran_steps_fmt`, `_dir`) are no longer stored.

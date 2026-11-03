@@ -1,0 +1,69 @@
+{
+ "index": 37,
+ "machine": "1RB4RB0RB1LA3RB0LB_2LB3RA2LB1LA5LA---",
+ "halt_cells": [
+  "B5"
+ ],
+ "status": "undecided",
+ "evidence": "verified-law",
+ "zoology": "Counter",
+ "zoology_sub": "frozen-right self-similar counter: every even left record is [A:0] 1^n 2 2 and F(n)->F(n+2) in 46*2^(n/2)-22 steps; right end fixed at cell 2",
+ "zoology_confidence": "solid",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 1,
+ "d_arithmetic": 1,
+ "d_chaos": 0,
+ "difficulty_route": "abstract phase 1 (a(n)=16*2^(n/2)-11, a(n+2)=2a(n)+11) with macro jumps for F at shifted positions; the Pass lemma already has an induction; then B5-never-read invariant",
+ "difficulty_analogue": "#20 self-similar counter (Q(N)->Q(N+2)); frozen-left counters #10-#12 mirrored",
+ "class": "Frozen-right self-similar counter: left record tapes [A:0] 1^n 2 2, F(n)->F(n+2) in T(n)=46*2^(n/2)-22 steps; exact record times t(n)=46*2^(n/2)-11n-44",
+ "summary": "Orbit enters F(2)=[A:0]1^2 22 at t=26; F(n)->F(n+2) in T(n)=46*2^(n/2)-22 (n even), 62*2^((n-1)/2)-22 (n odd); left record -n at t(n)=46*2^(n/2)-11n-44 exact for n=2..50 (t to 1.5e9) vs fastsim; only 2 right records. T=a+3P(n+1)+1 with a=16*2^(n/2)-11 and a Pass lemma (odd m: c=1,4->4,3, P(m)=10*2^((m-1)/2)-4) proved by a constant-skeleton induction; phase 1 not abstracted.",
+ "growth_law": "width ~ 2 log2 t (exponent 0.057 at 8.5e10); left time doubles per 2 cells; right frozen",
+ "ran_steps": 85400000000.0,
+ "tags": [
+  "counter",
+  "self-similar",
+  "frozen-right",
+  "verified-law",
+  "pass-lemma",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Abstract phase 1 (explicit prefix 16*2^(n/2)-11 steps) with macro jumps for F at shifted positions.",
+  "Then closure F(n)->F(n+2) for all n by induction and the B5-never-read invariant (B4 writes 5, A5 erases).",
+  "Rocq formalisation; FAR ladder not run."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 8.54e10 steps; B5 never read (horizon 2026-11-03).",
+   "F(n)->F(n+2) in T(n) steps exactly: naive even n<=24, odd n<=11; orbit F(2) at t=26; left record -n at t(n)=46*2^(n/2)-11n-44, n=2..50 vs fastsim; right records exactly 2.",
+   "Pass lemma (odd m): c=1,4 -> 4,3, interior and arbitrary right context unchanged, P(m)=10*2^((m-1)/2)-4: naive grid + constant-skeleton induction (two sub-passes at cell 2, P(m)=2P(m-2)+4) replayed to m=31.",
+   "T(n)=a(n)+3P(n+1)+1, a(n)=16*2^(n/2)-11 verified n<=20; negative: even-m pass does not restore, wrong tails break F(6)->F(8).",
+   "check.py: 271 checks, 0 failures."
+  ],
+  "open": [
+   "Phase 1 (a(n+2)=2a(n)+11) not abstracted; hence closure for all n is verified-law only.",
+   "B5-never-read not proved (5 is written by B4 and erased by A5, transient).",
+   "Not formalised; FAR ladder not run."
+  ]
+ },
+ "p_halt": 0.001,
+ "horizon_log": [
+  {
+   "date": "2026-11-03",
+   "steps": 85400000000.0,
+   "note": "bb stage horizon 280 s: no halt; width 64, left/right records 61/2; B5 unread."
+  }
+ ],
+ "zoo_family": "Counter (frozen-right, self-similar)",
+ "zoo_family_code": "CT",
+ "zoo_measured": "left log (exp 0.057), 61 left / 2 right records; fastsim 8.54e10",
+ "zoo_regularity": "left record -n (n even) at t=46*2^(n/2)-11n-44 exactly; right records only at cells 1,2",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Phase-1 lemma by induction with sub-calls on n-2; Pass lemma done; 5-transient invariant.",
+ "dlo": 3.0,
+ "dhi": 4.5,
+ "p_resolve": 0.8,
+ "effort": "1-2 sessions"
+}

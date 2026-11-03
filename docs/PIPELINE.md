@@ -4,7 +4,7 @@ Goal per machine: either **decide it with a real proof** or leave it **undecided
 History, per-machine lessons and the old stage-by-stage text: `archive/PIPELINE_LESSONS_ARCHIVE.md` (section names are cited below as `[archive: #NN]`).
 
 ## 0. Start of every session (2 minutes)
-1. Clone the repo (`add_repo` abglutes/BB26-holdouts-analysis with push access, one `git clone --depth 1`), then `make setup`. No GitHub? `make pack` makes a zip.
+1. Clone the repo (`add_repo` abglutes/BB26-holdouts-analysis with push access; clone URL is lowercase `bb26-holdouts-analysis`; one `git clone --depth 1`, ~5 s), then `make setup` (5 s). The list line N is file line N+3 (3 header lines); `make machine N=` takes the list line. No GitHub? `make pack` makes a zip.
 2. `make machine N=<list line>` (does: lookup, halt-symbol facts, catalogue record, fastsim validation fast==naive at 2e7, triage run to 1e11 steps, `work/NNNNNN/meta.json` scaffold).
 3. If it is already catalogued, `bb show N`, then read `machines/NNNNNN/notes.md` (observations) and `proof/` (proofs) as needed.
 
@@ -19,6 +19,9 @@ triage status?
       ├─ ran_steps < 1e11 and no exact law?  -> EXTEND THE HORIZON FIRST (-n 1e12 -t 200; bouncers reach 1e11-1e13 in minutes, counters ~5e8 steps/s).
       │       Lawless machines checked only to ~1e9 are the likeliest halters (#14 halted at 4.19e9). Record with `make horizon N=.. STEPS=.. NOTE=..`.  [archive: #14]
       │
+      ├─ DECODE THE RECORD TAPES FIRST (cheapest high-yield step, #36): dump the tape at every 2nd left/right record (`--at t --dense`), strip the constant run, read the rest as digits
+      │     (pairs 22/00 -> bits, try both bit orders) and test the number against 3^j, 2^j, Fibonacci, v_{j+1}=3v_j+c. #36 was `5^(2j) W(3^j-4)`; the scaffold label (sqrt bouncer) was wrong.
+      │
       ├─ records/zoology (fastsim --records 2000 --at <record times> --dense; `bb stage zoo N` = bb/zoo/features.py, regularity.py)
       │     Exact quasi-polynomial record times (d<=4, p<=24)?   -> cubic-type bouncer (CU): go to MACRO RULES.
       │     Log width, exponential record times?                 -> counter: fit linear recurrence (exact rationals); look for first-arrival family F(params). 
@@ -29,6 +32,9 @@ triage status?
       │     1. family at first-arrival configurations (tape at each new extreme), parameters tabulated per record.
       │     2. rules = abstract config -> config at next first arrival, run from a GRID of abstract configs with the naive stepper (not from the orbit),
       │        including degenerate values (0, 1) where extra rules hide. Fit step counts with exact rationals per residue class, re-check on the whole grid.
+      │     2b. PASS LEMMA BY MACRO-JUMP SKELETON (#37): run the naive stepper on config `c 1^m 22 rho` (rho random) and replace every sub-run that matches the lemma for m'<m by a jump
+      │        (state, cell, new content, P(m') steps). If the leftover explicit skeleton is constant in m and the jumps are exactly the sub-calls, then P(m)=2P(m-2)+4 is an induction, not a fit.
+      │        Do the same for the whole family; a skeleton that GROWS with n (phase 1 of #37) means a missing sub-lemma, so look for it before trusting the closed form.
       │     3. NEGATIVE checks: wrong parity / wrong prefix / just outside the domain must halt or fail (this is the invariant). Test the rules that really use the parity.
       │     4. closure: compose rules over one cycle, exact integer algebra for many cycles, closed-form record times; compare with fastsim `--at t --dense` at t up to 1e10-1e13.
       │     5. halting reduction from the table: who writes the halt symbol, who reads it; show every rule instance avoids the halting context (symlife.c for lifetimes).
@@ -55,6 +61,9 @@ Then: `make verify` (if proofs changed), `git add -A && git commit`, `git fetch 
 - fastsim is `validated-simulation` for a machine only after fast==naive at 2e7 steps (done by `make machine`).
 - Difficulty (1 + 9·Σ w·d/20, w = .5/1/1/1/1.5) measures what a proof still needs, not what was observed. Components are subjective; see `docs/DIFFICULTY.md`.
 - p(halt) is the judgement in `archive/PHALT_RANKING_2026-10-28.md`; update with `bb cat phalt N P` only with a stated reason.
+- When the grid shows the halt cell exactly where an invariant (parity, residue) is violated (#36: v even halts at step n+3 on B4), that invariant IS the proof obligation: state R, state the invariant R preserves, and the conditional theorem.
+- Check the rule for BOTH parities / residues of every parameter before calling one 'excluded' (#36: R also holds for odd n with floor(n/2)); I first wrote a wrong negative check.
+- Run long jobs (horizon) in the foreground with `--secs`; background jobs started in one tool call are killed when the call returns and leave an empty output file.
 - Always test a claimed lemma in the negative direction. A grid is a regression test of a paper argument, not the argument.
 - Never expand a tower; a symbol with fixed lifetime means finitely many local contexts (provable), a long-lived abundant halt symbol gives no handle.
 

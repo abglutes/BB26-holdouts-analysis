@@ -10,5 +10,7 @@
  "32": {"args": ["--fastsim", "{FASTSIM}", "--mmax", "6"]},
  "33": {"args": ["--quick"]},
  "34": {"args": ["--fast", "--fastsim={FASTSIM}"]},
- "35": {"args": ["--fast", "--fastsim={FASTSIM}"]}
+ "35": {"args": ["--fast", "--fastsim={FASTSIM}"]},
+ "36": {"args": ["--fastsim", "{FASTSIM}"], "note": "~65 s with the fastsim orbit check; add --quick for the small grid"},
+ "37": {"args": ["--fastsim", "{FASTSIM}"]}
 }
