@@ -57,6 +57,7 @@ for n in (2, 4, 6, 8, 10, 12, 14, 16):
 check('1 steps: the cost is a(n)+O(carry): base counts n=2,4,6 at v=1 are 82,274,842', [go(n, 1)[1] for n in (2, 4, 6)] == [82, 274, 842])
 
 # ---- 2
+CK.residues('2 n (even-v halts, odd-v rule)', list(range(2, 15, 2)) + [1, 3, 5, 7], 2); CK.residues('2 v', [0, 2, 4, 1, 3, 5], 2)
 for n in range(2, 15, 2):
     for v in (0, 2, 4, 6, 8, 10, 12, 30, 2**20):
         r = go(n, v); check('2 n=%d v=%d even: halts at step n+3 reading B4' % (n, v), r and r[0] == 'HALT' and r[1] == n+3 and r[2] == 4 and r[3] == 'B', r)

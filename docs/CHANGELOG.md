@@ -1,5 +1,9 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-04 - pipeline tooling from the #36/#37 feedback
+- New `bb stage decode` (also run by `zoo`) + `bb/fit.py`: record tapes as numbers, exact fits (finds 9*3^j-4 for #36 at once). New in `bb/proof.py`: `grid`, `arrive`, `macro_run`, `skeleton_report` (GROWS + ratio), `Checker.section`/`residues` (per-section lines, VACUOUS fails); `bb/proof_template.py`.
+- `bb stage horizon`: escalating rungs, per-rung log flushed to disk, recorded by default, survives SIGTERM. `bb project-summary` / `make project-summary`. docs: PIPELINE (repo = source of truth), DIFFICULTY p_halt conventions.
+
 ## 2026-11-03 - holdouts #36 and #37 (first GitHub-only session)
 - #36 binary-3^j engine: even left records `5^(2j) W(3^j-4)`, exact rule R F(n,v)->F(n+2,v+2*3^floor(n/2)) for v odd, even v halts on B4; verified-law, conditional theorem. #37 frozen-right self-similar counter: F(n)->F(n+2) in 46*2^(n/2)-22 steps, exact record times, Pass lemma with induction, phase 1 open; verified-law. Both p_halt <= 0.003.
 - Fixes: `bb/stages/triage.py` read the removed `data/templates/` (crashed after triage); scaffold now blanks the example machine's labels. PIPELINE: decode-the-record-tapes step, macro-jump skeleton, invariant and foreground-horizon rules.

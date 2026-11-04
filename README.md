@@ -16,7 +16,8 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 |---|---|
 | `show N` / `machine N` | compact record / triage new machine |
 | `decide N [--only a,b] [--max-cost k] [--budget S] [--record]` | run deciders (plug-ins) |
-| `stage NAME N` | run a pipeline stage: triage, horizon, symlife, zoo |
+| `stage NAME N` | run a pipeline stage: triage, horizon (laddered, logged, recorded), symlife, zoo, decode (record tapes as numbers + exact fits) |
+| `project-summary N [N..]` | generate the one short per-session summary for the claude.ai project (`make project-summary N="36 37"`) |
 | `deciders` / `stages` | list plug-ins |
 | `add N` | ingest `work/NNNNNN/meta.json` as `machines/NNNNNN/meta.json` and rebuild |
 | `cat build/check/set/claim/horizon/phalt` | edit a record / rebuild `generated/` (generate/catalogue.py) |
@@ -29,10 +30,13 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 - `generate/` **output generation only:** `store.py` (reads/writes the records), `catalogue.py` (md/html/xlsx builders and edit commands), `templates/`
 - `data/` inputs that belong to no single machine: holdout list, `verify.json` (how to run each checker), `extra_sheets.json` (cross-machine sheets)
 - `tools/` fastsim (C, exact accelerated simulator), symlife.c
-- `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker, naive steppers, fastsim parsing); `bb lint` keeps the layout honest
+- `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker with sections/residues, `grid`, `macro_run`, `skeleton_report`, naive steppers, fastsim parsing); `bb/fit.py` exact fits; `bb/proof_template.py` checker template; `bb lint` keeps the layout honest
 - `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, CHANGELOG
 - `archive/` old long-form notes; not needed in sessions
 - `work/`, `generated/` scratch/output (git-ignored)
 
 ## Extend
 New decider or stage: see `docs/DECIDERS.md`. Fallback without GitHub: `make pack`.
+
+## Repo and project
+This repository is the source of truth. The claude.ai project holds `PROJECT_README.md` and one generated summary per session (`make project-summary`).

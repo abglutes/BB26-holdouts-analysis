@@ -54,7 +54,7 @@ def run(argv):
     meta = json.load(open(os.path.join(ROOT, 'generate', 'templates', 'meta_template.json')))
     meta.update(index=a.n, machine=M, halt_cells=halt_cells(M), ran_steps=s.get('steps', 0), status='undecided', evidence='validated-simulation')
     # the template holds an example machine's text; blank it so a stale label (sqrt bouncer, periodic zones...) is never mistaken for an observation
-    meta.update(zoology='TODO', zoology_sub='TODO (decode left-record tapes first: bb stage zoo N)', zoology_confidence='tentative', difficulty_route='TODO', difficulty_analogue='TODO',
+    meta.update(zoology='TODO', zoology_sub='TODO (run `bb stage decode N` first: record tapes as numbers)', zoology_confidence='tentative', difficulty_route='TODO', difficulty_analogue='TODO',
                 summary='TODO', tags=['fastsim'], growth_law='width exponent %s at %.2e steps (triage fit; replace with the measured law)' % (s.get('width_exponent'), s.get('steps', 0)),
                 next_steps=['TODO'])
     meta['class'] = 'TODO'
@@ -66,5 +66,5 @@ def run(argv):
     elif s.get('status') == 'nonhalt_translated_cycler':
         print('NEXT: translated cycler = non-halting proof of that pattern. Record it and stop.')
     else:
-        print('NEXT: python3 -m bb decide %d (cheap deciders), then docs/PIPELINE.md decision tree (horizon, records/zoology, macro rules).' % a.n)
+        print('NEXT: python3 -m bb decide %d (cheap deciders), then `python3 -m bb stage decode %d` (tape at records as numbers), then docs/PIPELINE.md decision tree (horizon, records/zoology, macro rules).' % (a.n, a.n))
 

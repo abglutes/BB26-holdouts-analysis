@@ -25,12 +25,14 @@ lint:
 	$(PY) -m bb lint
 verify: tools/fastsim/fastsim
 	$(PY) -m bb verify
-horizon:   # N=machine STEPS=1e12 NOTE="what was run"
-	$(PY) -m bb cat horizon $(N) $(STEPS) "$(NOTE)"
+horizon:   # N=machine STEPS=1e12 SECS=200 NOTE="what was run"; ladder, per-rung log work/NNNNNN/horizon.log, recorded by default
+	$(PY) -m bb stage horizon $(N) --steps $(or $(STEPS),1e12) --secs $(or $(SECS),200) $(if $(NOTE),--note "$(NOTE)")
+project-summary:   # N="36 37" -> generated/project_summary.md (one short summary per session for the claude.ai project)
+	$(PY) -m bb project-summary $(N)
 publish:
 	$(PY) -m bb cat check
 	$(PY) -m bb cat build
 pack: publish   # fallback for sessions without GitHub access
 	rm -f bb26_bundle.zip; zip -rq bb26_bundle.zip . -x 'work/*' '*/__pycache__/*' 'tools/fastsim/fastsim' 'tools/symlife' 'bb26_bundle.zip' '.git/*'
 
-.PHONY: help setup machine decide add verify horizon lint publish pack
+.PHONY: project-summary help setup machine decide add verify horizon lint publish pack

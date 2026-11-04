@@ -11,13 +11,22 @@ and then only contains what is specific to its machine: the macro rules, the fam
   run_to_edge(T, tape, pos, q, ...) naive stepper to the first move beyond a boundary (new extreme), optional step trace
   Sim                               configuration-based naive simulator (L, state, R) with canonical configs
   fs_arg(argv) / fs(path, M, args)  locate and call fastsim;  parse_at / parse_records read its --at / --records output
+  Arrival / arrive(...)             ONE abstract config -> first arrival beyond a boundary (state, position, dense tape, steps)
+  grid(M, family, params, ...)      the same over a PARAMETER GRID: family(*p) builds the config; returns {p: Arrival}; compare tape + steps with a rule
+  macro_run(...) / Skeleton         naive run that JUMPS over sub-runs matching a lemma; reports jumps, explicit skeleton and total steps
+  skeleton_report(c, name, series)  explicit-skeleton size vs parameter: 'constant' / 'linear' / 'GROWS x r' (a growing skeleton = a missing sub-lemma)
+  Checker.section / residues        per-section summary lines (quiet mode), vacuous-section detection, both-parity coverage
+  fit_sequence (bb/fit.py)          exact-rational fits of a sequence (affine v'=a*v+c, 2nd order, power+offset)
 """
 import os, re, subprocess, sys
 from collections import defaultdict
 from fractions import Fraction
 from bb.core import parse as _parse, FASTSIM, ROOT
+from bb.fit import fit_sequence, affine_fit, growth_ratios
+from dataclasses import dataclass, field
 
 __all__ = ['table', 'Checker', 'mk', 'dense', 'run_to_edge', 'Sim', 'canon', 'fs_arg', 'fs', 'parse_at', 'parse_records',
+           'Arrival', 'arrive', 'grid', 'macro_run', 'Skeleton', 'skeleton_report', 'fit_sequence', 'affine_fit', 'growth_ratios',
            'FASTSIM', 'ROOT', 'Fraction', 'defaultdict', 'os', 're', 'subprocess', 'sys']
 
 def table(M):
@@ -25,18 +34,32 @@ def table(M):
     return _parse(M)[0]
 
 class Checker:
-    """PASS/FAIL collector.  quiet=True prints only failures (for checkers with thousands of checks).
-    c.check(name, cond, info='') -> bool ;  c.summary() prints the final line and returns the exit code (0 = all passed)."""
+    """PASS/FAIL collector.  quiet=True prints only failures plus ONE summary line per section (so a vacuous section is visible).
+    c.check(name, cond, info='') -> bool ;  c.ok(cond, name) ;  c.section('2 negative checks') starts a section (otherwise the leading number of the
+    check name, e.g. '2 pass c=1 ...', is the section).  c.residues(name, values, mod=2) asserts that the tested values cover EVERY residue class
+    (both parities...): a one-sided test is how a wrong negative check was written for #36.  c.summary() returns the exit code (0 = all passed).
+    A section with zero checks is reported as VACUOUS and fails the run."""
     def __init__(self, quiet=False, ok_tag='PASS  ', fail_tag='FAIL  '):
-        self.quiet, self.ok_tag, self.fail_tag = quiet, ok_tag, fail_tag; self.fails = []; self.n = 0
+        self.quiet, self.ok_tag, self.fail_tag = quiet, ok_tag, fail_tag; self.fails = []; self.n = 0; self.sec = None; self.secs = {}; self.explicit = False
+    def section(self, name):
+        self.sec = name; self.explicit = True; self.secs.setdefault(name, [0, 0])
+        if not self.quiet: print('--- ' + name)
     def check(self, name, cond, info=''):
-        self.n += 1
+        self.n += 1; key = self.sec if self.explicit else (name.split(' ', 1)[0] if name[:1].isdigit() else '-')
+        c = self.secs.setdefault(key, [0, 0]); c[0] += 1
         if not cond:
-            self.fails.append(name); print(self.fail_tag + name + ((' ' + str(info)) if info != '' else ''))
+            c[1] += 1; self.fails.append(name); print(self.fail_tag + name + ((' ' + str(info)) if info != '' else ''))
         elif not self.quiet: print(self.ok_tag + name)
         return bool(cond)
     def ok(self, cond, name, info=''): return self.check(name, cond, info)      # condition first
+    def residues(self, name, values, mod=2):
+        """pass only if values hit every residue class mod `mod` (call it next to a loop over parameters, with the SAME values)"""
+        got = sorted({int(v) % mod for v in values}); return self.check('%s: residues mod %d covered %s' % (name, mod, got), len(got) == mod, 'missing %s' % sorted(set(range(mod)) - set(got)))
     def summary(self):
+        vac = [k for k, (n, f) in self.secs.items() if n == 0]
+        for k in vac: self.fails.append('VACUOUS section ' + k); print(self.fail_tag + 'VACUOUS section %s: no checks ran' % k)
+        if self.quiet or vac:
+            for k, (n, f) in self.secs.items(): print('  section %-12s %5d checks, %d failed' % (k, n, f))
         print('\nALL CHECKS PASSED (%d)' % self.n if not self.fails else '\n%d of %d CHECKS FAILED: %s' % (len(self.fails), self.n, self.fails[:10]))
         return 1 if self.fails else 0
 
@@ -101,6 +124,73 @@ class Sim:
         for _ in range(n):
             if not s.step(): return ('HALT', s.steps)
         return s.cfg()
+
+# ---------------------------------------------------------------- grids of abstract configurations
+@dataclass
+class Arrival:
+    """first arrival beyond the boundary.  kind 'ARR' | 'HALT' | 'LIMIT'.  tape = dense string from cell `lo` (the arrival cell) to the highest nonzero cell."""
+    kind: str; steps: int = 0; state: str = ''; pos: int = 0; tape: str = ''; lo: int = 0; first_beyond: int = None; min_pos: int = 0
+
+def arrive(M, tape, off, pos, state, side=-1, bound=None, limit=10**7, margin=0):
+    """naive run of ONE configuration: tape digit string with tape[0] at cell `off`, head at `pos` in `state` (letter); runs until the head first goes beyond
+    `bound` (default: the start position) on `side` (-1 = left, +1 = right).  `margin` extra cells are included in .tape beyond the arrival cell."""
+    T = table(M) if isinstance(M, str) else M; t = mk(tape, off); q = 'ABCDEFG'.index(state); bound = pos if bound is None else bound; n = 0; mn = pos
+    while n < limit:
+        r = T[(q, t.get(pos, 0))]
+        if r is None: return Arrival('HALT', n, 'ABCDEFG'[q], pos, dense(t, min(pos, off)), min(pos, off), None, mn)
+        t[pos] = r[0]; pos += r[1]; q = r[2]; n += 1; mn = min(mn, pos)
+        if (pos > bound) if side > 0 else (pos < bound):
+            lo = pos - margin if side < 0 else min(off, pos); return Arrival('ARR', n, 'ABCDEFG'[q], pos, dense(t, lo), lo, None, mn)
+    return Arrival('LIMIT', n, 'ABCDEFG'[q], pos, '', 0, None, mn)
+
+def grid(M, family, params, side=-1, bound=None, limit=10**7, margin=0):
+    """Run a FAMILY of abstract configurations from a grid of parameters with the naive stepper (never from the orbit: degenerate and off-orbit values hide rules).
+    family(*p) -> (tape_string, off, pos, state_letter);  params = iterable of tuples (or scalars).  -> {p: Arrival}.
+    Typical use:   R = grid(M, lambda n, v: ('0' + '5'*n + Wd(v), 0, 0, 'A'), [(n, v) for n in (2, 4) for v in range(1, 64, 2)], side=-1, bound=-2)
+    then compare R[p].steps and R[p].tape with the claimed rule.  Include degenerate values (0, 1, empty) and BOTH parities."""
+    T = table(M) if isinstance(M, str) else M; out = {}
+    for p in params:
+        p = p if isinstance(p, tuple) else (p,); tp, off, pos, st = family(*p)
+        out[p] = arrive(T, tp, off, pos, st, side, bound, limit, margin)
+    return out
+
+@dataclass
+class Skeleton:
+    kind: str; steps: int = 0; explicit: int = 0; jumps: list = field(default_factory=list); state: str = ''; pos: int = 0; tape: dict = None
+    def summary(self): return '%s steps=%d explicit=%d jumps=%d' % (self.kind, self.steps, self.explicit, len(self.jumps))
+
+def macro_run(M, tape, off, pos, state, lemma, side=-1, bound=None, limit=10**7):
+    """Naive run that JUMPS over sub-runs matching a lemma.  Before every step, lemma(t, pos, q, T) is called (t = tape dict, q = state index); it returns None
+    (no match) or (cost, updates, new_pos, new_q, label): the sub-run is replaced by writing `updates` {cell: symbol}, moving the head to new_pos in state new_q and adding `cost`
+    steps.  Returns Skeleton: total steps (explicit + jumped), `explicit` = steps actually simulated, `jumps` = [(label, pos, q, cost)].
+    If the explicit skeleton is constant in the parameter and the jumps are exactly the sub-calls, P(m) = sum(cost of jumps) + explicit is an INDUCTION, not a fit."""
+    T = table(M) if isinstance(M, str) else M; t = mk(tape, off); q = 'ABCDEFG'.index(state); bound = pos if bound is None else bound; steps = explicit = 0; jumps = []
+    while steps < limit:
+        j = lemma(t, pos, q, T)
+        if j:
+            cost, upd, pos, q, label = j; jumps.append((label, pos, q, cost)); steps += cost
+            for k, v in upd.items(): t[k] = v
+        else:
+            r = T[(q, t.get(pos, 0))]
+            if r is None: return Skeleton('HALT', steps, explicit, jumps, 'ABCDEFG'[q], pos, t)
+            t[pos] = r[0]; pos += r[1]; q = r[2]; steps += 1; explicit += 1
+        if (pos > bound) if side > 0 else (pos < bound): return Skeleton('ARR', steps, explicit, jumps, 'ABCDEFG'[q], pos, t)
+    return Skeleton('LIMIT', steps, explicit, jumps, 'ABCDEFG'[q], pos, t)
+
+def skeleton_report(c, name, series):
+    """series = [(parameter, explicit skeleton steps)] in increasing parameter order.  Prints the verdict and (when it grows) the growth ratio; if c (a Checker) is given,
+    records a check that the skeleton is bounded.  Returns 'constant' | 'bounded' | 'linear' | 'GROWS'.
+    GROWS (ratio r > 1, per step of the parameter) is the signal that a sub-lemma is missing (#37 phase 1 grew like 2^(n/2): the leftover was the first phase)."""
+    xs = [x for _, x in series]; rs = growth_ratios(xs) if all(xs) else []
+    if len(set(xs)) == 1: v = 'constant'
+    elif max(xs) <= 2 * min(xs) + 2 and len(set(xs[len(xs)//2:])) <= 2: v = 'bounded'
+    else:
+        d = [xs[i+1] - xs[i] for i in range(len(xs) - 1)]
+        v = 'linear' if len(set(d[1:])) == 1 else 'GROWS'
+    msg = 'skeleton %s: %s (explicit steps %s%s)' % (name, v, xs[:8], '' if v == 'constant' else '; last ratio %.3f -> missing sub-lemma?' % rs[-1] if rs and v == 'GROWS' else '')
+    print(msg)
+    if c is not None: c.check('skeleton %s is constant/bounded in the parameter' % name, v in ('constant', 'bounded'), msg)
+    return v
 
 # ---------------------------------------------------------------- fastsim access
 def fs_arg(argv=None):

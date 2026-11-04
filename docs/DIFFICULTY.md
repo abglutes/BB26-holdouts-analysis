@@ -17,6 +17,24 @@ argued with. The score is computed from five component scores stored in each mac
 this repository's technique (pass / pump lemmas + an invariant on a counter) settles the machine with a few more
 sessions. Effort bands: ≤3.5 about 1 session; ≤4.5 2–4; ≤5.5 4–8; ≤6.5 8–20; ≤7.5 20+; above that no known route.
 
+## p_halt conventions (comparable across sessions)
+
+`p_halt` = my probability that the machine halts. It is a judgement, not a measurement; the rule below only makes sessions consistent. It is built from the 38 values in the
+catalogue (2026-11-04), so it describes how those were set, not truth. Start from the base for the evidence level, then apply multipliers and round to 2 significant digits.
+
+| evidence of the current record | base p_halt | observed range in the catalogue |
+|---|---|---|
+| empirical / only simulation, no exact law | 0.010 | 0.008-0.04 (long-lived halt symbol, short horizon: top of range) |
+| validated-simulation (fastsim == naive) | 0.012 | 0.012-0.022 |
+| verified-law (exact record law checked on a range) | 0.005 | 0.0018-0.011 |
+| verified-law + macro rule on a grid + conditional theorem (only the induction missing) | 0.0025 | 0.001-0.003 (#36, #37, #35, #32, #34) |
+| proof-draft non-halting | 0.0005 | 0.0003-0.0008 |
+| proven | 0 or 1 | |
+
+Multipliers: conditional theorem whose hypothesis is a verified rule on a grid (halt cell exactly at an invariant violation, e.g. #36 even v) **x0.5**; out-of-sample predictions of the law confirmed
+(record times predicted then matched) **x0.7**; exact closed form of the record times **x0.8**; halt symbol long-lived and abundant on the tape (symlife) **x1.5**; horizon below 1e10 steps **x2**
+(#14 halted at 4.2e9 with an unremarkable law); chaotic or unknown return map (`d_chaos` >= 3) **x1.5**; frozen side or bounded halt-symbol lifetime **x0.7**. Example #37: 0.0025 x 0.5 (conditional) x 0.8 (closed form) = 0.001. Record the reason with `bb cat phalt N P`.
+
 ## Calibration evidence
 
 Read from the bbchallenge wiki (checked 2026-10-11); I could not verify them independently.
