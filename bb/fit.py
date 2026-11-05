@@ -54,8 +54,13 @@ def fit_sequence(v):
             w = [x + k for x in v]
             if all(x > 0 for x in w) and all(w[j+1] == b * w[j] for j in range(len(w) - 1)) : out.append('v_j %+d = %d*%d^j' % (k, w[0], b)); break
     if all(x > 0 for x in v):
-        r = [v[j+1] / v[j] for j in range(len(v) - 1)]
+        r = [_ratio(v[j+1], v[j]) for j in range(len(v) - 1)]
         out.append('ratios v_{j+1}/v_j: first %.4f, last %.4f (%s)' % (r[0], r[-1], 'converging' if abs(r[-1] - r[-2]) < abs(r[1] - r[0]) else 'not converging'))
     return out or ['no exact law found']
 
-def growth_ratios(xs): return [xs[i+1] / xs[i] for i in range(len(xs) - 1) if xs[i]]
+def _ratio(a, b):
+    """a/b as float; inf when the quotient of huge ints does not fit a float (was an OverflowError for #40)"""
+    try: return a / b
+    except OverflowError: return float('inf')
+
+def growth_ratios(xs): return [_ratio(xs[i+1], xs[i]) for i in range(len(xs) - 1) if xs[i]]

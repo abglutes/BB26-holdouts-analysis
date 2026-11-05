@@ -1,0 +1,58 @@
+{
+ "index": 39,
+ "machine": "1RB3LA---4RA5LA4LA_2LA1RB4RB2LB4RB0RA",
+ "halt_cells": [
+  "A2"
+ ],
+ "status": "undecided",
+ "evidence": "validated-simulation",
+ "zoology": "Bouncer",
+ "zoology_sub": "sqrt on both sides, left records every 2 cells; record-time second differences irregular (bounded noise around ~8); tails over {3,5} pairs (5 33 55 33 ...); no quasi-polynomial law d<=4,p<=24",
+ "zoology_confidence": "tentative",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 3,
+ "d_arithmetic": 3,
+ "d_chaos": 2,
+ "difficulty_route": "Hand decode of the {3,5} tail word at records (decode stage finds no common numeric reading); turning-point trace; if no family closes STOP at validated-simulation.",
+ "difficulty_analogue": "#27 / #31 sqrt-both-sides irregular-word bouncers",
+ "class": "Irregular sqrt bouncer: both sides ~sqrt(t); halt symbol 2 written 6.0e7 times in 2e9 steps, 99.96% erased within 2 steps",
+ "summary": "Left records every 2 cells at t=52,126,234,366,528,722,948,... (second differences irregular, 63-83 of each value in 3000 records); right equally; width exponent 0.5 (231171 at 5.2e10). Tails at left records are words over {3,5,2} like 5333552, 53355553552, 533553333533552 with no common numeric reading. Halt cell A2 (A reads 2) never reached.",
+ "growth_law": "width ~ 2*sqrt(t)*1.0 (exponent 0.5; width 3.2e5 at 1e11)",
+ "ran_steps": 100000000000.0,
+ "tags": [
+  "bouncer",
+  "sqrt",
+  "irregular",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Hand-decode the left-record tail word (substitution/Thue-like growth) and the turning-point trace; look for a tower or an invariant on the 5/3 word.",
+  "Run symlife-based halt-symbol argument: symbol 2 lifetime >2 only in ~22k of 6e7 writes.",
+  "If no family closes in a session, stay at validated-simulation."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1e11 steps (width 3.2e5, exponent 0.5).",
+   "symlife 2e9: symbol 2 written 60,008,507 times, max live 2, max lifetime 177,198.",
+   "Zoology: sqrt/sqrt, quasi-polynomial fit fails on both sides (second differences of left/right record times irregular)."
+  ],
+  "open": [
+   "Nothing proven; no exact law.",
+   "Tail word at records undecoded."
+  ]
+ },
+ "p_halt": 0.012,
+ "horizon_log": [
+  {
+   "date": "2026-11-05",
+   "steps": 100000000000.0,
+   "note": "bb stage horizon 2026-11-05 ladder to 1e11 (rung 1e12 timed out at 5.2e10); width 3.2e5, A2 unread"
+  }
+ ],
+ "dlo": 6.0,
+ "dhi": 7.6,
+ "p_resolve": 0.25,
+ "effort": "20+ sessions, outcome uncertain"
+}

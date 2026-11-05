@@ -38,6 +38,7 @@ triage status?
       │        Do the same for the whole family; a skeleton that GROWS with n (phase 1 of #37) means a missing sub-lemma, so look for it before trusting the closed form.
       │        Helpers (bb/proof.py): `grid(M, family, params, side, bound)` = step 2 (returns arrival state, tape, steps per parameter tuple); `macro_run(...)` = this step (lemma callback -> jump;
       │        returns total, explicit and jumped steps); `skeleton_report(c, name, [(m, explicit)])` prints constant/bounded/linear/GROWS with the ratio. Template: `bb/proof_template.py`.
+      │     2c. LOW-END CASES (#38): after the round lemma holds for r>=2, probe r=0,1 (and m small) with `first_X`-style searches for the first return to the round family; a prelude (X(s,m,0,t)->X(s+1,m-2,t+1,1), X(s,m,1,t)->X(s+1,m-2,t+3,0)) turns them into rounds+exit. Then write a LEMMA ENGINE (compose entry/round/prelude/exit, refuse when none applies) and check it against the naive stepper on a wide off-orbit grid: that is the proof-draft for every phase map.
       │     3. NEGATIVE checks: wrong parity / wrong prefix / just outside the domain must halt or fail (this is the invariant). Test the rules that really use the parity.
       │     4. closure: compose rules over one cycle, exact integer algebra for many cycles, closed-form record times; compare with fastsim `--at t --dense` at t up to 1e10-1e13.
       │     5. halting reduction from the table: who writes the halt symbol, who reads it; show every rule instance avoids the halting context (symlife.c for lifetimes).

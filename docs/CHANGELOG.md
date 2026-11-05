@@ -1,5 +1,10 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-05 - holdouts #38, #39, #40
+- #38 cubic bouncer (period 6) with lemma-composition proof-draft of non-halting: round X(s,m,r,t)->X(s+1,m-1,r-2,t+2) in 4m+4r-1 steps (constant skeleton), entry/exit/R10 and preludes P0/P1 for r<2; six phase maps with exact steps, 24,294 checks; no halt to 1e12. proven-nonhalting / proof-draft, p_halt 0.0004.
+- #39 sqrt/sqrt irregular bouncer (no quasi-polynomial law, {3,5} tail word), no halt to 1e11; #40 left-slow nested counter with right sqrt bouncer, hex-sparse tails, no halt to 1e12. Both undecided, validated-simulation, p_halt 0.012 / 0.015.
+- `bb/fit.py`: overflow-safe ratios (decode stage crashed on #40). Lesson: after a round lemma, check low-r cases (r=0,1) for a prelude into the round family before building a separate low-end lemma (#38 P0/P1).
+
 ## 2026-11-04 - pipeline tooling from the #36/#37 feedback
 - New `bb stage decode` (also run by `zoo`) + `bb/fit.py`: record tapes as numbers, exact fits (finds 9*3^j-4 for #36 at once). New in `bb/proof.py`: `grid`, `arrive`, `macro_run`, `skeleton_report` (GROWS + ratio), `Checker.section`/`residues` (per-section lines, VACUOUS fails); `bb/proof_template.py`.
 - `bb stage horizon`: escalating rungs, per-rung log flushed to disk, recorded by default, survives SIGTERM. `bb project-summary` / `make project-summary`. docs: PIPELINE (repo = source of truth), DIFFICULTY p_halt conventions.

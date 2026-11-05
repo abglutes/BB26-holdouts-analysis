@@ -1,0 +1,56 @@
+{
+ "index": 40,
+ "machine": "1RB0LB---1LB1LA2RA_2LA4RB3RB1RA5RA5LB",
+ "halt_cells": [
+  "A2"
+ ],
+ "status": "undecided",
+ "evidence": "validated-simulation",
+ "zoology": "Counter",
+ "zoology_sub": "left side very slow (exponential record times: 45 left records at 1e12) with right sqrt (~1e6 cells at 1e12): counter on the left driving a bouncer on the right; left record tail words over {1,2,5}",
+ "zoology_confidence": "tentative",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 3,
+ "d_arithmetic": 3,
+ "d_chaos": 3,
+ "difficulty_route": "First-arrival table at left records (pairs at -8,-9, -10,-11, ... times 138,558,944,3436,4770,40522,77030,390448,...), then decode; likely nested counter (tower?).",
+ "difficulty_analogue": "#27/#28 frozen-left counter beneath a bouncer; halt symbol 2 long-lived (max life 6.8e8)",
+ "class": "Counter/bouncer hybrid: left log-width irregular exponential record times, right sqrt",
+ "summary": "Left records only at 45 cells by 1e12 (times 138, 558, 944, 3436, 4770, 40522, 77030, 390448, 551914, 6610160, 14167772, 74529428, ...; ratio per 2 cells alternately ~1.00 and 1.7-8.5); right edge sqrt ~ 1e6 at 1e12. Tails are words over {1,2,5} with a growing run of 1s (decode stage overflowed on the last tail: bb/fit.py float division). Halt cell A2 never read to 1e12.",
+ "growth_law": "left log (45 records at 1e12), right sqrt (width 1.0e6 at 1e12)",
+ "ran_steps": 1000000000000.0,
+ "tags": [
+  "counter",
+  "bouncer",
+  "irregular",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Decode left record tapes by hand (tails of 1s with 2,5 markers).",
+  "Derive the left record return map; check whether it is a self-similar family or irregular.",
+  "Decode the hex-sparse tails (0x3, 0x103, 0x203, 0x440003, 0x19000003) as a 3-bit-field binary counter."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1e12 steps (width 1.0e6, left/right records 45/999,986).",
+   "symlife 2e9: symbol 2 written 226,976 times, max live 17, max lifetime 6.8e8 (418 lifetimes >1e6)."
+  ],
+  "open": [
+   "Nothing proven; no exact law."
+  ]
+ },
+ "p_halt": 0.015,
+ "horizon_log": [
+  {
+   "date": "2026-11-05",
+   "steps": 1000000000000.0,
+   "note": "bb stage horizon 2026-11-05 ladder to 1e12 in 200 s; width 1.0e6, left/right records 45/999986, A2 unread"
+  }
+ ],
+ "dlo": 6.0,
+ "dhi": 9.0,
+ "p_resolve": 0.12,
+ "effort": "20+ sessions, outcome uncertain"
+}
