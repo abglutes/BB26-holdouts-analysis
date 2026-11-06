@@ -1,6 +1,7 @@
 # Builds the project site from the repository and publishes it to GitHub Pages.
-# One-time setup: repository Settings > Pages > Source = "GitHub Actions".
-# Pull requests only build (strict: fails on broken links); pushes to the default branch also deploy.
+# Every run builds the site (strict: fails on broken links) and attaches it as the downloadable artifact "site" (unzip, open index.html).
+# Optional GitHub Pages deploy (needs a public repo or a paid plan): Settings > Pages > Source = "GitHub Actions",
+# then Settings > Secrets and variables > Actions > Variables: PAGES_DEPLOY = true.
 name: site
 on:
   push:
@@ -23,10 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python3 -m generate.site --strict --out _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: _site, retention-days: 30 }
+      - if: vars.PAGES_DEPLOY == 'true' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:
-    if: github.event_name != 'pull_request'
+    if: vars.PAGES_DEPLOY == 'true' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
