@@ -1,5 +1,9 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-06 - project site
+- New `generate/site.py` (+ `mdlite.py`, `spacetime.py`, `site_assets/`): static site with a filterable machine table, a zoology section (8 families, side-profile map, measurements, record regularity, tag index, picture gallery), one page per machine with full notes and proof, and docs/reports as a reference section; rebuilt by every `cat build`, published to GitHub Pages by `.github/workflows/site.yml`. See `docs/SITE.md`.
+- Zoology made complete: structured `zoo_*` measurements (sides, width exponent, record regularity) now stored in every record by `bb stage zoo` (which records by default); fine families filled in for all 41 machines (#33, #38-#40 added; family CT defined); machine folders may hold `analysis/*.md`; `bb lint` warns on automatic families.
+
 ## 2026-11-05 - holdouts #38, #39, #40
 - #38 cubic bouncer (period 6) with lemma-composition proof-draft of non-halting: round X(s,m,r,t)->X(s+1,m-1,r-2,t+2) in 4m+4r-1 steps (constant skeleton), entry/exit/R10 and preludes P0/P1 for r<2; six phase maps with exact steps, 24,294 checks; no halt to 1e12. proven-nonhalting / proof-draft, p_halt 0.0004.
 - #39 sqrt/sqrt irregular bouncer (no quasi-polynomial law, {3,5} tail word), no halt to 1e11; #40 left-slow nested counter with right sqrt bouncer, hex-sparse tails, no halt to 1e12. Both undecided, validated-simulation, p_halt 0.012 / 0.015.

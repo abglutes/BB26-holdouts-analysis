@@ -45,10 +45,7 @@
    "Why B5 (needs a 5 read in state B) never occurs is not proved."
   ]
  },
- "dlo": 4.7,
- "dhi": 6.3,
- "p_resolve": 0.45,
- "effort": "4-8 sessions",
+ "p_halt": 0.015,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -56,5 +53,27 @@
    "note": "fastsim reaches only 2.0e11 steps (k=516k, 6 left records): same as the project's notes, no halt. Halt symbol 5 (B5) is strictly local: all 25,916 writes in 2e9 steps live exactly 2 steps, max live 1. Prefix-exhaustion event (k~1e9-1e13) still not reached; a collapsed simulator is needed and was not rebuilt this session."
   }
  ],
- "p_halt": 0.015
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.492 (L frozen/log, R sqrt); records L too few records / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "one side has only 6 records at 3e+09 steps (compare #28: 2 left records to 1e13, proven tower): check for level/tower structure before trusting the sqrt exponent"
+ ],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "bouncer plus slow log counter",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.492,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  6,
+  63406
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 4.7,
+ "dhi": 6.3,
+ "p_resolve": 0.45,
+ "effort": "4-8 sessions"
 }

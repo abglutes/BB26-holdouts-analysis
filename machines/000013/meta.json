@@ -47,10 +47,7 @@
    "Generator verified only after record 42; earlier segments (lengths 2, 6, 34) are different."
   ]
  },
- "dlo": 4.0,
- "dhi": 5.6,
- "p_resolve": 0.59,
- "effort": "4-8 sessions",
+ "p_halt": 0.006,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -58,5 +55,27 @@
    "note": "Run to 2.14e17 steps (4 million times the old horizon; 1e13 took 0.7 s), no halt, B3 unread, still exactly 6 left records (left edge -6 since step 1,328) and width 4.6e8 (exponent 0.500). Rare transitions have not fired since the start: A0=8, B1=6, B4=2, B5=2 are the same at 1e15, 1e17 and 2e17. Tower fingerprint cannot be excluded by simulation (a #28-style second level could sit at astronomical size) but the machine is in a steady regime."
   }
  ],
- "p_halt": 0.006
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.497 (L frozen/log, R sqrt); records L too few records / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "one side has only 6 records at 3e+09 steps (compare #28: 2 left records to 1e13, proven tower): check for level/tower structure before trusting the sqrt exponent"
+ ],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "quadratic with ruler correction",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.497,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  6,
+  54813
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 4.0,
+ "dhi": 5.6,
+ "p_resolve": 0.59,
+ "effort": "4-8 sessions"
 }

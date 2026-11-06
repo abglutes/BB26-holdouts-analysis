@@ -50,10 +50,7 @@
    "FAR ladder (suffix+window DFAs, k<=6, samples 3e3/3e4/3e5): all abstractions reach B4."
   ]
  },
- "dlo": 3.1,
- "dhi": 4.7,
- "p_resolve": 0.77,
- "effort": "2-4 sessions",
+ "p_halt": 0.0035,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -61,5 +58,25 @@
    "note": "Run to 9.3e10, B4 unread. Halt symbol 4 bounded: 250M writes, max lifetime 708, max 26 live."
   }
  ],
- "p_halt": 0.0035
+ "zoo_family": "Counter, single radix (frozen side)",
+ "zoo_family_code": "C1",
+ "zoo_measured": "width exp 0.057 (L frozen/log, R frozen/log); records L too few records / R exp; 11 transitions used, top-2 share 0.45; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: too few records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Macro-rule recursion on first-arrival configurations (wiki counter template); try a Finned-style/WFAR certificate first as it is mechanical.",
+ "zoo_reason": "exact base-4 law",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.057,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  1,
+  29
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 3.1,
+ "dhi": 4.7,
+ "p_resolve": 0.77,
+ "effort": "2-4 sessions"
 }

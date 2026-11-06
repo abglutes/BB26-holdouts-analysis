@@ -45,10 +45,7 @@
    "Whether R_k is driven by a counter or a Collatz-like map is unknown."
   ]
  },
- "dlo": 6.0,
- "dhi": 7.6,
- "p_resolve": 0.25,
- "effort": "20+ sessions, outcome uncertain",
+ "p_halt": 0.008,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -56,5 +53,25 @@
    "note": "Run to 1.71e11 (170x), A4 unread. Tracked symbol 4: 55.6M writes in 2e9 steps, every one lives exactly 2 steps, max live 1: local."
   }
  ],
- "p_halt": 0.008
+ "zoo_family": "Two-sided bouncer with periodic zones",
+ "zoo_family_code": "B2",
+ "zoo_measured": "width exp 0.5 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.28; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Macro-rule table with periodic-zone parameters; the obstacle is the irregular word: first fit its update map (turning-point trace across consecutive records).",
+ "zoo_reason": "bounded quasi-periodic correction",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.5,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  38730,
+  51641
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.0,
+ "dhi": 7.6,
+ "p_resolve": 0.25,
+ "effort": "20+ sessions, outcome uncertain"
 }

@@ -48,10 +48,7 @@
    "No invariant excluding the halt cell A2 (synthetic b=1 tapes halt)."
   ]
  },
- "dlo": 6.3,
- "dhi": 9.3,
- "p_resolve": 0.1,
- "effort": "research-level, no known route",
+ "p_halt": 0.012,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -59,5 +56,27 @@
    "note": "Run to 1e13 steps (33x), 17,121 left records, A2 unread. Closure evidence: every left record is `0 2 3^a 4^b 2` except 9 (resets); a = 1 mod 3 at all 17,112 standard records (a mod 9 in {1,4,7}); b=1 never occurs although b=2 recurs; resets (a,0)->(3,a) at records 1, 59, 99, 867 and none since. Of 1,500 random synthetic (a=1 mod 3, b in 2..300) tapes 75% halt, but all 373 images of the survivors survive (expected ~25% if independent) and all 6 real reset values survive (65% of synthetic reset tapes halt). The non-halting set looks forward-closed, #29-style; no proof and no invariant formula found. a+b-3n stays in [-214,106]."
   }
  ],
- "p_halt": 0.012
+ "zoo_family": "Irregular / chaotic (potential cryptid)",
+ "zoo_family_code": "IR",
+ "zoo_measured": "width exp 0.332 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "auto rule says CU, manual family IR (cubic with irregular two-parameter map)"
+ ],
+ "zoo_proof_direction": "Do not aim at a proof: derive the return map, iterate it to 1e7+ returns, test halting lines; document as potential cryptid.",
+ "zoo_reason": "cubic with irregular two-parameter map",
+ "zoo_sideL": "cuberoot",
+ "zoo_sideR": "cuberoot",
+ "zoo_width_exp": 0.332,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  1151,
+  2272
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.3,
+ "dhi": 9.3,
+ "p_resolve": 0.1,
+ "effort": "research-level, no known route"
 }

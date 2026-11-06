@@ -1,0 +1,14 @@
+{
+ "title": "BB(2,6) holdouts",
+ "tagline": "Analysis of the Busy Beaver (2 states, 6 symbols) holdout machines: what each machine does, what is proven about it, and where it sits in the zoology.",
+ "repo": "abglutes/bb26-holdouts-analysis",
+ "branch": "main",
+ "caveat": "Nothing is called proven unless a proof exists. Simulation and fitted laws are never proofs; zoology labels are finite-horizon observations.",
+ "tag_groups": {
+  "Growth": ["log-width", "log-width-left", "sqrt-width", "sqrt", "cubic", "quadratic", "exponential", "exponential-counter", "period-6", "period-13-cycle"],
+  "Mechanism": ["counter", "bouncer", "nested", "nested-counter", "hierarchical", "self-similar", "two-level", "tower", "rotor-router", "doubling", "doubling-skeleton", "bounce-counter", "binary-counter", "counter-grammar", "periodic-zones", "reflecting-wall", "block-swap-reset", "fuel", "frozen-left", "frozen-right", "two-representation"],
+  "Arithmetic": ["base-2", "base-3", "base-4", "ternary", "binary-3^j", "fibonacci-recurrence", "pell-recurrence", "narayana", "mod-3", "mod-3-tag", "2-adic", "popcount", "ruler-gaps", "parity-invariant", "residue-invariant", "3/2-map", "quasi-exponential", "quasi-polynomial", "quasi-periodic", "closed-form", "macro-law"],
+  "Irregularity": ["irregular", "irregular-word", "chaotic", "chaotic-tail", "return-map", "two-parameter-map", "bounded-residue", "razor-edge", "collatz-like", "collatz-like-candidate", "cryptid-candidate", "was-cryptid-candidate"],
+  "Proof state and tooling": ["proof-draft", "round-lemma", "pass-lemma", "sweep-lemmas", "macro-rules", "verified-law", "rocq-draft", "paper-proof", "far-failed", "halts", "resolved-by-simulation", "collapsed-simulation", "fastsim", "empirical"]
+ }
+}

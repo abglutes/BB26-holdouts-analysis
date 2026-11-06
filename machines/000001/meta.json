@@ -46,10 +46,7 @@
    "The state-B left-record family is not folded into the return map."
   ]
  },
- "dlo": 6.0,
- "dhi": 9.0,
- "p_resolve": 0.12,
- "effort": "20+ sessions, outcome uncertain",
+ "p_halt": 0.014,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -57,5 +54,27 @@
    "note": "Run to 1e13 steps (333x), 17,102 left records, B1 unread. Return map: x' = 9x/4 + 4 on the x=0 mod 4 branch (expanding, folded), x+y grows by 1-4 per record. CORRECTION to v1: the 'avoidance of halting lines' is not evidence by itself: a random-orbit model predicts ~0.5-1 line hits up to n=17k, so zero hits is expected; v1's statement that it predicted several was wrong. New decisive test: 250 random synthetic starts (x+y=130): 54 halt, all before step 1e7; the 196 survivors then show 0 halts from 1e7 to 1e10 although a constant per-e-fold hazard (0.13) would predict ~50. So random tapes either halt early or never: the dynamics has a forward-invariant non-halting domain that the real orbit lives in. No modular obstruction found (moduli <200)."
   }
  ],
- "p_halt": 0.014
+ "zoo_family": "Irregular / chaotic (potential cryptid)",
+ "zoo_family_code": "IR",
+ "zoo_measured": "width exp 0.332 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "auto rule says CU, manual family IR (cubic piecewise-affine return map)"
+ ],
+ "zoo_proof_direction": "Do not aim at a proof: derive the return map, iterate it to 1e7+ returns, test halting lines; document as potential cryptid.",
+ "zoo_reason": "cubic piecewise-affine return map",
+ "zoo_sideL": "cuberoot",
+ "zoo_sideR": "cuberoot",
+ "zoo_width_exp": 0.332,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  1113,
+  2334
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.0,
+ "dhi": 9.0,
+ "p_resolve": 0.12,
+ "effort": "20+ sessions, outcome uncertain"
 }

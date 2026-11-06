@@ -47,10 +47,7 @@
    "No proof that a 5 left on the tape (B2 followed by B reading 0) is never reached by a left-moving B or by an A moving right."
   ]
  },
- "dlo": 6.0,
- "dhi": 7.6,
- "p_resolve": 0.25,
- "effort": "20+ sessions, outcome uncertain",
+ "p_halt": 0.012,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -58,5 +55,25 @@
    "note": "Run to 1.68e11. Key new fact: tracked symbol 5 over 3e9 steps: 106,161,456 writes, all erased, max 2 live, MAX LIFETIME 22 STEPS (106,151,783 live 2-3 steps, 9,672 live 8-15, 1 live 16-22). So the 'stranded 5' case (B2 then B0) always resolves within 22 steps: bounded, finite-state-looking. Dense tapes at 29 sampled times to 1e10 held no 5 except one transient."
   }
  ],
- "p_halt": 0.012
+ "zoo_family": "Two-sided bouncer with periodic zones",
+ "zoo_family_code": "B2",
+ "zoo_measured": "width exp 0.5 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.41; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Macro-rule table with periodic-zone parameters; the obstacle is the irregular word: first fit its update map (turning-point trace across consecutive records).",
+ "zoo_reason": "hierarchical zones plus irregular word",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.5,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  26185,
+  38697
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.0,
+ "dhi": 7.6,
+ "p_resolve": 0.25,
+ "effort": "20+ sessions, outcome uncertain"
 }

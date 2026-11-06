@@ -27,14 +27,18 @@ def files():
 WARNINGS = []
 
 def lint_machines(problems):
-    """machines/NNNNNN/ holds exactly: meta.json (record), notes.md (observations, optional), proof/ (proof.md + check.py, optional)."""
+    """machines/NNNNNN/ holds exactly: meta.json (record), notes.md (observations, optional), analysis/*.md (further analyses, optional), proof/ (proof.md + check.py, optional)."""
     from generate.store import FIELDS, STATUS_LABEL
     spec = verify_spec(); mdir = os.path.join(ROOT, 'machines'); seen = set()
     for d in sorted(os.listdir(mdir)):
         path = os.path.join(mdir, d)
         if not os.path.isdir(path): problems.append('machines/%s: only machine folders belong here' % d); continue
         have = set(os.listdir(path)); n = int(d); seen.add(n)
-        for x in sorted(have - {'meta.json', 'notes.md', 'proof'}): problems.append('machines/%s/%s: not part of the layout (meta.json, notes.md, proof/)' % (d, x))
+        for x in sorted(have - {'meta.json', 'notes.md', 'proof', 'analysis'}): problems.append('machines/%s/%s: not part of the layout (meta.json, notes.md, proof/, analysis/)' % (d, x))
+        ad = os.path.join(path, 'analysis')
+        if os.path.isdir(ad):
+            for x in sorted(os.listdir(ad)):
+                if not x.endswith('.md'): problems.append('machines/%s/analysis/%s: only *.md analyses belong here' % (d, x))
         if 'meta.json' not in have: problems.append('machines/%s: no meta.json' % d); continue
         m = json.load(open(os.path.join(path, 'meta.json'), encoding='utf-8'))
         if m.get('index') != n: problems.append('machines/%s/meta.json: index %s does not match the folder' % (d, m.get('index')))
@@ -43,6 +47,8 @@ def lint_machines(problems):
         if m.get('status') not in STATUS_LABEL: problems.append('machines/%s/meta.json: bad status %r' % (d, m.get('status')))
         for k in ('difficulty', '_dir', 'ran_steps_fmt'):
             if k in m: problems.append('machines/%s/meta.json: derived field %r must not be stored' % (d, k))
+        if not m.get('zoo_family_code'): WARNINGS.append('machines/%s: no zoology family (run `bb stage zoo %d`)' % (d, n))
+        elif str(m.get('zoo_reason') or '').startswith('auto'): WARNINGS.append('machines/%s: zoology family %s is automatic; curate it (bb cat set %d zoo_family_code=XX zoo_reason=...)' % (d, m['zoo_family_code'], n))
         pf = set(os.listdir(os.path.join(path, 'proof'))) if 'proof' in have else set()
         for x in sorted(pf - {'proof.md', 'check.py'}): problems.append('machines/%s/proof/%s: only proof.md and check.py belong here' % (d, x))
         if 'proof' in have and not {'proof.md', 'check.py'} <= pf: problems.append('machines/%s/proof: proof.md and check.py must come as a pair' % d)

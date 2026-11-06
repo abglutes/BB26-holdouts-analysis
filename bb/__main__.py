@@ -8,6 +8,7 @@
   stage NAME N [args]          run one analysis stage (triage, horizon, symlife, zoo, ...)
   add N                        add/replace machine N: work/NNNNNN/meta.json -> machines/NNNNNN/meta.json, rebuild generated/
   cat ...                      pass through to generate/catalogue.py (build, check, next, set, claim, horizon, phalt)
+  site [--strict] [--out DIR]  build the project website (also done by `cat build`): generated/site/index.html
   lint                         structural checks: machine folders complete, files registered, no dead/old references
   project-summary N [N ...]    one short per-session summary for the claude.ai project, generated from meta.json (generated/project_summary.md)
   verify [N ...]               run machines/NNNNNN/proof/check.py as listed in data/verify.json (default: all)
@@ -82,6 +83,7 @@ def main():
         sys.argv = ['catalogue'] + rest; import runpy; runpy.run_module('generate.catalogue', run_name='__main__'); return 0
     if c == 'verify': return cmd_verify(rest)
     if c == 'project-summary': import bb.summary; return bb.summary.run(rest)
+    if c == 'site': import generate.site as S; o = rest[rest.index('--out') + 1] if '--out' in rest else os.path.join(ROOT, 'generated', 'site'); S.build(o, '--strict' in rest); return 0
     if c == 'lint': import bb.lint; return bb.lint.main(rest)
     print(__doc__); return 1
 

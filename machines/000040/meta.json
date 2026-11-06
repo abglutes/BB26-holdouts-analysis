@@ -49,6 +49,23 @@
    "note": "bb stage horizon 2026-11-05 ladder to 1e12 in 200 s; width 1.0e6, left/right records 45/999986, A2 unread"
   }
  ],
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.499 (L frozen/log, R sqrt); records L exp / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "left-slow nested counter with right sqrt bouncer",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.499,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  37,
+  54758
+ ],
+ "zoo_horizon": 3000000000,
  "dlo": 6.0,
  "dhi": 9.0,
  "p_resolve": 0.12,

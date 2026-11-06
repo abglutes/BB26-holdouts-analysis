@@ -2,7 +2,7 @@
 """BB(2,6) holdout catalogue generator.
 
 Source of truth:  machines/NNNNNN/meta.json  (one record per machine; see generate/store.py)  +  data/extra_sheets.json (cross-machine sheets)
-Generated from it:  generated/{CATALOGUE.md, BB26_holdouts_catalogue.xlsx, bb26_catalogue.html, machines.json}   (templates: generate/templates/)
+Generated from it:  generated/{CATALOGUE.md, BB26_holdouts_catalogue.xlsx, bb26_catalogue.html, machines.json, site/}   (site/ = the project website, generate/site.py)   (templates: generate/templates/)
 
 Commands (run from anywhere; --out DIR overrides the output folder):
   python3 catalogue.py build [--out DIR]       regenerate the outputs from machines/*/meta.json
@@ -185,6 +185,13 @@ def build(out):
     build_xlsx(ms, os.path.join(out, 'BB26_holdouts_catalogue.xlsx'))
     json.dump(ms, open(os.path.join(out, 'machines.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)   # whole catalogue in one file, for reading and for bb/zoo
     print('built %d machines -> %s/{CATALOGUE.md,bb26_catalogue.html,BB26_holdouts_catalogue.xlsx,machines.json}' % (len(ms), out))
+    build_site(os.path.join(out, 'site'))
+def build_site(out):
+    """the project site (generate/site.py): never blocks a session; CI builds it with --strict, `make site` too"""
+    try:
+        from generate import site; site.build(out)
+    except Exception as e:
+        import traceback; print('WARNING: site build failed (%r); run `make site` to see the full error' % e, file=sys.stderr); traceback.print_exc(limit=2)
 def cmd_add(path, out):
     new = json.load(open(path, encoding='utf-8')); extra_rows = new.pop('extra_rows', None)
     ms = machines(); old = [m for m in ms if m['index'] == new['index']]

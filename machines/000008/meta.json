@@ -45,10 +45,7 @@
    "k-gram FAR (kL,kR<=8): halting reachable in all 49 closures."
   ]
  },
- "dlo": 4.5,
- "dhi": 6.1,
- "p_resolve": 0.49,
- "effort": "4-8 sessions",
+ "p_halt": 0.012,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -56,5 +53,25 @@
    "note": "Run to 8.5e10. Halt symbol 2 is strictly local: all 250M writes in 2e9 steps live exactly 2 steps (max live 1). The unexplained part (glitch hierarchy of right gaps) is not the halt mechanism."
   }
  ],
- "p_halt": 0.012
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.499 (L frozen/log, R sqrt); records L exp / R poly; 11 transitions used, top-2 share 0.25; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "log-width counter drives quadratic bouncer",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.499,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  20,
+  47430
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 4.5,
+ "dhi": 6.1,
+ "p_resolve": 0.49,
+ "effort": "4-8 sessions"
 }

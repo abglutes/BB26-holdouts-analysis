@@ -11,6 +11,7 @@ FAM = {
  "BC": "Bounce-counter (one sqrt-moving side, one counter/log side)",
  "B2": "Two-sided bouncer with periodic zones",
  "CU": "Cubic-time bouncer with closed parameter cycle",
+ "CT": "Counter with a decoded engine (tape tail reads as an exact number law)",
  "IR": "Irregular / chaotic (potential cryptid)"}
 OVR = {  # index: (family, reason)
  3:("C1","exact T(n)=(16^n-1140n+2304)/20, one radix"),10:("C1","exact base-4 law"),11:("C1","exact base-3 law"),12:("C1","exact base-2 law"),77045:("C1","base-3 mixed radix with wall"),
@@ -20,6 +21,7 @@ OVR = {  # index: (family, reason)
  28:("BC","proven tower counter; sqrt side is the level-internal sweep"),31:("BC","rotor-router, sqrt right, log left"),
  15:("B2","bounded quasi-periodic correction"),18:("B2","self-similar nested words"),25:("B2","periodic zones plus irregular middle word"),27:("B2","hierarchical zones plus irregular word"),
  24:("CU","proof-draft"),26:("CU","proof-draft"),29:("CU","proof-draft"),
+ 33:("BC","sqrt width with a pure-block counter law (#33 notes)"),38:("CU","cubic bouncer, period 6, proof-draft"),39:("B2","two-sided sqrt, irregular {3,5} tail word, no quasi-polynomial law"),40:("BC","left-slow nested counter with right sqrt bouncer"),
  1:("IR","cubic piecewise-affine return map"),22:("IR","cubic with irregular two-parameter map"),7:("IR","chaotic right tail"),9:("IR","chaotic history word"),14:("IR","periodic zones plus chaotic tail"),
 }
 DIR = {
@@ -29,6 +31,7 @@ DIR = {
  "BC":"Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
  "B2":"Macro-rule table with periodic-zone parameters; the obstacle is the irregular word: first fit its update map (turning-point trace across consecutive records).",
  "CU":"Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.",
+ "CT":"Decode the record tapes (bb stage decode), fit the engine exactly, then prove the tick/carry lemmas by induction with sub-calls and close with a parity/residue invariant.",
  "IR":"Do not aim at a proof: derive the return map, iterate it to 1e7+ returns, test halting lines; document as potential cryptid."}
 def side(f,k):
     return f.get(k) or "n/a"
@@ -53,6 +56,19 @@ def reg(r):
         if x=="none": return "no quasi-polynomial (d<=4,p<=24)"
         return "EXACT quasi-polynomial deg %d period %d over %d records"%(x["degree"],x["period"],x["terms"])
     return "left: %s; right: %s"%(one(r["left"]),one(r["right"]))
+def qp_text(x):
+    """one side of a zoo_regularity record -> short code: 'exact d4 p9' | 'none' | 'n/a'"""
+    if isinstance(x,dict): return "exact d%d p%d"%(x["degree"],x["period"])
+    return "none" if x=="none" else "n/a"
+def structured(f,r=None):
+    """machine-readable measurements (stored in meta.json as zoo_*; the site plots them)"""
+    out={"zoo_sideL":f.get("sideL"),"zoo_sideR":f.get("sideR"),"zoo_width_exp":f.get("exp_width"),"zoo_horizon":f.get("steps"),
+         "zoo_records":[f.get("nL"),f.get("nR")]}
+    if r: out["zoo_qp_left"]=qp_text(r["left"]); out["zoo_qp_right"]=qp_text(r["right"])
+    return out
+def auto_family(f):
+    """mechanical family from the side exponents (counters cannot be told apart: C1 unless curated)"""
+    return auto(f)
 def main(fe,ma,out,rg=None):
     F={r["index"]:r for r in json.load(open(fe))}; M=json.load(open(ma)); flags_all={}
     G={r["index"]:r for r in json.load(open(rg))} if rg else {}
@@ -64,6 +80,7 @@ def main(fe,ma,out,rg=None):
             fl.append("one side has only %d records at %.0e steps (compare #28: 2 left records to 1e13, proven tower): check for level/tower structure before trusting the sqrt exponent"%(min(f["nL"],f["nR"]),f["steps"]))
         if i==28: fl.append("finite-horizon exponent 0.5 on the right is NOT the asymptotic law: proven tower of levels")
         if f["rec_left"].get("law")=="poly" and fam in("C1","C2","C3"): fl.append("record law fits poly on left at this horizon (few records / nested): do not read as polynomial")
+        m.update(structured(f,G.get(i)))
         m["zoo_family"]=FAM[fam];m["zoo_family_code"]=fam;m["zoo_measured"]=measured(f);m["zoo_flags"]=fl;m["zoo_proof_direction"]=DIR[fam];m["zoo_reason"]=why
         if i in G:
             m["zoo_regularity"]=reg(G[i]); x=G[i]
