@@ -44,10 +44,7 @@
    "k-gram FAR (kL,kR<=8): halting reachable in all 49 combinations."
   ]
  },
- "dlo": 6.3,
- "dhi": 9.3,
- "p_resolve": 0.1,
- "effort": "research-level, no known route",
+ "p_halt": 0.022,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -55,5 +52,27 @@
    "note": "Run to 2.28e11 steps (75x), A2 unread; rare transitions still firing at sqrt rate (A5 1.1e5, B5 5.3e4). Halt symbol 2 is local: every one of 14,940 writes lives exactly 4 steps (max live 1), which is a real structural reduction."
   }
  ],
- "p_halt": 0.022
+ "zoo_family": "Irregular / chaotic (potential cryptid)",
+ "zoo_family_code": "IR",
+ "zoo_measured": "width exp 0.5 (L sqrt, R sqrt); records L poly / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "auto rule says B2, manual family IR (chaotic right tail)"
+ ],
+ "zoo_proof_direction": "Do not aim at a proof: derive the return map, iterate it to 1e7+ returns, test halting lines; document as potential cryptid.",
+ "zoo_reason": "chaotic right tail",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.5,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  24544,
+  36597
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.3,
+ "dhi": 9.3,
+ "p_resolve": 0.1,
+ "effort": "research-level, no known route"
 }

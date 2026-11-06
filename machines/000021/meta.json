@@ -48,10 +48,7 @@
    "No proof of non-halting; halting not excluded beyond 2e10 steps."
   ]
  },
- "dlo": 6.3,
- "dhi": 7.9,
- "p_resolve": 0.19,
- "effort": "20+ sessions, outcome uncertain",
+ "p_halt": 0.03,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -59,5 +56,25 @@
    "note": "Run to 4.49e11 steps (22x), A2 unread. Halt symbol 2 is a counter-like digit (333M writes in 2e9 steps, lifetimes up to 4e8, 32 live at once): non-local. Unexplained residue d_n still open."
   }
  ],
- "p_halt": 0.03
+ "zoo_family": "Counter, nested or multi-mode",
+ "zoo_family_code": "C3",
+ "zoo_measured": "width exp 0.065 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.43; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: too few records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Two-level induction: inner counter lemma, outer wall/overflow lemma, parity or tag invariant closing the domain.",
+ "zoo_reason": "doubling skeleton plus unexplained residue",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.065,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  34,
+  53
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.3,
+ "dhi": 7.9,
+ "p_resolve": 0.19,
+ "effort": "20+ sessions, outcome uncertain"
 }

@@ -1,6 +1,6 @@
 # BB(2,6) holdouts
 
-Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Each machine is one folder of observations and proofs; everything in `generated/` (catalogue md, html, xlsx, machines.json) is built from those folders by `generate/`.
+Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Each machine is one folder of observations and proofs; everything in `generated/` (catalogue md, html, xlsx, machines.json, and the **project site** `generated/site/`) is built from those folders by `generate/`. The site is published to GitHub Pages by CI and needs no step in a session beyond the normal deliverables.
 
 ## Start a session (cheap)
 ```
@@ -22,16 +22,18 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 | `add N` | ingest `work/NNNNNN/meta.json` as `machines/NNNNNN/meta.json` and rebuild |
 | `cat build/check/set/claim/horizon/phalt` | edit a record / rebuild `generated/` (generate/catalogue.py) |
 | `verify [N...]` | run proof checkers |
+| `site [--strict]` | build the project website into `generated/site/` (also done by every `cat build`; see `docs/SITE.md`) |
 | `lint` | structural checks: machine folders complete, checkers registered, no dead or old file references |
 
 ## Layout
 - `bb/` CLI; `bb/deciders/` and `bb/stages/` are plug-ins (drop in a file, it is discovered; `_template.py` is the scaffold)
-- `machines/NNNNNN/` **one folder per machine, nothing else in it:** `meta.json` (catalogue record: status, evidence, observations, difficulty inputs), `notes.md` (observations, optional), `proof/` (`proof.md` + `check.py`, optional)
+- `machines/NNNNNN/` **one folder per machine, nothing else in it:** `meta.json` (catalogue record: status, evidence, observations, difficulty inputs), `notes.md` (observations, optional), `analysis/*.md` (further analyses of the machine, optional), `proof/` (`proof.md` + `check.py`, optional)
 - `generate/` **output generation only:** `store.py` (reads/writes the records), `catalogue.py` (md/html/xlsx builders and edit commands), `templates/`
 - `data/` inputs that belong to no single machine: holdout list, `verify.json` (how to run each checker), `extra_sheets.json` (cross-machine sheets)
 - `tools/` fastsim (C, exact accelerated simulator), symlife.c
 - `bb/proof.py` shared helpers for `machines/*/proof/check.py` (Checker with sections/residues, `grid`, `macro_run`, `skeleton_report`, naive steppers, fastsim parsing); `bb/fit.py` exact fits; `bb/proof_template.py` checker template; `bb lint` keeps the layout honest
-- `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, CHANGELOG
+- `docs/` PIPELINE, DECIDERS (how to extend), METHODS, DIFFICULTY, SITE, CHANGELOG
+- `data/zoology/` the zoology taxonomy (family list + one write-up per family); `.github/workflows/site.yml` publishes the site to GitHub Pages
 - `archive/` old long-form notes; not needed in sessions
 - `work/`, `generated/` scratch/output (git-ignored)
 

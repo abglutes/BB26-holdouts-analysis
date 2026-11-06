@@ -32,7 +32,11 @@ project-summary:   # N="36 37" -> generated/project_summary.md (one short summar
 publish:
 	$(PY) -m bb cat check
 	$(PY) -m bb cat build
+site:   # the project website -> generated/site/index.html (strict: fails on broken links). CI publishes the same build to GitHub Pages.
+	$(PY) -m generate.site --strict
+serve: site
+	cd generated/site && $(PY) -m http.server 8000
 pack: publish   # fallback for sessions without GitHub access
 	rm -f bb26_bundle.zip; zip -rq bb26_bundle.zip . -x 'work/*' '*/__pycache__/*' 'tools/fastsim/fastsim' 'tools/symlife' 'bb26_bundle.zip' '.git/*'
 
-.PHONY: project-summary help setup machine decide add verify horizon lint publish pack
+.PHONY: site serve project-summary help setup machine decide add verify horizon lint publish pack

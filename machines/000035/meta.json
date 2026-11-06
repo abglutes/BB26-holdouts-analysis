@@ -48,6 +48,14 @@
    "No proof that A never reads a 5; FAR ladder and frontier tools not run; not formalised."
   ]
  },
+ "p_halt": 0.0022,
+ "horizon_log": [
+  {
+   "date": "2026-10-28",
+   "steps": 172000000000.0,
+   "note": "Two more out-of-sample predictions confirmed exactly: t_12 = 71,260,506,280 with tape 3^174754 1 3^19 [B:0], and t_13 = 1,140,214,473,973 with tape 3^699041 1 3^21 [B:0] (predicted from F(a,b) -> F(a+2^b-1,b+2) and the closed-form step count). Run to 1.72e11 on the real orbit, A5 unread. Halt symbol 5 bounded (max lifetime 26)."
+  }
+ ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
  "zoo_family_code": "BC",
  "zoo_measured": "left sqrt (exp 0.499), right log; fastsim 5.8e10 steps; 11 right records known (t_4..t_11 exact)",
@@ -56,16 +64,19 @@
   "law rests on exact first-arrival checks on a two-parameter family, not on a derived macro-rule; left records ~ sqrt(t)"
  ],
  "zoo_proof_direction": "Sub-pass lemma on the counter word w (recursion in the counter depth), induction on b, closure of b odd, A-never-onto-5 invariant.",
+ "zoo_reason": "sqrt left with an exact two-parameter pass law and log right counter (notes); bounce-counter, not B2",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.499,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  35860,
+  10
+ ],
+ "zoo_horizon": 3000000000,
  "dlo": 3.6,
  "dhi": 5.2,
  "p_resolve": 0.67,
- "effort": "2-4 sessions",
- "horizon_log": [
-  {
-   "date": "2026-10-28",
-   "steps": 172000000000.0,
-   "note": "Two more out-of-sample predictions confirmed exactly: t_12 = 71,260,506,280 with tape 3^174754 1 3^19 [B:0], and t_13 = 1,140,214,473,973 with tape 3^699041 1 3^21 [B:0] (predicted from F(a,b) -> F(a+2^b-1,b+2) and the closed-form step count). Run to 1.72e11 on the real orbit, A5 unread. Halt symbol 5 bounded (max lifetime 26)."
-  }
- ],
- "p_halt": 0.0022
+ "effort": "2-4 sessions"
 }

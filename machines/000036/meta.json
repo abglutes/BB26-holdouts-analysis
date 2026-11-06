@@ -63,6 +63,17 @@
   "record times depend on binary digits of 3^j"
  ],
  "zoo_proof_direction": "Tick/carry lemmas on the 5-block and W; induction on n with sub-calls n-2; parity invariant.",
+ "zoo_reason": "decoded engine 5^(2j) W(3^j-4) with exact rule R (notes, decode stage)",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.064,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  34,
+  54
+ ],
+ "zoo_horizon": 3000000000,
  "dlo": 3.5,
  "dhi": 5.5,
  "p_resolve": 0.6,

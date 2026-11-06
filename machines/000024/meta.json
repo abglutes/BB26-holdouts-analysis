@@ -48,9 +48,26 @@
    "The run-sweep induction behind each rule is argued (2 states, eventually periodic after at most 2 periods) and checked on grids, not proved symbolically."
   ]
  },
+ "p_halt": 0.0006,
+ "zoo_family": "Cubic-time bouncer with closed parameter cycle",
+ "zoo_family_code": "CU",
+ "zoo_measured": "width exp 0.333 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: EXACT quasi-polynomial deg 3 period 3 over 1500 records; right: EXACT quasi-polynomial deg 3 period 3 over 1499 records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.",
+ "zoo_reason": "proof-draft",
+ "zoo_sideL": "cuberoot",
+ "zoo_sideR": "cuberoot",
+ "zoo_width_exp": 0.333,
+ "zoo_qp_left": "exact d3 p3",
+ "zoo_qp_right": "exact d3 p3",
+ "zoo_records": [
+  1500,
+  1499
+ ],
+ "zoo_horizon": 3000000000,
  "dlo": 3.1,
  "dhi": 3.9,
  "p_resolve": 1.0,
- "effort": "done (script-checked proof); remaining work is formalisation",
- "p_halt": 0.0006
+ "effort": "done (script-checked proof); remaining work is formalisation"
 }

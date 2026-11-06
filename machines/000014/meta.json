@@ -49,9 +49,28 @@
    "Not machine-checked (Rocq/Lean): the proof is the simulation itself, which three independent engines reproduce."
   ]
  },
+ "p_halt": 1.0,
+ "zoo_family": "Irregular / chaotic (potential cryptid)",
+ "zoo_family_code": "IR",
+ "zoo_measured": "width exp 0.491 (L sqrt, R other(0.19)); records L poly / R poly; 11 transitions used, top-2 share 0.33; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "auto rule says BC, manual family IR (periodic zones plus chaotic tail)"
+ ],
+ "zoo_proof_direction": "Do not aim at a proof: derive the return map, iterate it to 1e7+ returns, test halting lines; document as potential cryptid.",
+ "zoo_reason": "periodic zones plus chaotic tail",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "other(0.19)",
+ "zoo_width_exp": 0.491,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  47989,
+  785
+ ],
+ "zoo_horizon": 3000000000,
  "dlo": 0.6,
  "dhi": 1.4,
  "p_resolve": 1.0,
- "effort": "done (halts; proof is the run itself)",
- "p_halt": 1.0
+ "effort": "done (halts; proof is the run itself)"
 }

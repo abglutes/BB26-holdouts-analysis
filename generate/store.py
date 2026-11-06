@@ -12,7 +12,8 @@ W = dict(d_abstraction=0.5, d_hierarchy=1.0, d_law=1.0, d_arithmetic=1.0, d_chao
 STATUS_LABEL = {'undecided': 'UNDECIDED', 'proven-nonhalting': 'PROVEN NON-HALTING', 'proven-halting': 'PROVEN HALTING', 'decided-elsewhere': 'DECIDED ELSEWHERE'}
 FIELDS = ['index', 'machine', 'halt_cells', 'status', 'evidence', 'zoology', 'zoology_sub', 'zoology_confidence', 'd_abstraction', 'd_hierarchy', 'd_law', 'd_arithmetic', 'd_chaos',
           'difficulty_route', 'difficulty_analogue', 'class', 'summary', 'growth_law', 'ran_steps', 'tags', 'next_steps', 'claims']
-OPTIONAL = ['p_halt', 'horizon_log', 'zoo_family', 'zoo_family_code', 'zoo_measured', 'zoo_regularity', 'zoo_flags', 'zoo_proof_direction', 'zoo_reason']
+OPTIONAL = ['p_halt', 'horizon_log', 'zoo_family', 'zoo_family_code', 'zoo_measured', 'zoo_regularity', 'zoo_flags', 'zoo_proof_direction', 'zoo_reason',
+            'zoo_sideL', 'zoo_sideR', 'zoo_width_exp', 'zoo_qp_left', 'zoo_qp_right', 'zoo_records', 'zoo_horizon']   # last 7: structured measurements written by `bb stage zoo` (site uses them)
 DERIVED = ('_dir', 'ran_steps_fmt', 'difficulty')      # computed on load, never written to meta.json
 
 def meta_path(n): return os.path.join(MACHINES, '%06d' % n, 'meta.json')

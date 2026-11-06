@@ -54,10 +54,13 @@ triage status?
 |---|---|
 | `machines/NNNNNN/notes.md` | observations, always: status, evidence, what was run, results, what is NOT established, next steps |
 | `machines/NNNNNN/proof/proof.md` + `check.py` | proof-draft / proven, or a conditional reduction; the checker must exit 0 (use `bb.proof`) |
+| `bb stage zoo N` then curate `zoo_family_code` / `zoo_reason` | always for a new machine: the site's zoology pages and charts read these (lint WARNs on an automatic family) |
+| an `analysis` folder note (NAME.md inside the machine folder) | only when a later, deeper analysis of an existing machine deserves its own section on its page |
 | `work/NNNNNN/meta.json` -> `make add N=N` | always: becomes `machines/NNNNNN/meta.json` (the record) and regenerates `generated/` |
 | `make horizon N=.. STEPS=.. NOTE=..` | whenever a longer no-halt run was done |
 | `CHANGELOG.md` (3 lines) | always |
 | lesson | only if it changes the tree above: edit this file, do not append a diary |
+The project site (`docs/SITE.md`) is rebuilt by `make add`/`make publish` and published by CI on push: nothing to do for it; check it with `make site`.
 Then: `make project-summary N=..`, `make verify` (if proofs changed), `git add -A && git commit`, `git fetch origin && git rebase`, `git push`. Deliver `generated/BB26_holdouts_catalogue.xlsx` with SendUserFile if wanted. Never retype a file: edit on disk.
 
 ## 3. Rules

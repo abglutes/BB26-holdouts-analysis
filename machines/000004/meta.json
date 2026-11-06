@@ -43,10 +43,7 @@
    "No proof that A never reads a 4 (4s occur in the counter region)."
   ]
  },
- "dlo": 3.6,
- "dhi": 5.2,
- "p_resolve": 0.67,
- "effort": "2-4 sessions",
+ "p_halt": 0.004,
  "horizon_log": [
   {
    "date": "2026-10-28",
@@ -54,5 +51,27 @@
    "note": "fastsim alone reached 2.09e13 steps in 200 s (the project reached 6.7e13 with its collapsed simulator), width 4.57M, 2,425 left records, A4 unread. Halt symbol 4 is a long-lived counter digit (up to 136 live)."
   }
  ],
- "p_halt": 0.004
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.498 (L other(0.25), R sqrt); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: EXACT quasi-polynomial deg 4 period 9 over 265 records; right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [
+  "record times are exactly quasi-polynomial on a side: left: EXACT quasi-polynomial deg 4 period 9 over 265 records; right: no quasi-polynomial (d<=4,p<=24) -> strong lead for a macro-rule proof"
+ ],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "|lo|^4 ~ k: quartic-root counter side",
+ "zoo_sideL": "other(0.25)",
+ "zoo_sideR": "sqrt",
+ "zoo_width_exp": 0.498,
+ "zoo_qp_left": "exact d4 p9",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  265,
+  54712
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 3.6,
+ "dhi": 5.2,
+ "p_resolve": 0.67,
+ "effort": "2-4 sessions"
 }
