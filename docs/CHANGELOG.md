@@ -1,5 +1,10 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-07 - holdouts #41, #42
+- #42 log-width counter PROVEN non-halting (proof-draft): C(n)=[A:0]1^n 2 -> C(n+1) in S(n)=16*3^j-7 / 24*3^j-7 steps from a mutual recursion on blocks 1^m 2 / 1^m 3 (b(m)=6+3b(m-2)); end-symbol parity invariant, B4/B5 never read; 961 checks incl. 37 left records vs fastsim. p_halt 0.
+- #41 two-sided sqrt machine, no halt to 1e12 (width 842k): exact left record gap law 4k-1 / 4k+c(v2(k)) on 3000 records, right gaps = +12 runs with a 3/2 run-length chain (Collatz-like). Undecided, verified-law, difficulty 8, p_halt 0.01.
+- Lesson (#42): probe lemma tables with the exit bound AT the digit cell (bound past it lets the head run onto the blank and gives false halts); memoise recursive lemma engines (`lru_cache`), they are exponential otherwise.
+
 ## 2026-11-06 - project site
 - New `generate/site.py` (+ `mdlite.py`, `spacetime.py`, `site_assets/`): static site with a filterable machine table, a zoology section (8 families, side-profile map, measurements, record regularity, tag index, picture gallery), one page per machine with full notes and proof, and docs/reports as a reference section; rebuilt by every `cat build`, published to GitHub Pages by `.github/workflows/site.yml`. See `docs/SITE.md`.
 - Zoology made complete: structured `zoo_*` measurements (sides, width exponent, record regularity) now stored in every record by `bb stage zoo` (which records by default); fine families filled in for all 41 machines (#33, #38-#40 added; family CT defined); machine folders may hold `analysis/*.md`; `bb lint` warns on automatic families.
