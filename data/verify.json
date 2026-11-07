@@ -15,5 +15,6 @@
  "37": {"args": ["--fastsim", "{FASTSIM}"]},
  "38": {"args": ["--fastsim", "{FASTSIM}"], "note": "~1 min"},
  "41": {"args": ["--fastsim", "{FASTSIM}"], "note": "laws only (not a proof); ~5 s"},
- "42": {"args": ["--fastsim", "{FASTSIM}"], "note": "~95 s with the fastsim record check; --quick for the small grid"}
+ "42": {"args": ["--fastsim", "{FASTSIM}"], "note": "~95 s with the fastsim record check; --quick for the small grid"},
+ "43": {"args": ["--fastsim", "{FASTSIM}"], "note": "~80 s with the fastsim record check; --quick for the small grid (1 s)"}
 }

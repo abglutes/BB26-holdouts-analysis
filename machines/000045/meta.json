@@ -1,0 +1,68 @@
+{
+ "index": 45,
+ "machine": "1RB2RA3RB4LB0RB---_2LA0LA1LA1LA5LB2RA",
+ "halt_cells": [
+  "A5"
+ ],
+ "status": "undecided",
+ "evidence": "validated-simulation",
+ "zoology": "Bounce-counter (sqrt bouncer, ruler-counter wall)",
+ "zoology_sub": "left edge exactly -2 per bounce after a transient (jump -7 at bounce 12, 1558 bounces); right turning depth is exactly the ruler: odd bounces 2k-1 -> nu2(k+1)+1, even bounces 0 (binary counter incremented every 2 bounces); right side frozen (6 right records)",
+ "zoology_confidence": "tentative",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 3,
+ "d_arithmetic": 3,
+ "d_chaos": 2,
+ "difficulty_route": "Right wall = binary counter (25 / 04 words) with extension; derive its increment rule (carry depth nu2), the sweep lemma over 2^m (40)^k blocks, and the joint invariant keeping A off the symbol 5.",
+ "difficulty_analogue": "#44 (mirror image: sqrt on the left, counter wall on the right); #40.",
+ "class": "Bounce-counter: left sqrt bouncer (edge -2 per bounce), right wall = binary counter with exact ruler turning depth; no closed family yet",
+ "summary": "Tape = 2^m | (40)^k | wall(25/04 words, 5s, 14 4 2 end). The head bounces between the growing left edge and a wall near cell -33; the left extreme moves exactly -2 per bounce (1558 bounces, one transient -7 jump). The right turning depth sequence is exactly the ruler 2,0,1,0,3,0,1,0,2,0,1,0,4,...: a binary counter incremented once per 2 bounces with carry depth nu2(k+1)+1 (histogram 772:386:194:97:48:24:12:6:3:2:1). Left record times come in adjacent pairs with irregular gaps. Not closed.",
+ "growth_law": "width ~ t^0.5 (exponent 0.499 at 1.13e11; left edge exactly -2 per bounce; right side frozen with 6 records)",
+ "ran_steps": 113000000000.0,
+ "tags": [
+  "bouncer",
+  "counter-wall",
+  "ruler",
+  "sqrt",
+  "frozen-side",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Dump the wall at each right turning point and derive the increment map (binary words 25/04, markers 5, 14 4 2); check whether the wall width grows (extension rule).",
+  "Sweep lemma over 2^m (40)^k with exact steps per wall state; joint invariant for A reading 5 (B4 writes 5, A must never be entered on it from the right)."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1.13e11 steps (width 300,710; left/right records 300,703/6).",
+   "naive 1.2e7 steps: left extreme of bounce j drops by exactly 2 every bounce except one -7 jump (bounce 12), 1558 bounces; the right turning depth equals the ruler sequence for all 1558 bounces (histogram halves per level).",
+   "symlife (2e9): halt-adjacent symbol 5 written 20,016 times, max live 15, max lifetime 1.0e9 (1452 lifetimes >1e6, 1 >1e9); lifetime histogram halves per octave."
+  ],
+  "open": [
+   "Nothing proven. Wall increment/extension rule and the sweep lemma are not derived; halt condition (A reads a 5 written by B4) not excluded."
+  ]
+ },
+ "p_halt": 0.012,
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.498 (L sqrt, R frozen/log); records L poly / R too few records; 11 transitions used, top-2 share 0.40; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: too few records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Counter first (wall as binary counter with extension), then the bounce lemma, then a joint invariant.",
+ "zoo_reason": "left sqrt bouncer with a counter wall on the frozen right (only 6 right records: flagged, the right side may hide a tower, cf. #28)",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.498,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  49021,
+  6
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.0,
+ "dhi": 7.6,
+ "p_resolve": 0.25,
+ "effort": "20+ sessions, outcome uncertain"
+}

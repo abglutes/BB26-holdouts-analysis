@@ -1,5 +1,10 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-07 - holdouts #43, #44, #45
+- #43 binary counter with a 6-phase clock PROVEN non-halting (proof-draft): F(2m,2)->F(2m,44)->F(2m+1,3)->F(2m+2,2) in 12*4^m-7 / 12*4^m-5 / 48*4^m-11 steps (increment with carry j = 4j+6, idle 2); B5 is read only by an overflow at clock phase 4, and (2^a-1) mod 3 keeps the overflow at phase 0; 4,212 checks incl. 45 left records vs fastsim. p_halt 0.
+- #44 (right sqrt bouncer, right edge exactly +2 per bounce, left wall = ruler counter) and #45 (mirror: left edge exactly -2 per bounce, right wall = binary counter with exact ruler turning depth, 6 right records): both bounce-counters, undecided, validated-simulation (2.5e11 / 1.1e11 steps, no halt), difficulty 6.8, p_halt 0.012.
+- Lesson (#43): list every visit of the head to the leftmost cell in state A (`returns`): a counter + clock shows up as a periodic (c0,c1) cycle with bit flips on every second visit; off-orbit grid entries arriving in B or halting are the invariant violations. For bouncers, detect turning points with hysteresis and tabulate extremes and the wall at each: exact +2/bounce and ruler statistics appear in seconds.
+
 ## 2026-11-07 - holdouts #41, #42
 - #42 log-width counter PROVEN non-halting (proof-draft): C(n)=[A:0]1^n 2 -> C(n+1) in S(n)=16*3^j-7 / 24*3^j-7 steps from a mutual recursion on blocks 1^m 2 / 1^m 3 (b(m)=6+3b(m-2)); end-symbol parity invariant, B4/B5 never read; 961 checks incl. 37 left records vs fastsim. p_halt 0.
 - #41 two-sided sqrt machine, no halt to 1e12 (width 842k): exact left record gap law 4k-1 / 4k+c(v2(k)) on 3000 records, right gaps = +12 runs with a 3/2 run-length chain (Collatz-like). Undecided, verified-law, difficulty 8, p_halt 0.01.
