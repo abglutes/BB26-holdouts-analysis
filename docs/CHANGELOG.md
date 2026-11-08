@@ -47,3 +47,4 @@
 - Dropped from the project (derived or duplicated): `meta/*.json`, `01_start_here/*` (regenerate with `make publish`), `bb26_catalogue/README.md`, `00_README_INDEX.md`.
 
 - 2026-10-31: lean restructure: `bb` CLI with plug-in deciders/stages, per-machine folders, `archive/` for long notes, new README/DECIDERS.
+- 2026-11-08: tools/equiv.py + docs/EQUIVALENCES.md: cross-machine halting-equivalence search over #1-#45, 77045 (isomorphism, symbol quotients, lockstep, Hamming-1, completions): none found.
