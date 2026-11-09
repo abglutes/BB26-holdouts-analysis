@@ -1,20 +1,127 @@
 {
- "14": {"args": ["--quick"], "note": "full run (no --quick) compiles a C simulator and takes ~20 s; add --fastsim {FASTSIM} --with-naive for the 4-engine check"},
- "17": {"args": ["6", "300000"]},
- "24": {"args": []},
- "26": {"args": ["{FASTSIM}"], "env": {"BMAX": "24"}},
- "28": {"args": []},
- "29": {"args": ["--fastsim", "{FASTSIM}"], "note": "several minutes with the fastsim big-time checks; drop the args for the grid-only run"},
- "30": {"args": ["{FASTSIM}", "8"]},
- "31": {"args": ["{FASTSIM}", "12"]},
- "32": {"args": ["--fastsim", "{FASTSIM}", "--mmax", "6"]},
- "33": {"args": ["--quick"]},
- "34": {"args": ["--fast", "--fastsim={FASTSIM}"]},
- "35": {"args": ["--fast", "--fastsim={FASTSIM}"]},
- "36": {"args": ["--fastsim", "{FASTSIM}"], "note": "~65 s with the fastsim orbit check; add --quick for the small grid"},
- "37": {"args": ["--fastsim", "{FASTSIM}"]},
- "38": {"args": ["--fastsim", "{FASTSIM}"], "note": "~1 min"},
- "41": {"args": ["--fastsim", "{FASTSIM}"], "note": "laws only (not a proof); ~5 s"},
- "42": {"args": ["--fastsim", "{FASTSIM}"], "note": "~95 s with the fastsim record check; --quick for the small grid"},
- "43": {"args": ["--fastsim", "{FASTSIM}"], "note": "~80 s with the fastsim record check; --quick for the small grid (1 s)"}
+ "14": {
+  "args": [
+   "--quick"
+  ],
+  "note": "full run (no --quick) compiles a C simulator and takes ~20 s; add --fastsim {FASTSIM} --with-naive for the 4-engine check"
+ },
+ "17": {
+  "args": [
+   "6",
+   "300000"
+  ]
+ },
+ "24": {
+  "args": []
+ },
+ "26": {
+  "args": [
+   "{FASTSIM}"
+  ],
+  "env": {
+   "BMAX": "24"
+  }
+ },
+ "28": {
+  "args": []
+ },
+ "29": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "several minutes with the fastsim big-time checks; drop the args for the grid-only run"
+ },
+ "30": {
+  "args": [
+   "{FASTSIM}",
+   "8"
+  ]
+ },
+ "31": {
+  "args": [
+   "{FASTSIM}",
+   "12"
+  ]
+ },
+ "32": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}",
+   "--mmax",
+   "6"
+  ]
+ },
+ "33": {
+  "args": [
+   "--quick"
+  ]
+ },
+ "34": {
+  "args": [
+   "--fast",
+   "--fastsim={FASTSIM}"
+  ]
+ },
+ "35": {
+  "args": [
+   "--fast",
+   "--fastsim={FASTSIM}"
+  ]
+ },
+ "36": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "~65 s with the fastsim orbit check; add --quick for the small grid"
+ },
+ "37": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ]
+ },
+ "38": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "~1 min"
+ },
+ "41": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws only (not a proof); ~5 s"
+ },
+ "42": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "~95 s with the fastsim record check; --quick for the small grid"
+ },
+ "43": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "~80 s with the fastsim record check; --quick for the small grid (1 s)"
+ },
+ "47": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws only (not a proof); ~1 min"
+ },
+ "48": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + macro-jump induction to n=40; ~1 min"
+ }
 }

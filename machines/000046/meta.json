@@ -1,0 +1,72 @@
+{
+ "index": 46,
+ "machine": "1RB3LB---4LA5LB3LA_2LA3LB4RB0RB0RA5LA",
+ "halt_cells": [
+  "A2"
+ ],
+ "status": "undecided",
+ "evidence": "validated-simulation",
+ "zoology": "Sqrt bouncer on the left with the right side frozen (17 right records), irregular word",
+ "zoology_sub": "Left edge ~ sqrt(t) (t/w^2 -> ~1.206 slowly decreasing), right frozen at cell 17; left record tapes are 2 followed by a nested word over {2,3,5} built of repeats like 352,35,3332 (no common numeric reading); no exact law found in this session.",
+ "zoology_confidence": "tentative",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 3,
+ "d_arithmetic": 3,
+ "d_chaos": 2,
+ "difficulty_route": "Turning-point trace of the nested word (tower check first, #28): build the first-arrival table for the right-frozen side; no family closes yet.",
+ "difficulty_analogue": "#27/#31 sqrt irregular-word bouncers.",
+ "class": "Sqrt-width left bouncer, frozen right side, irregular nested word",
+ "summary": "Width 288096 at 1e11 steps (exponent 0.504), left records 288078, right records only 17 (frozen at cell 17). Record times satisfy t ~ 1.2 w^2 (t/w^2 = 1.238, 1.222, 1.216 ... 1.2064 at width 1.5e5), converging slowly; the decode stage finds no numeric reading of the record tapes. Not decided; no macro rules found.",
+ "growth_law": "width ~ t^0.504 on the left (sqrt), right side frozen; t/w^2 ~ 1.206 at w=1.5e5, still decreasing",
+ "ran_steps": 100000000000.0,
+ "tags": [
+  "bouncer",
+  "sqrt",
+  "irregular",
+  "frozen-side",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Turning-point trace of the nested word over {2,3,5}; try to get exact record times t(w) (differencing against a quadratic) before attempting macro rules.",
+  "FAR/WFAR certificate."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1e11 steps (width 288096, left/right records 288078/17); halt cell A2 never read."
+  ],
+  "open": [
+   "Nothing proven."
+  ]
+ },
+ "p_halt": 0.0084,
+ "horizon_log": [
+  {
+   "date": "2026-11-09",
+   "steps": 100000000000.0,
+   "note": "bb stage horizon ladder: no halt to 1e11 (width 288096, L/R records 288078/17); A2 unread"
+  }
+ ],
+ "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
+ "zoo_family_code": "BC",
+ "zoo_measured": "width exp 0.507 (L sqrt, R frozen/log); records L poly / R exp; 11 transitions used, top-2 share 0.34; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: too few records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Joint invariant: prove the counter side first-arrival law, then the bouncer sweep lemmas inside one level; look for a tower/level structure before trusting the sqrt exponent.",
+ "zoo_reason": "sqrt left edge (t~1.2 w^2), right frozen at 17, nested irregular word; no law yet",
+ "zoo_sideL": "sqrt",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.507,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  49754,
+  17
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 6.0,
+ "dhi": 7.6,
+ "p_resolve": 0.25,
+ "effort": "20+ sessions, outcome uncertain"
+}

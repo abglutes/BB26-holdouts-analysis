@@ -48,3 +48,4 @@
 
 - 2026-10-31: lean restructure: `bb` CLI with plug-in deciders/stages, per-machine folders, `archive/` for long notes, new README/DECIDERS.
 - 2026-11-08: tools/equiv.py + docs/EQUIVALENCES.md: cross-machine halting-equivalence search over #1-#45, 77045 (isomorphism, symbol quotients, lockstep, Hamming-1, completions): none found.
+- 2026-11-09: #46 (sqrt bouncer, undecided), #47 (exact residue-class first-return map, 5-cycle orbit, verified-law), #48 (exact map X(n,y), halting only at y=5 even n, macro-jump induction to n=40, verified-law) catalogued; checkers 47 and 48 registered.
