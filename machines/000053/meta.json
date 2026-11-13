@@ -35,7 +35,7 @@
   "proven": [],
   "computed": [
    "fastsim == naive at 2e7; no halt to 1.018e11 steps (width 8484, records 4240/4243); A2 unread.",
-   "check.py (12 checks): R exact for 405 configurations on the grid (naive stepper), fails for b<a-2 and for d>=2 (negatives), closes on the orbit for k<4000, orbit equals naive left records 1..24, fastsim left records 1..1200 and snapshots k=40,150,600,1100."
+   "check.py (12 checks): R exact for 456 configurations on the grid (naive stepper), fails for b<a-2 and for d>=2 (negatives), closes on the orbit for k<4000, orbit equals naive left records 1..24, fastsim left records 1..1200 and snapshots k=40,150,600,1100."
   ],
   "open": [
    "Inner mechanism not derived; R proved only on the grid. Conditional theorem: R for all k implies the machine never halts."

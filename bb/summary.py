@@ -15,7 +15,7 @@ def one(n, width=230):
     for k in ('proven', 'computed', 'open'):
         for c in m['claims'][k][:4]: L.append('- [%s] %s' % (k, cut(c)))
         if len(m['claims'][k]) > 4: L.append('- [%s] ... +%d more in the repo record' % (k, len(m['claims'][k]) - 4))
-    for h in m.get('horizon_log', [])[-1:]: L.append('- horizon %s %.2e: %s' % (h['date'], h['steps'], cut(h['note'])))
+    for h in (m.get('horizon_log') or [])[-1:]: L.append('- horizon %s %.2e: %s' % (h['date'], h['steps'], cut(h['note'])))
     L.append('- next: ' + ' | '.join(cut(x, 110) for x in m['next_steps'][:3]))
     L.append('- repo: `machines/%06d/` (meta.json, notes.md%s)' % (n, ', proof/' if os.path.isdir(proof_dir(n)) else ''))
     return '\n'.join(L) + '\n'

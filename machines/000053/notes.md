@@ -11,7 +11,7 @@ Status **undecided**, evidence **verified-law**. Session 2026-11-12. Checker `pr
 ## Result (verified-law)
 * First-arrival rule from the grid: `G(a,b,1) -> G(a+1,a,b-a+2)` in `4a^2+14a+19+6b` steps for `b >= a-2`, with `G(a,b,d) = [A:0] 2 3^a 2^b 5^d 2`. On the orbit `b=a-1`, `d=1`: `4k^2+20k+13` steps per record, `t_k = 19 + sum_{i<k}(4i^2+20i+13)`.
 * Domain boundary is genuine: `b < a-2` and `d >= 2` do not follow R (negative checks).
-* Checker: R exact on 405 grid configurations; orbit closed for k < 4000; naive left records 1..24, fastsim left records 1..1200, snapshots k = 40, 150, 600, 1100 equal the closed form.
+* Checker: R exact on 456 grid configurations; orbit closed for k < 4000; naive left records 1..24, fastsim left records 1..1200, snapshots k = 40, 150, 600, 1100 equal the closed form.
 
 ## Not established
 The pass lemma: R for all (a,b) (nested sweeps, three phases) hence the closed orbit. Conditional theorem: R for all k implies never halts. FAR/WFAR not run.
