@@ -1,0 +1,74 @@
+{
+ "index": 54,
+ "machine": "1RB3RA4LB1LA1LB3LB_2LA5RB---4LA3RA4RB",
+ "halt_cells": [
+  "B2"
+ ],
+ "status": "undecided",
+ "evidence": "verified-law",
+ "zoology": "Cubic-time bouncer, closed parameter cycle with period 2: left arrivals alternate X(3n,n) and Y(3n,n+2)",
+ "zoology_sub": "X(a,b)=[A:0] 1^a 4 1^b 4, Y(a,b)=[A:0] 1^a 4 1^b. X(3m,b) -> Y(b+2m,m+2) in (2m+4)b+2m^2+18m+7 steps; Y(3m,b) -> X(b+2m+1,m+1) in (2m+4)b+2m^2+20m+13; round X_n -> X_{n+1} in 8n^2+50n+28 steps from X_0 at step 5",
+ "zoology_confidence": "solid",
+ "d_abstraction": 2,
+ "d_hierarchy": 3,
+ "d_law": 1,
+ "d_arithmetic": 2,
+ "d_chaos": 0,
+ "difficulty_route": "Prove R1/R2 for all (m,b): a multi-level sweep (A over 1^a turning 1s to 3s with B/A alternation, then nested returns); inputs with a not 0 mod 3 leave the family, so the invariant is a = 0 mod 3 along the orbit.",
+ "difficulty_analogue": "#24, #26, #29 (cubic closed parameter family, mod-3 invariant) with deeper sweeps",
+ "class": "Cubic-time bouncer, closed cycle X(3n,n) -> Y(3n,n+2) -> X(3n+3,n+1), round 8n^2+50n+28 steps",
+ "summary": "Every left record is a head arrival in A on a fresh blank: odd records k=2n+1 are [A:0] 1^(3n) 4 1^n 4 and even records k=2n+2 are [A:0] 1^(3n) 4 1^(n+2) (first X(0,0) at step 5). The two first-arrival rules R1, R2 are exact on a 25 x 41 grid each (naive stepper) and give a round time 8n^2+50n+28; only inputs with a = 0 mod 3 return in A (others arrive in B, leaving the family). All 1500 fastsim left records equal the closed form, as do six snapshots (n up to 700, t=9.3e8). No halt to 1e12 steps (width 28838, records 14418/14419); halt cell B2 is unread.",
+ "growth_law": "t(X_n) = 5 + sum_{i<n}(8i^2+50i+28) ~ 8n^3/3; width ~ 4n ~ (6t)^(1/3)*... exponent 1/3",
+ "ran_steps": 1000000000000.0,
+ "tags": [
+  "bouncer",
+  "cubic",
+  "macro-rules",
+  "mod-3-invariant",
+  "verified-law",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Derive the inner sweep lemmas for R1, R2 (multi-level; see notes) and prove both for all (m,b) by induction on m.",
+  "Then Rocq formalisation."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1e12 steps (width 28838, records 14418/14419); B2 unread.",
+   "check.py (13 checks): R1 and R2 exact for 1025 configurations each (naive stepper); a=1,2 mod 3 inputs arrive in state B (negative, 336 configs); orbit composition closes for n<3000; naive left records 1..24 equal the closed form; fastsim left records 1..1500 and six snapshots (n=50,200,700)."
+  ],
+  "open": [
+   "Inner mechanism not derived; R1/R2 proved only on the grid. Conditional theorem: R1,R2 for all (m,b) imply the machine never halts."
+  ]
+ },
+ "p_halt": 0.001,
+ "horizon_log": [
+  {
+   "date": "2026-11-12",
+   "steps": 1000000000000.0,
+   "note": "bb stage horizon (to 1e12, 240 s): no halt to 1e12; width 28838; L/R records 14418/14419; B2 unread"
+  }
+ ],
+ "zoo_family": "Cubic-time bouncer with closed parameter cycle",
+ "zoo_family_code": "CU",
+ "zoo_measured": "width exp 0.335 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 0.99; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: EXACT quasi-polynomial deg 3 period 2 over 2000 records; right: EXACT quasi-polynomial deg 3 period 2 over 2000 records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.",
+ "zoo_reason": "curated: closed parameter cycle (period 2), R1/R2 exact on grid; inner sweeps open",
+ "zoo_sideL": "cuberoot",
+ "zoo_sideR": "cuberoot",
+ "zoo_width_exp": 0.335,
+ "zoo_qp_left": "exact d3 p2",
+ "zoo_qp_right": "exact d3 p2",
+ "zoo_records": [
+  2075,
+  2075
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 3.4,
+ "dhi": 5.0,
+ "p_resolve": 0.71,
+ "effort": "2-4 sessions"
+}

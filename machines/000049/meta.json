@@ -1,0 +1,73 @@
+{
+ "index": 49,
+ "machine": "1RB3LA0LB4RA1RA0LA_2LA3RB1LB3RB5LA---",
+ "halt_cells": [
+  "B5"
+ ],
+ "status": "undecided",
+ "evidence": "verified-law",
+ "zoology": "Counter: bijective base-2 counter on F(m) = [A:0] 3^m 2, width ~ 2 log t; odd m -> F(m+2), even m halts (B5)",
+ "zoology_sub": "F(m)=[A:0] 3^m 2: odd m -> F(m+2) in (2^(m+5)-6m-7)/3 steps (m<=15 naive); even m>=2 halts in B reading 5 at cell m+1 after (2^(m+5)-3m+1)/3 steps (m<=16); orbit F(1) at step 3 stays odd; left records t_n=(4^(n+2)-18n^2+15n-34)/9, right record n+1 at t_n+2n+3",
+ "zoology_confidence": "solid",
+ "d_abstraction": 1,
+ "d_hierarchy": 1,
+ "d_law": 0,
+ "d_arithmetic": 1,
+ "d_chaos": 0,
+ "difficulty_route": "Re-derive the paper proof recorded on 2026-11-10 (start rule, three increment rules P x 1^k T_p -> P x 4^k T_(p+1) valid for all k, end rules, phase (2^(m+1)-2) mod 3 = 2 iff m odd) as a script-checked macro-rule proof, then Rocq.",
+ "difficulty_analogue": "#36/#37/#48 counters (pass lemma P(m) = 2P(m-2)+c)",
+ "class": "Counter: F(m)=[A:0] 3^m 2, odd m -> F(m+2) in (2^(m+5)-6m-7)/3 steps; even m halts at B5",
+ "summary": "Left records -n are F(2n-1) = [A:0] 3^(2n-1) 2 at t_n = (4^(n+2)-18n^2+15n-34)/9 (right record n+1 at t_n+2n+3). The first-arrival map is exact on a grid: odd m -> F(m+2) in (2^(m+5)-6m-7)/3 steps; even m halts in B on a 5 at cell m+1 after (2^(m+5)-3m+1)/3 steps (never met by the orbit, which stays odd). Checked against naive (m<=16) and fastsim (records to t=7.6e9, snapshot n=15). No halt to 1.5e10 steps (width 34). Rebuilt this session: the 2026-11-10 session could not push (token rejected), so its machines/00004x files never reached the repo; this record, notes and checker were re-created from that session's summary and re-verified. The 2026-11-10 summary recorded status proven-nonhalting/proof-draft from a paper proof; that proof text is not in the repo, so this record is conservatively verified-law until it is re-derived.",
+ "growth_law": "t_n = (4^(n+2)-18n^2+15n-34)/9, width ~ 2n = 2 log4(t) (exponent 0.05)",
+ "ran_steps": 14970000000.0,
+ "tags": [
+  "counter",
+  "log-width",
+  "verified-law",
+  "macro-rule",
+  "fastsim"
+ ],
+ "next_steps": [
+  "Re-derive the 2026-11-10 paper proof as a checker of rules valid for all k (increment rules) and promote to proof-draft / proven-nonhalting.",
+  "Rocq formalisation."
+ ],
+ "claims": {
+  "proven": [],
+  "computed": [
+   "fastsim == naive at 2e7; no halt to 1.497e10 steps in this session (the 2026-11-10 run reported 8.0e10).",
+   "check.py (10 checks): odd-m rule exact for m<=15 (naive), even m halt time exact for m<=16, closed form of t_n for n<3000, naive left/right records 1..11/10, fastsim records to n=16 and snapshot n=15."
+  ],
+  "open": [
+   "Rules proved only on the grid; the 2026-11-10 paper proof of the increment rules (all k) is not available in the repo. Conditional theorem: rule for all odd m implies the orbit never reaches an even m, so never halts. Not machine-checked."
+  ]
+ },
+ "p_halt": 0.0003,
+ "horizon_log": [
+  {
+   "date": "2026-11-12",
+   "steps": 14970000000.0,
+   "note": "bb machine N=49 triage (timeout 1.5e10): no halt, width 34, L/R records 16/17; B5 unread"
+  }
+ ],
+ "zoo_family": "Counter, single radix (frozen side)",
+ "zoo_family_code": "C1",
+ "zoo_measured": "width exp 0.052 (L frozen/log, R frozen/log); records L exp / R exp; 11 transitions used, top-2 share 0.50; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: too few records; right: too few records",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Macro-rule recursion on first-arrival configurations (wiki counter template); try a Finned-style/WFAR certificate first as it is mechanical.",
+ "zoo_reason": "curated: single-radix counter, exact first-arrival map F(m)",
+ "zoo_sideL": "frozen/log",
+ "zoo_sideR": "frozen/log",
+ "zoo_width_exp": 0.052,
+ "zoo_qp_left": "n/a",
+ "zoo_qp_right": "n/a",
+ "zoo_records": [
+  15,
+  16
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 1.7,
+ "dhi": 2.5,
+ "p_resolve": 1.0,
+ "effort": "done (formalisation only)"
+}

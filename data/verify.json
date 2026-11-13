@@ -123,5 +123,48 @@
    "{FASTSIM}"
   ],
   "note": "laws + macro-jump induction to n=40; ~1 min"
+ },
+ "52": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}",
+   "--with-naive"
+  ],
+  "note": "4-engine halt check (C, fastsim, fastsim --naive, python 2e6); ~15 s"
+ },
+ "53": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~10 s"
+ },
+ "54": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~5 s"
+ },
+ "49": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~50 s, --quick skips the fastsim part but not the naive part"
+ },
+ "50": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws only (not a proof); ~15 s"
+ },
+ "51": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~10 s"
  }
 }
