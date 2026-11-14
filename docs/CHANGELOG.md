@@ -1,5 +1,11 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-14 - smart fastsim (accelerator-study port)
+- `tools/fastsim/fastsim.c`: flat-engine block **phase** (`--phase P`), cache size `--hb N`, `--autotune 0|1|2`; autotune now picks (block size, phase) by successive halving with conservative multi-window timing, hysteresis and periodic re-tuning (capped at ~12% of elapsed). Exactness: all 14 (B, phase) vs `--naive` on the 34 test machines at 3e6 (0 mismatches), 1,200 fuzz cases (phases, tiny caches, forced engine switches), 6 machines at 8e8 through the tuned path (0 mismatches).
+- Equal 8 s wall, 34 test machines: geometric-mean 1.54x more steps (counter-like 1.78x, 11 of 26 at >=1.2x, best 25x; bouncers 0.96x = noise). Forced-flat grid: phase alone adds a 1.55x geometric mean over the best phase-0 size, up to 20x.
+- New `tools/fastsim/smartsim.py` and `bb stage smart N` (class, best run, Berlekamp-Massey record-recurrence leads with held-out check; leads are never verdicts). `bbfast.py validate|fuzz` accept `--phase` / `--hb`.
+- Negative results kept in PIPELINE v4 notes: arm racing loses to auto; bigger caches do not help. Not done: inductive rule search, block sizes > 8.
+
 ## 2026-11-07 - holdouts #43, #44, #45
 - #43 binary counter with a 6-phase clock PROVEN non-halting (proof-draft): F(2m,2)->F(2m,44)->F(2m+1,3)->F(2m+2,2) in 12*4^m-7 / 12*4^m-5 / 48*4^m-11 steps (increment with carry j = 4j+6, idle 2); B5 is read only by an overflow at clock phase 4, and (2^a-1) mod 3 keeps the overflow at phase 0; 4,212 checks incl. 45 left records vs fastsim. p_halt 0.
 - #44 (right sqrt bouncer, right edge exactly +2 per bounce, left wall = ruler counter) and #45 (mirror: left edge exactly -2 per bounce, right wall = binary counter with exact ruler turning depth, 6 right records): both bounce-counters, undecided, validated-simulation (2.5e11 / 1.1e11 steps, no halt), difficulty 6.8, p_halt 0.012.

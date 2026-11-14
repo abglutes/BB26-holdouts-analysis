@@ -51,8 +51,8 @@ def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("run"); r.add_argument("machine"); r.add_argument("rest", nargs=argparse.REMAINDER)
     t = sp.add_parser("triage"); t.add_argument("listfile"); t.add_argument("lines"); t.add_argument("-n", default="1e10"); t.add_argument("-t", default="20"); t.add_argument("--out")
-    v = sp.add_parser("validate"); v.add_argument("machines", nargs="*"); v.add_argument("-f"); v.add_argument("-n", default="3e6"); v.add_argument("--engine", default="auto"); v.add_argument("--blk", default="0")
-    f = sp.add_parser("fuzz"); f.add_argument("-k", type=int, default=300); f.add_argument("--seed", type=int, default=1); f.add_argument("-n", default="200000"); f.add_argument("--engine", default="auto"); f.add_argument("--blk", default="0"); f.add_argument("--switchy", action="store_true", help="force frequent block<->flat engine switches")
+    v = sp.add_parser("validate"); v.add_argument("machines", nargs="*"); v.add_argument("-f"); v.add_argument("-n", default="3e6"); v.add_argument("--engine", default="auto"); v.add_argument("--blk", default="0"); v.add_argument("--phase", default="-1"); v.add_argument("--hb", default="0")
+    f = sp.add_parser("fuzz"); f.add_argument("-k", type=int, default=300); f.add_argument("--seed", type=int, default=1); f.add_argument("-n", default="200000"); f.add_argument("--engine", default="auto"); f.add_argument("--blk", default="0"); f.add_argument("--phase", default="-1"); f.add_argument("--hb", default="0"); f.add_argument("--switchy", action="store_true", help="force frequent block<->flat engine switches")
     a = ap.parse_args(); ensure_built()
     if a.cmd == "run":
         print(sh(a.rest + [a.machine]), end="")
@@ -71,7 +71,7 @@ def main():
         if a.f: ms += [l.strip() for l in open(a.f) if l.strip() and not l.startswith("#")]
         bad = 0
         for m in ms:
-            ok, x, y = compare(m, a.n, ["--engine", a.engine, "--blk", a.blk])
+            ok, x, y = compare(m, a.n, ["--engine", a.engine, "--blk", a.blk, "--phase", a.phase, "--hb", a.hb])
             if not ok: bad += 1; print("DIFF", m)
         print("validated %d machines, %d mismatches" % (len(ms), bad)); sys.exit(1 if bad else 0)
     elif a.cmd == "fuzz":
@@ -82,7 +82,7 @@ def main():
             if rng.random() < .7:
                 spec, head, total = rand_tape(rng, K); extra = ["--tape", spec, "--head", str(head), "--state", chr(65 + rng.randrange(S))]
             sw = ["--flat-epoch", str(rng.choice([500, 3000, 20000])), "--probe-ops", str(rng.choice([30, 300, 3000])), "--raccel", str(rng.choice([1, 6, 1000]))] if a.engine == "auto" and a.switchy else []
-            ok, x, y = compare(m, a.n, extra + ["--engine", a.engine, "--blk", a.blk] + sw)
+            ok, x, y = compare(m, a.n, extra + ["--engine", a.engine, "--blk", a.blk, "--phase", a.phase, "--hb", a.hb] + sw)
             if not ok:
                 bad += 1; print("DIFF", m, extra)
                 if bad <= 3: print("fast:\n" + x[:600] + "\nnaive:\n" + y[:600])

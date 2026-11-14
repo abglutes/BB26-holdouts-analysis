@@ -16,7 +16,7 @@ Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/
 |---|---|
 | `show N` / `machine N` | compact record / triage new machine |
 | `decide N [--only a,b] [--max-cost k] [--budget S] [--record]` | run deciders (plug-ins) |
-| `stage NAME N` | run a pipeline stage: triage, horizon (laddered, logged, recorded), symlife, zoo, decode (record tapes as numbers + exact fits) |
+| `stage NAME N` | run a pipeline stage: triage, horizon (laddered, logged, recorded), symlife, zoo, decode (record tapes as numbers + exact fits), smart (class + best exact run + record-recurrence leads) |
 | `project-summary N [N..]` | generate the one short per-session summary for the claude.ai project (`make project-summary N="36 37"`) |
 | `deciders` / `stages` | list plug-ins |
 | `add N` | ingest `work/NNNNNN/meta.json` as `machines/NNNNNN/meta.json` and rebuild |

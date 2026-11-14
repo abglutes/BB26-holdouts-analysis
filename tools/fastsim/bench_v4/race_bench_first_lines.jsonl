@@ -1,0 +1,8 @@
+{"line": 1, "class": "bouncer-like", "orig_log10": 11.5, "newauto_log10": 11.54, "smart_log10": 11.36, "smart_arm": "block_t4", "smart_wall": 8.0, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 2, "class": "counter-like", "orig_log10": 9.78, "newauto_log10": 10.04, "smart_log10": 9.36, "smart_arm": "flat8", "smart_wall": 8.01, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 3, "class": "counter-like", "orig_log10": 9.67, "newauto_log10": 10.46, "smart_log10": 9.61, "smart_arm": "auto", "smart_wall": 8.05, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 4, "class": "bouncer-like", "orig_log10": 11.7, "newauto_log10": 11.68, "smart_log10": 11.55, "smart_arm": "block_t4", "smart_wall": 8.0, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 5, "class": "counter-like", "orig_log10": 9.83, "newauto_log10": 10.02, "smart_log10": 9.55, "smart_arm": "flat8", "smart_wall": 8.02, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 6, "class": "counter-like", "orig_log10": 9.91, "newauto_log10": 9.89, "smart_log10": 9.47, "smart_arm": "flat8", "smart_wall": 8.03, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 7, "class": "counter-like", "orig_log10": 9.88, "newauto_log10": 9.85, "smart_log10": 9.46, "smart_arm": "flat8", "smart_wall": 8.02, "orig_status": "timeout", "smart_status": "timeout"}
+{"line": 8, "class": "counter-like", "orig_log10": 9.93, "newauto_log10": 9.9, "smart_log10": 9.49, "smart_arm": "flat8", "smart_wall": 8.02, "orig_status": "timeout", "smart_status": "timeout"}

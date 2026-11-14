@@ -58,6 +58,7 @@ triage status?
 | an `analysis` folder note (NAME.md inside the machine folder) | only when a later, deeper analysis of an existing machine deserves its own section on its page |
 | `work/NNNNNN/meta.json` -> `make add N=N` | always: becomes `machines/NNNNNN/meta.json` (the record) and regenerates `generated/` |
 | `make horizon N=.. STEPS=.. NOTE=..` | whenever a longer no-halt run was done |
+| `python3 -m bb stage smart N [--steps 1e12] [--secs 60]` | after triage: class (bouncer/counter), best exact run, record-recurrence LEADS in `work/NNNNNN/smart.json` (evidence only) |
 | `CHANGELOG.md` (3 lines) | always |
 | lesson | only if it changes the tree above: edit this file, do not append a diary |
 The project site (`docs/SITE.md`) is rebuilt by `make add`/`make publish` and published by CI on push: nothing to do for it; check it with `make site`.
@@ -76,4 +77,10 @@ Then: `make project-summary N=..`, `make verify` (if proofs changed), `git add -
 - Always test a claimed lemma in the negative direction. A grid is a regression test of a paper argument, not the argument.
 - Never expand a tower; a symbol with fixed lifetime means finitely many local contexts (provable), a long-lived abundant halt symbol gives no handle.
 
-Automated deciders: `python3 -m bb decide N` (see docs/DECIDERS.md for adding more). Stages: `bb stage triage|horizon|symlife|zoo N`.
+Automated deciders: `python3 -m bb decide N` (see docs/DECIDERS.md for adding more). Stages: `bb stage triage|horizon|symlife|zoo|decode|smart N`.
+
+## v4 accelerator notes (2026-11-14; from the BB(6) accelerator-study comparison, ported to BB(2,6); details `tools/fastsim/FASTSIM.md`)
+- **fastsim autotune is now size x phase.** The flat engine's block boundaries can sit at any of B phases; the best (B, phase) is chosen by successive halving on throw-away clones (min rate over several windows, >15% hysteresis, re-checked at 4x / 16x step counts, tuning capped at ~12% of elapsed time). Every (B, phase) was validated exact against `--naive`. Equal 8 s wall on the 34 test machines: 1.54x geometric-mean steps (counter-like 1.78x, up to 25x; bouncers unchanged). Force a configuration with `--blk B --phase P`, switch autotune off with `--autotune 0` (old behaviour: `--autotune 1`).
+- **Use `bb stage smart N`** for a one-shot class + best run + leads. A **lead** (exact Berlekamp-Massey recurrence on sweep-start steps / lengths, fitted on the first 2/3 of the sweeps and exact on the last 1/3) is a `verified-law` hint that tells you which closed form to look for; it is NOT a halt / non-halt verdict and is not a proof-draft (the extrapolation-as-lead-only rule from the BB(6) study: its post-extrapolation verdicts were unverified).
+- **Negative results (measured, do not repeat):** (1) racing engine arms in short slices loses to plain `auto` (the first 8 test machines were 0.1-0.7 log10 behind: slices end before autotune pays off); `bb stage smart --race` exists only for experiments. (2) Larger flat caches (`--hb 20/22`) gave no consistent gain (cache misses cost as much as the saved evictions); the default 2^18 stays.
+- **Not done:** inductive rule search (translation / linear-growth rules a la the BB(6) `ind_*` provers; machine-found rules would still need our grid + negative checks to count as proof-draft) and block sizes above 8 (the flat cache key is one u64 word).

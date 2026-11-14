@@ -183,7 +183,7 @@ typedef struct {
     int status;                   /* 0 running, 1 halted, 2 non-halting (translated cycler), 3 time limit */
     int halt_state, halt_sym;
     u64 ops, chains;
-    int prefer_flat, flat_b; u64 probe_len, ops_stop;     /* engine controller state */
+    u128 next_tune; int prefer_flat, flat_b, flat_ph1; u64 probe_len, ops_stop;   /* flat_ph1 = phase+1 (0 = unset) */     /* engine controller state */
     u64 switches;
     u128 chain_cells;
     Rec *rec[2]; size_t nrec[2], caprec; u64 nrec_total[2];   /* [0]=left records, [1]=right records */
@@ -327,13 +327,16 @@ static void run_block(Sim *m, u128 target) {
 #define FL_CAP (1u << 16)
 typedef struct { u64 key0, newword, hits; u32 n; uint8_t key1, status, ns, exitleft, valid; } FEnt;
 typedef struct {
-    int b, tb, SK; size_t tmask; FEnt *tab; u32 *upool;
+    int b, ph, tb, SK; size_t tmask; FEnt *tab; u32 *upool;
     uint8_t *T; size_t cap; i64 org, lo, hi;       /* cell x lives in T[org + x]; org is a multiple of b */
     u64 ru[MAXS * MAXK];
     u64 macro_steps, raw_steps, misses, evict;
 } Flat;
 static Flat FL;
 static int FLAT_B = 0;          /* 0 = default for K */
+static int FLAT_PH = -1;        /* -1 = auto (autotuned / 0), else forced block phase 0..B-1 */
+static int FLAT_HB = 0;         /* 0 = default hash bits (18 if S*K<=16 else 16), else forced */
+static int AUTOTUNE_MODE = 2;   /* 0 off (defaults), 1 old (3 sizes, phase 0), 2 sizes x phases with successive halving */
 static int ENGINE = 0;          /* 0 auto, 1 block, 2 flat */
 static u64 FLAT_EPOCH = (u64)1 << 30;   /* steps in the flat engine before the block engine is probed again */
 static u64 PROBE0 = (u64)1 << 20;       /* first probe length (operations) of the block engine */
@@ -343,7 +346,7 @@ static void flat_reset(void) { free(FL.tab); free(FL.upool); free(FL.T); memset(
 static int flat_default_b(int K) { return K <= 3 ? 8 : 4; }
 static void flat_alloc_tables(const Sim *m, Flat *f) {
     f->b = m->flat_b ? m->flat_b : FLAT_B ? FLAT_B : flat_default_b(m->K);
-    f->SK = m->S * m->K; f->tb = f->SK <= 16 ? 18 : 16; f->tmask = ((size_t)1 << f->tb) - 1;
+    f->SK = m->S * m->K; f->tb = FLAT_HB ? FLAT_HB : (f->SK <= 16 ? 18 : 16); f->tmask = ((size_t)1 << f->tb) - 1;
     f->tab = calloc((size_t)1 << f->tb, sizeof(FEnt));
     f->upool = calloc(((size_t)1 << f->tb) * f->SK, sizeof(u32));
 }
@@ -362,6 +365,7 @@ static int flat_load(Sim *m, Flat *f) {
       if (f->tab && f->b != want) { free(f->tab); free(f->upool); f->tab = NULL; f->upool = NULL; } }
     if (!f->tab) flat_alloc_tables(m, f);
     const int B = f->b; u64 nl = 0, nr = 0;
+    f->ph = FLAT_PH >= 0 ? FLAT_PH % B : (m->flat_ph1 ? (m->flat_ph1 - 1) % B : 0);
     for (size_t k = 0; k < m->stk[0].cnt; k++) nl += m->stk[0].b[k].n;
     for (size_t k = 0; k < m->stk[1].cnt; k++) nr += m->stk[1].b[k].n;
     i64 lo = m->pos - (i64)nl, hi = m->pos + (i64)nr;
@@ -421,7 +425,7 @@ static void fent_compute(Sim *m, Flat *f, size_t slot, u64 word, int s, int side
     f->misses++;
 }
 static inline __attribute__((always_inline)) void flat_chunk_impl(Sim *m, Flat *f, u64 rem, const int B) {
-    const int K = m->K; uint8_t *T = f->T; const i64 org = f->org;
+    const int K = m->K; uint8_t *T = f->T; const i64 org = f->org; const unsigned PH = (unsigned)f->ph;
     int s = m->st; i64 x = m->pos; u128 steps = m->steps; i64 minp = m->minpos, maxp = m->maxpos;
     int arrived = 0, side = 0;
     while (rem) {
@@ -449,8 +453,8 @@ static inline __attribute__((always_inline)) void flat_chunk_impl(Sim *m, Flat *
         if (d) { if (x > maxp) { maxp = x; record(m, 1, x, steps); } } else { if (x < minp) { minp = x; record(m, 0, x, steps); } }
         if (t->ns < 0) { m->status = 1; m->halt_state = s; m->halt_sym = c; strcpy(m->note, "halt state entered"); break; }
         s = t->ns;
-        if (d) { if (((unsigned)idx & (B - 1)) == 0) { arrived = 1; side = 0; } }
-        else   { if (((unsigned)idx & (B - 1)) == (unsigned)(B - 1)) { arrived = 1; side = 1; } }
+        if (d) { if (((unsigned)(idx - PH) & (B - 1)) == 0) { arrived = 1; side = 0; } }
+        else   { if (((unsigned)(idx - PH) & (B - 1)) == (unsigned)(B - 1)) { arrived = 1; side = 1; } }
     }
     m->st = s; m->pos = x; m->steps = steps; m->minpos = minp; m->maxpos = maxp;
 }
@@ -475,25 +479,59 @@ static int run_flat(Sim *m, u128 stop) {
 }
 
 
-/* pick the block size by timing 2^26 steps of each candidate on a throw-away clone of the machine state */
+/* pick (block size, phase) by timing throw-away clones of the machine state.  Every candidate is exact, so the
+ * choice only affects speed.  A candidate's score is the MINIMUM rate over several consecutive windows (a single
+ * short window can be fooled by a transient alignment that later breaks).
+ *   mode 1: the original 3 sizes at phase 0.
+ *   mode 2: round 1 = all 14 (B in 8,4,2 x phase) with 2^21 warm + 2 x 2^21 windows; round 2 = best 3 plus the three
+ *           phase-0 sizes, 2^24 warm + 3 x 2^24 windows.  The result is accepted over the current configuration
+ *           only if it is > 15% faster under the same protocol (hysteresis), so re-tuning later is safe. */
 static u128 BUDGET_HINT = 0;
-static int autotune_flat_b(const Sim *m) {
-    static const int cand[3] = { 8, 4, 2 }; double best = -1; int bestb = flat_default_b(m->K);
+static double TUNE_SPENT = 0, RUN_T0 = 0;     /* wall seconds spent tuning / run start, to cap tuning at ~12% of elapsed + 0.3 s */
+typedef struct { int b, ph; double rate; } Cand;
+static double time_cand(const Sim *m, int b, int ph, u128 warm, u128 seg, int nseg) {
     Flat saved = FL; memset(&FL, 0, sizeof FL);
-    for (int ci = 0; ci < 3; ci++) {
-        Sim *c = malloc(sizeof *c); *c = *m;
-        for (int i = 0; i < 2; i++) { c->stk[i].b = malloc((m->stk[i].cap ? m->stk[i].cap : 1) * sizeof(Block)); if (m->stk[i].cnt) memcpy(c->stk[i].b, m->stk[i].b, m->stk[i].cnt * sizeof(Block)); }
-        c->caprec = 0; c->rec[0] = c->rec[1] = NULL; c->nrec[0] = c->nrec[1] = 0; c->deadline = 0; c->flat_b = cand[ci];
-        double rate = -1;
-        if (run_flat(c, c->steps + ((u128)1 << 25)) && c->status == 0) {
+    Sim *c = malloc(sizeof *c); *c = *m;
+    for (int i = 0; i < 2; i++) { c->stk[i].b = malloc((m->stk[i].cap ? m->stk[i].cap : 1) * sizeof(Block)); if (m->stk[i].cnt) memcpy(c->stk[i].b, m->stk[i].b, m->stk[i].cnt * sizeof(Block)); }
+    c->caprec = 0; c->rec[0] = c->rec[1] = NULL; c->nrec[0] = c->nrec[1] = 0; c->deadline = 0; c->flat_b = b; c->flat_ph1 = ph + 1;
+    double rate = -1; int savedph = FLAT_PH; FLAT_PH = -1;
+    if (run_flat(c, c->steps + warm) && c->status == 0) {
+        for (int k = 0; k < nseg; k++) {
             u128 s0 = c->steps; double t0 = now_s();
-            if (run_flat(c, s0 + ((u128)1 << 25)) && c->steps - s0 == ((u128)1 << 25)) { double dt = now_s() - t0; rate = (double)(c->steps - s0) / (dt > 1e-9 ? dt : 1e-9); }
+            if (!(run_flat(c, s0 + seg) && c->steps - s0 == seg)) { rate = -1; break; }
+            double dt = now_s() - t0, r = (double)seg / (dt > 1e-9 ? dt : 1e-9);
+            if (k == 0 || r < rate) rate = r;
         }
-        if (rate > best) { best = rate; bestb = cand[ci]; }
-        free(c->stk[0].b); free(c->stk[1].b); free(c);
     }
+    FLAT_PH = savedph;
+    free(c->stk[0].b); free(c->stk[1].b); free(c);
     flat_reset(); FL = saved;
-    return bestb;
+    return rate;
+}
+static int cmp_cand(const void *x, const void *y) { double a = ((const Cand *)x)->rate, b = ((const Cand *)y)->rate; return a < b ? 1 : a > b ? -1 : 0; }
+/* returns the best (b,ph); *gain = best rate / rate of (curb,curph) under the final protocol */
+static void autotune_flat(const Sim *m, int curb, int curph, int *ob, int *oph, double *gain) {
+    *ob = curb; *oph = curph; *gain = 1.0;
+    if (AUTOTUNE_MODE == 1) {
+        static const int cand[3] = { 8, 4, 2 }; double best = -1;
+        for (int ci = 0; ci < 3; ci++) { double r = time_cand(m, cand[ci], 0, (u128)1 << 25, (u128)1 << 25, 1); if (r > best) { best = r; *ob = cand[ci]; *oph = 0; } }
+        return;
+    }
+    Cand cs[14]; int n = 0;
+    for (int b = 8; b >= 2; b >>= 1) for (int ph = 0; ph < b; ph++) { cs[n].b = b; cs[n].ph = ph; cs[n].rate = time_cand(m, b, ph, (u128)1 << 20, (u128)1 << 20, 2); n++; }
+    qsort(cs, n, sizeof(Cand), cmp_cand);
+    Cand fin[10]; int nf = 0;
+    #define ADDF(B_, P_) do { int dup = 0; for (int q = 0; q < nf; q++) if (fin[q].b == (B_) && fin[q].ph == (P_)) dup = 1; if (!dup) { fin[nf].b = (B_); fin[nf].ph = (P_); fin[nf].rate = -1; nf++; } } while (0)
+    for (int i = 0; i < 2 && i < n; i++) ADDF(cs[i].b, cs[i].ph);
+    ADDF(8, 0); ADDF(4, 0); ADDF(2, 0); ADDF(curb, curph);
+    double best = -1, currate = -1;
+    for (int i = 0; i < nf; i++) {
+        fin[i].rate = time_cand(m, fin[i].b, fin[i].ph, (u128)1 << 22, (u128)1 << 22, 3);
+        if (fin[i].b == curb && fin[i].ph == curph) currate = fin[i].rate;
+        if (fin[i].rate > best) { best = fin[i].rate; *ob = fin[i].b; *oph = fin[i].ph; }
+    }
+    if (currate > 0) *gain = best / currate; else *gain = 1e9;
+    if (getenv("FASTSIM_DEBUG")) { fprintf(stderr, "autotune finalists:"); for (int i = 0; i < nf; i++) fprintf(stderr, " %d/%d:%.0fM", fin[i].b, fin[i].ph, fin[i].rate / 1e6); fprintf(stderr, "  cur=%d/%d gain=%.2f\n", curb, curph, *gain); }
 }
 
 /* engine controller: block engine (exact skips over periodic blocks) vs flat macro engine (counter-like work) */
@@ -503,10 +541,15 @@ static void run(Sim *m, u128 target) {
     if (m->probe_len == 0) m->probe_len = PROBE0;
     while (m->steps < target && m->status == 0) {
         if (m->prefer_flat) {
-            if (ENGINE != 1 && FLAT_B == 0 && m->flat_b == 0 && m->steps >= ((u128)1 << 27)) {
-                m->flat_b = (BUDGET_HINT > m->steps + ((u128)1 << 29)) ? autotune_flat_b(m) : flat_default_b(m->K);
-                if (getenv("FASTSIM_DEBUG")) fprintf(stderr, "autotune: b=%d at step %s\n", m->flat_b, U(m->steps));
-            }
+            if (ENGINE != 1 && FLAT_B == 0 && FLAT_PH < 0 && AUTOTUNE_MODE && m->steps >= m->next_tune && BUDGET_HINT > m->steps + ((u128)1 << 29) && TUNE_SPENT <= 0.12 * (now_s() - RUN_T0) + 0.3) {
+                double tt0 = now_s();
+                int curb = m->flat_b ? m->flat_b : flat_default_b(m->K), curph = m->flat_ph1 ? m->flat_ph1 - 1 : 0, b, ph; double gain;
+                autotune_flat(m, curb, curph, &b, &ph, &gain);
+                if (!m->flat_b || gain > 1.15) { m->flat_b = b; m->flat_ph1 = ph + 1; }
+                TUNE_SPENT += now_s() - tt0;
+                m->next_tune = m->steps * (gain > 1.15 ? 4 : 16);   /* a stable choice is re-checked less often */
+                if (getenv("FASTSIM_DEBUG")) fprintf(stderr, "autotune: b=%d phase=%d at step %s\n", m->flat_b, m->flat_ph1 - 1, U(m->steps));
+            } else if (!m->flat_b && m->steps >= ((u128)1 << 27)) { m->flat_b = flat_default_b(m->K); m->flat_ph1 = 1; }
             u128 stop = target;
             if (ENGINE != 2) { u128 ep = m->steps + ((u128)FLAT_EPOCH); if (ep < stop) stop = ep; }
             if (!run_flat(m, stop)) { m->prefer_flat = 0; m->probe_len = PROBE0; ENGINE = ENGINE == 2 ? 0 : ENGINE; continue; }
@@ -647,6 +690,9 @@ static void usage(void) {
 "  --no-accel    macro engine without chain steps\n"
 "  --engine E    auto (default) | block | flat   (flat = block-memoizing flat tape engine for counters)\n"
 "  --blk N       flat engine block size 2, 4 or 8 (default 8 for <=3 symbols, else 4)\n"
+"  --phase P     flat block phase 0..B-1 (shifts block boundaries; default: autotuned)\n"
+"  --hb N        flat cache size 2^N entries (default 18; 20-22 for big runs)\n"
+"  --autotune M  0 off | 1 old (3 sizes) | 2 sizes x phases, successive halving (default)\n"
 "  --no-detect   do not stop on the blank-sweep (translated cycler) proof; run to the budget (validation)\n"
 "  --json        one JSON object per machine (default is key=value text)\n"
 "  --checkpoints print a line at every doubling of the step count (from 1024)\n"
@@ -666,7 +712,7 @@ static Tok toks[256]; static int ntok = 0;
 static void init_sim(Sim *m, const Trans tr[MAXS][MAXK], int S, int K, const Init *in, size_t caprec) {
     flat_reset(); memset(m, 0, sizeof *m); memcpy(m->tr, tr, sizeof m->tr); m->S = S; m->K = K; m->caprec = caprec;
     for (int s = 0; s < 2; s++) if (caprec) m->rec[s] = malloc(caprec * sizeof(Rec));
-    m->st = in->state0;
+    m->st = in->state0; m->next_tune = (u128)1 << 27;
     if (!in->tapespec) { m->pos = m->minpos = m->maxpos = 0; return; }
     /* expand tokens into left cells (pushed left->right), the head cell, right cells (pushed right->left) */
     u64 total = 0; for (int t = 0; t < ntok; t++) total += toks[t].n;
@@ -788,8 +834,8 @@ static void run_one(const Opt *o, const char *name, int id, const Init *in) {
     for (int c = 0; c < K; c++) { uint8_t b = (uint8_t)c; single_pat[c] = intern(&b, 1); }
     Sim m; Naive nv; Sim *ms = NULL; Naive *ns = NULL;
     if (o->naive) { init_naive(&nv, tr, S, K, in, o->nrec); ns = &nv; } else { init_sim(&m, tr, S, K, in, o->nrec); ms = &m; }
-    BUDGET_HINT = o->budget;
-    double t0 = now_s(), dl = o->secs > 0 ? t0 + o->secs : 0;
+    BUDGET_HINT = o->budget; TUNE_SPENT = 0;
+    double t0 = now_s(), dl = o->secs > 0 ? t0 + o->secs : 0; RUN_T0 = t0;
     if (ms) ms->deadline = dl; else ns->deadline = dl;
     u128 cur_steps = 0; (void)cur_steps;
     /* schedule of stops: --at list, doubling checkpoints, final budget */
@@ -836,6 +882,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--no-detect")) NODETECT = 1;
         else if (!strcmp(a, "--engine") && i + 1 < argc) { const char *e = argv[++i]; ENGINE = !strcmp(e, "block") ? 1 : !strcmp(e, "flat") ? 2 : 0; }
         else if (!strcmp(a, "--blk") && i + 1 < argc) FLAT_B = atoi(argv[++i]);
+        else if (!strcmp(a, "--phase") && i + 1 < argc) FLAT_PH = atoi(argv[++i]);
+        else if (!strcmp(a, "--hb") && i + 1 < argc) FLAT_HB = atoi(argv[++i]);
+        else if (!strcmp(a, "--autotune") && i + 1 < argc) AUTOTUNE_MODE = atoi(argv[++i]);
         else if (!strcmp(a, "--flat-epoch") && i + 1 < argc) FLAT_EPOCH = (u64)parse_u128(argv[++i]);
         else if (!strcmp(a, "--probe-ops") && i + 1 < argc) PROBE0 = (u64)parse_u128(argv[++i]);
         else if (!strcmp(a, "--raccel") && i + 1 < argc) R_ACCEL = atof(argv[++i]);
