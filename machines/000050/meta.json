@@ -19,7 +19,7 @@
  "class": "Cubic-time bouncer, doubling hierarchy; left record 3rd differences 12 with triples at 2^(k-1)+k-4",
  "summary": "Cubic-time bouncer (width ~ t^(1/3), t_n ~ 2n^3). The left record times satisfy an exact law over 3000 records (to t about 5e10): third differences are 12 except for a transient and triples (2^k+16, 16, -(2^k+8)) at third-difference index 2^(k-1)+k-4. Halting reduction: 5 is written only by B2; no occurrence of B2 with a 3 on its right (right neighbour in {0,2,4}) and no B3 with a 5 on its left in 6e6 steps. No halt to 2e11 steps. Nothing proved. Rebuilt this session: the 2026-11-10 session could not push (token rejected), so its machines/00004x files never reached the repo; this record, notes and checker were re-created from that session's summary and re-verified.",
  "growth_law": "width ~ t^(1/3), t_n ~ 2 n^3 + doubling corrections (left edge 17113 at 1e13 per the 2026-11-10 run)",
- "ran_steps": 200000000000.0,
+ "ran_steps": 36600000000000.0,
  "tags": [
   "bouncer",
   "cubic",
@@ -47,6 +47,11 @@
    "date": "2026-11-12",
    "steps": 200000000000.0,
    "note": "fastsim --records run (2e11): no halt; 3000 left records"
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 36600000000000.0,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; (was 2e11) width 79082 (exp 0.333), left records 26370; B5 unread"
   }
  ],
  "zoo_family": "Cubic-time bouncer with closed parameter cycle",

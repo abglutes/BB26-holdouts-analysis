@@ -19,7 +19,7 @@
  "class": "Counter/bouncer hybrid: left log-width irregular exponential record times, right sqrt",
  "summary": "Left records only at 45 cells by 1e12 (times 138, 558, 944, 3436, 4770, 40522, 77030, 390448, 551914, 6610160, 14167772, 74529428, ...; ratio per 2 cells alternately ~1.00 and 1.7-8.5); right edge sqrt ~ 1e6 at 1e12. Tails are words over {1,2,5} with a growing run of 1s (decode stage overflowed on the last tail: bb/fit.py float division). Halt cell A2 never read to 1e12.",
  "growth_law": "left log (45 records at 1e12), right sqrt (width 1.0e6 at 1e12)",
- "ran_steps": 1000000000000.0,
+ "ran_steps": 3.11e+17,
  "tags": [
   "counter",
   "bouncer",
@@ -47,6 +47,11 @@
    "date": "2026-11-05",
    "steps": 1000000000000.0,
    "note": "bb stage horizon 2026-11-05 ladder to 1e12 in 200 s; width 1.0e6, left/right records 45/999986, A2 unread"
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 3.11e+17,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; (was 1e12) width 5.577e8 (exp 0.5), 65 left records"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",

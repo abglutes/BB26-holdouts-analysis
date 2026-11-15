@@ -19,7 +19,7 @@
  "class": "Quadratic bouncer with a 2-adic (ruler-function) correction; slow left counter",
  "summary": "Right edge grows ~sqrt(t) (223,647 cells at 5e10 steps), left edge almost frozen (-6, last left record at step 1,328). Right-record gaps after record 42 follow an exact generator: gap[42+8k+r] = A_r + 16(k-1) + 2*v2(k)*[r=1] for k>=1 (A = 19,27,23,27,27,33,31,35; first block 1,3,7,11,11,17,15,19), where v2 is the 2-adic valuation. Hence record times are quadratic plus a popcount term: T(42+8K) = T(42) + 84 + 222(K-1) + 64(K-1)(K-2) + 2((K-1) - popcount(K-1)). Verified on all 223,604 gaps and 27,950 block boundaries to 5e10 steps (the generator was fitted on the first ~20,000). A4 and B2 account for ~99.99% of steps; halt cell B3 never read. FAR ladder fails.",
  "growth_law": "right edge ~ sqrt(t) (t ~ n^2), gaps ~ 8k+...; correction 2*v2(k) (ruler function)",
- "ran_steps": 2.14e+17,
+ "ran_steps": 1.503e+18,
  "tags": [
   "bouncer",
   "quadratic",
@@ -53,6 +53,11 @@
    "date": "2026-10-28",
    "steps": 2.14e+17,
    "note": "Run to 2.14e17 steps (4 million times the old horizon; 1e13 took 0.7 s), no halt, B3 unread, still exactly 6 left records (left edge -6 since step 1,328) and width 4.6e8 (exponent 0.500). Rare transitions have not fired since the start: A0=8, B1=6, B4=2, B5=2 are the same at 1e15, 1e17 and 2e17. Tower fingerprint cannot be excluded by simulation (a #28-style second level could sit at astronomical size) but the machine is in a steady regime."
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 1.503e+18,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; width 1.226e9 (exp 0.5), 6 left records; longest run of the whole project"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",

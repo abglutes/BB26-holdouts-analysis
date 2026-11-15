@@ -18,3 +18,6 @@ The pass lemma: R for all (a,b) (nested sweeps, three phases) hence the closed o
 
 ## Next
 State and prove the inner sweep lemmas (B over `4 3^j`, over `4^j` and back) and the induction on a as in #29; then Rocq.
+
+## 2026-11-15 maxrun check
+fastsim 100 s run to 9.113e10 steps (no halt, width 8176): left records 4086; the closed form t_k = 19 + sum_{i<k}(4i^2+20i+13) gives t_4086 = 91,090,095,564 <= 91,128,237,142 < t_4087 = 91,156,958,881, so the record count at the horizon matches the law exactly. Horizon not extended (earlier 1.02e11).

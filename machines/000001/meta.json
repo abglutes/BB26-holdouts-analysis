@@ -19,7 +19,7 @@
  "class": "Collatz-like piecewise-affine return map (chaotic orbit); possible cryptid",
  "summary": "At nearly every new left-edge record the tape is 3^x 4^e 5^y with the head on a fresh blank in state A. The return map (x,e,y)->(x',e',y') is piecewise affine with period-4 residue structure (x' ~ 9x/4); total length grows a few cells per return while each return costs ~T^2 steps, giving cubic time. Halting configurations of the map lie on arithmetic lines in the (x,y) plane, and the real orbit has so far avoided them for unexplained reasons.",
  "growth_law": "width ~ 2.38 * t^(1/3), i.e. t ~ 0.074 * width^3 (steady from t=1e3 to 1.7e10)",
- "ran_steps": 10000000000000.0,
+ "ran_steps": 91200000000000.0,
  "tags": [
   "return-map",
   "collatz-like",
@@ -52,6 +52,11 @@
    "date": "2026-10-28",
    "steps": 10000000000000.0,
    "note": "Run to 1e13 steps (333x), 17,102 left records, B1 unread. Return map: x' = 9x/4 + 4 on the x=0 mod 4 branch (expanding, folded), x+y grows by 1-4 per record. CORRECTION to v1: the 'avoidance of halting lines' is not evidence by itself: a random-orbit model predicts ~0.5-1 line hits up to n=17k, so zero hits is expected; v1's statement that it predicted several was wrong. New decisive test: 250 random synthetic starts (x+y=130): 54 halt, all before step 1e7; the 196 survivors then show 0 halts from 1e7 to 1e10 although a constant per-e-fold hazard (0.13) would predict ~50. So random tapes either halt early or never: the dynamics has a forward-invariant non-halting domain that the real orbit lives in. No modular obstruction found (moduli <200)."
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 91200000000000.0,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; width 107076 (exp 0.333), L/R records 35563/71512"
   }
  ],
  "zoo_family": "Irregular / chaotic (potential cryptid)",

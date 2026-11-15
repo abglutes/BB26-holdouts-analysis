@@ -9,3 +9,6 @@ Status **undecided**, evidence **verified-law**. Sessions 2026-11-10 and 2026-11
 
 ## Not established
 The inner base-4 counter rules; the rule for all odd a. Conditional theorem: rule for all odd a implies never halts (the orbit stays odd; halting inputs have even a).
+
+## 2026-11-15 maxrun check
+fastsim 400 s run to 7.77e17 steps (was 2e12; no halt, B5 unread): width 8.815e8 (exponent 0.5), 17 left records (16 at 4.17e16). With t_13 = 8.69e11 and t_n ~ 16 t_{n-1}, t_17 ~ 5.7e16 and t_18 ~ 9e17, so 16 records at 4.2e16 and 17 at 7.8e17 are what the law predicts (rough, factor 16 not exact). Not a proof.

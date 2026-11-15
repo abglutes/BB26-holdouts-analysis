@@ -18,3 +18,6 @@ The pass lemmas (R1, R2 for all m, b): multi-level sweeps not derived. Condition
 
 ## Next
 Derive the inner sweeps (A over `1^a` into 3s with B returns, then the 5-4-3 phases), prove R1/R2 by induction on m; then Rocq.
+
+## 2026-11-15 maxrun check
+fastsim 400 s run to 6.380e13 steps (was 1e12; no halt, B2 unread): width 115255, records 57627/57627 = 2n+1 with n=28813; closed form t(X_n) = 5 + sum_{i<n}(8i^2+50i+28): t(X_28813) = 63,804,726,796,669 <= 63,804,885,902,982 < t(X_28814) = 63,811,369,749,099. Law holds to the new horizon (x64). Not a proof.

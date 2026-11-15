@@ -12,3 +12,6 @@ Status **UNDECIDED**, evidence validated-simulation. Session 2026-11-05.
 
 ## Not established
 Left return map, any family. Next: first-arrival table of the left records (they come in pairs -2k,-2k-1), then decode the hex-sparse tails.
+
+## 2026-11-15 maxrun
+fastsim 400 s run to 3.11e17 steps (was 1e12, x3e5; 100 s: 1.97e16): no halt, width 5.577e8 = sqrt(t) (exponent 0.5), 65 left records (59 at 1.97e16): left side log-sparse, right edge a clean sqrt sweep. No law derived; horizon only.

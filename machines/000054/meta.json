@@ -19,7 +19,7 @@
  "class": "Cubic-time bouncer, closed cycle X(3n,n) -> Y(3n,n+2) -> X(3n+3,n+1), round 8n^2+50n+28 steps",
  "summary": "Every left record is a head arrival in A on a fresh blank: odd records k=2n+1 are [A:0] 1^(3n) 4 1^n 4 and even records k=2n+2 are [A:0] 1^(3n) 4 1^(n+2) (first X(0,0) at step 5). The two first-arrival rules R1, R2 are exact on a 25 x 41 grid each (naive stepper) and give a round time 8n^2+50n+28; only inputs with a = 0 mod 3 return in A (others arrive in B, leaving the family). All 1500 fastsim left records equal the closed form, as do six snapshots (n up to 700, t=9.3e8). No halt to 1e12 steps (width 28838, records 14418/14419); halt cell B2 is unread.",
  "growth_law": "t(X_n) = 5 + sum_{i<n}(8i^2+50i+28) ~ 8n^3/3; width ~ 4n ~ (6t)^(1/3)*... exponent 1/3",
- "ran_steps": 1000000000000.0,
+ "ran_steps": 63800000000000.0,
  "tags": [
   "bouncer",
   "cubic",
@@ -48,6 +48,11 @@
    "date": "2026-11-12",
    "steps": 1000000000000.0,
    "note": "bb stage horizon (to 1e12, 240 s): no halt to 1e12; width 28838; L/R records 14418/14419; B2 unread"
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 63800000000000.0,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; (was 1e12) width 115255, records 57627/57627 = 2n+1 for n=28813: t(X_28813)=63,804,726,796,669 <= 63,804,885,902,982 < t(X_28814)=63,811,369,749,099; B2 unread"
   }
  ],
  "zoo_family": "Cubic-time bouncer with closed parameter cycle",

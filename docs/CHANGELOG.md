@@ -1,5 +1,10 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-15 - maximal fastsim sweep of all undecided machines
+- New `tools/maxrun.py` (resumable, 2 workers). 100 s fastsim run of all 45 undecided machines + 400 s on 9 (#1, 8, 13, 22, 40, 49, 50, 51, 54): no halt anywhere; 9 horizons raised (#13 1.5e18 project maximum, #40 3.1e17, #51 7.8e17, #54 6.4e13, #50 3.7e13, #1/#22 ~9e13, #8 3.7e11, #49 1.0e11). Table and analysis: `docs/MAXRUN_2026-11-15.md`.
+- Laws checked at the new horizons: #54 records 57627=2n+1 and #53 4086 records match the closed forms exactly; #51, #50 growth consistent; width exponents (0.5 / 1/3 / log) unchanged, no class change.
+- Lesson: plain fastsim reaches 1e11-2e11 steps/s on cubic bouncers, 1e15 on sqrt bouncers, only 1e9 on counters; the counters are the bottleneck, not the budget.
+
 ## 2026-11-07 - holdouts #43, #44, #45
 - #43 binary counter with a 6-phase clock PROVEN non-halting (proof-draft): F(2m,2)->F(2m,44)->F(2m+1,3)->F(2m+2,2) in 12*4^m-7 / 12*4^m-5 / 48*4^m-11 steps (increment with carry j = 4j+6, idle 2); B5 is read only by an overflow at clock phase 4, and (2^a-1) mod 3 keeps the overflow at phase 0; 4,212 checks incl. 45 left records vs fastsim. p_halt 0.
 - #44 (right sqrt bouncer, right edge exactly +2 per bounce, left wall = ruler counter) and #45 (mirror: left edge exactly -2 per bounce, right wall = binary counter with exact ruler turning depth, 6 right records): both bounce-counters, undecided, validated-simulation (2.5e11 / 1.1e11 steps, no halt), difficulty 6.8, p_halt 0.012.

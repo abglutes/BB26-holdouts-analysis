@@ -19,7 +19,7 @@
  "class": "Bounce-counter: G(a,b) -> G(a+2, b+(2^a+1)/3) for odd a; even a halts at B5",
  "summary": "Left records -n (n>=2) are G(2n-3, b_n) = [A:0] 2^(2n-3) 5 2^(b_n) 1 with b_2 = 2, b_{n+1} = b_n + (2^(2n-3)+1)/3, first at step 14; t_13 = 868,771,883,755 (13 left records by 1e12, so the left edge is frozen at -13 at the horizon). The first-arrival rule is exact on a grid (a<=11 naive) and reproduces all 12 recorded left arrivals; even a halts in B reading 5 at cell a+1 with an exact formula (a<=12 checked here, 14 fitted), never met by the orbit. No halt to 2e12 steps (width 1.4e6). Rebuilt this session: the 2026-11-10 session could not push (token rejected), so its machines/00004x files never reached the repo; this record, notes and checker were re-created from that session's summary and re-verified.",
  "growth_law": "a = 2n-3 at record -n, b_n ~ 4^n/..; t_n ~ 16 t_{n-1} (4^a growth); right edge ~ sqrt(t)",
- "ran_steps": 2000000000000.0,
+ "ran_steps": 7.77e+17,
  "tags": [
   "bounce-counter",
   "sqrt",
@@ -47,6 +47,11 @@
    "date": "2026-11-12",
    "steps": 2000000000000.0,
    "note": "fastsim --records run (2e12): no halt; 13 left records, t_13 = 8.69e11; width 1.41e6"
+  },
+  {
+   "date": "2026-11-15",
+   "steps": 7.77e+17,
+   "note": "2026-11-15 maxrun (fastsim, 400 s, 2 cores): no halt; (was 2e12) width 8.815e8 (exp 0.5), 17 left records (t_n ~16 t_{n-1} predicts 17 at 7.8e17); B5 unread"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
