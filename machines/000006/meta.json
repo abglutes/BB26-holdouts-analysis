@@ -19,7 +19,7 @@
  "class": "Bouncer driven by a hierarchical (base-4-like) counter on the right edge",
  "summary": "The head sweeps back and forth; the left edge grows ~sqrt(t) (left records come in pairs, with pair-gaps rising by 48 per sweep within a phase), while the right edge grows only like sqrt(log t): right-record gaps form rows (row m has m gaps) [a_m, G_1..G_(m-2), Y_m]. The stable gaps are exactly G_j = 147*2^(2j-1) - 112*2^j + 45 (115, 773, 3853, 17069, ...; 105 of 105 stable gaps match to 1.2e11 steps); a_m ~ 2a_(m-1) - c with period-4 c in {1,11}; Y_m = G_(m-1)+Z_m with Z_(m+4)=16 Z_m+e_m, e_(m+4)=e_m+delta (empirical). Halt cell A3 never read in 1.2e11 steps.",
  "growth_law": "left edge ~ 0.6 sqrt(t); right edge ~ sqrt(2 log_4 t); right-record gaps G_j ~ 4^j",
- "ran_steps": 174000000000.0,
+ "ran_steps": 8770893000000.0,
  "tags": [
   "bouncer",
   "counter",
@@ -53,6 +53,11 @@
    "date": "2026-10-28",
    "steps": 174000000000.0,
    "note": "Run to 1.74e11 (1.5x), A3 unread. Halt symbol 3 is rare and long-lived (8 writes in 2e9 steps, lifetimes up to 4.1e8)."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 8770893000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",

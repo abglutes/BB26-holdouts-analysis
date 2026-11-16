@@ -19,7 +19,7 @@
  "class": "Frozen-left binary counter, exponential time (right edge ~ 2 log_2 t)",
  "summary": "Left edge frozen at -1; the n-th right record is at cell n and its time obeys the exact law T(n) = 29*2^(n/2) - 11n - 28 (n even), T(n) = 44*2^((n-1)/2) - 11n - 28 (n odd), n>=3 (T(n+2) = 2T(n) + 11n + 6). Fitted on 6 values; it then matched all 53 later records n=3..61 (last T = 47,244,639,557, to 6e10 steps). Record gaps alternate with x -> 2x + 11 in each parity class. Tape at records is 3 1 2^(n-2) 0. The head returns to the left end (state A) exactly 3*2^m + 1 times at the records (m=2..9 checked): a binary counter with digit pairs 13/14 and a left cell alternating 3/1. Halt cell A5 never read; A4 and B5 are used equally often (2^24 - 1 each by 1e9 steps), counting carries. FAR ladder fails.",
  "growth_law": "width ~ 2 log_2(t/29); T(n+2) = 2T(n) + linear",
- "ran_steps": 160000000000.0,
+ "ran_steps": 4.452186e+16,
  "tags": [
   "counter",
   "base-2",
@@ -55,6 +55,11 @@
    "date": "2026-10-28",
    "steps": 160000000000.0,
    "note": "Run to 1.60e11 (2.7x), A5 unread. Halt symbol 5 bounded (16.8M writes, max lifetime 96)."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 4.452186e+16,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

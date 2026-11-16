@@ -19,7 +19,7 @@
  "class": "Counter: Y(n,s)->Y(n+dn,s) with S = A*2^n+B (A in {20,36,40}); orbit period 5 in (n mod 4, s), n += 12 per period",
  "summary": "Left records are [A:0] 1^n s with s in {3,4,5}; n = 2,4,7,9,11,14,16,19,21,23,26: increments 2,3,2,2,3 (period 5, +12) and s cycling 3,3,4,5,5. The first-return map is exact on the grid (all 20 classes, n<=17); it has four halting classes, none of which is in the orbit cycle. No sub-call induction yet.",
  "growth_law": "n ~ 12k/5 at left record k, t ~ 2^n: width ~ (12/5) k ~ 2.4*log2 t; per 5 records time x 4096 asymptotically",
- "ran_steps": 47693617085.0,
+ "ran_steps": 363145500000000.0,
  "tags": [
   "counter",
   "log-width",
@@ -48,6 +48,11 @@
    "date": "2026-11-09",
    "steps": 47693617085.0,
    "note": "bb stage horizon (to 1e12, 240 s): no halt to 4.77e10; width 34; L/R records 13/20; A5 unread"
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 363145500000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

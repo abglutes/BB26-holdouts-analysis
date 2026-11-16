@@ -19,7 +19,7 @@
  "class": "Exponential-time hierarchical counter (4-state digit pairs, x16 per 4 cells)",
  "summary": "At the n-th left record the head is on a fresh blank in state A and the whole tape is 0 2^(4n-5) 4. The n-th left record is at step T(n) = (16^n - 1140n + 2304)/20 exactly (n=2..10). The left end is a prefix 1 followed by 2-cell digit pairs (d,f), d in {3,1}, f in {0,1}: each pair is a 4-state digit and the head returns to each level only 4 times per cycle, so 2 cells multiply time by 4. B reads only 0,1,2,4,5; B3 (halt) never reached.",
  "growth_law": "left edge -n at step T(n) = (16^n - 1140n + 2304)/20; width 4n-3 ~ log2(20 t)",
- "ran_steps": 54975580934.0,
+ "ran_steps": 152593900000.0,
  "tags": [
   "exponential-counter",
   "closed-form",
@@ -52,6 +52,11 @@
    "date": "2026-10-28",
    "steps": 34000000000.0,
    "note": "This session only reached 3.4e10 (counter engine shares CPU); law still verified to n=10 only. T(11) = 879,609,301,709 not tested. Halt symbol 3 is a long-lived digit (111M writes in 1e9 steps, lifetimes up to 4e8). A4 and A5 used 8 times each."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 152593900000.0,
+   "note": "2026-11-16 accel toolkit (cas6, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

@@ -7,6 +7,7 @@ Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Each machine is 
 make setup                 # build fastsim, validate, check + build catalogue (~1 min)
 python3 -m bb show 14      # compact record of one machine (~1 KB)
 make machine N=36          # triage a new list line: lookup, fastsim, meta scaffold
+make accel                 # build tools/accel (hl, cas, msim); `python3 tools/accel/accel.py probe N` races all accelerators
 python3 -m bb decide 36    # run all deciders cheapest-first; first rigorous verdict wins
 ```
 Read only `README.md` and `bb show N`. Do **not** read `fastsim.c`, `data/lists/*`, or `generated/machines.json` whole.

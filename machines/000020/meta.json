@@ -19,7 +19,7 @@
  "class": "Hierarchical (self-similar) counter: left-record configurations Q(N) map exactly to Q(N+2), exponential time, logarithmic width",
  "summary": "No halt in 1e9 steps; FAR fails (k<=6 and k<=9). The right-frontier configurations C_n = 1 (40)^(n-2) 11 0 (head in B on the blank) satisfy C_n->C_(n+1) in exactly 3*4^(n-1)-1 steps (verified n=3..14), giving T(n)=4^(n-1)+6-n; I initially missed this simpler family and worked only with the left records. The left-record configurations Q(N) satisfy an exact return map Q(N)->Q(N+2) in 3*2^(N+1)-3 steps, verified for every odd N<=31 (tools/check_return_map.py). Q(N) reduces to a block lemma 3^m 2 -> 3^(m+1) 2 in 3*2^(m+1)-5 steps (state B, m odd); parity variants (B even m: 3^(m-1) 0 2 in 3*2^m-1; A even m: 3^m 0 2 in 3*2^m-3; A odd m: 3^(m-1) 2 in 3*2^m-1) form a mutually recursive family. Some contexts (suffix sigma=12) do reach the halt, so a proof needs an exclusion/reachability argument. An experimental symbolic inductive prover (bb26/macro.py) was started but is untested and proves nothing yet.",
  "growth_law": "width ~ log_4(t) (exponent 0.063); right frontier: T(n)=4^(n-1)+6-n with tape 1 (40)^(n-2) 11 0 and C_n->C_(n+1) in 3*4^(n-1)-1 steps (n<=14); left: Q(N)->Q(N+2) in 3*2^(N+1)-3 steps",
- "ran_steps": 39000000000.0,
+ "ran_steps": 1336991000000000.0,
  "tags": [
   "counter",
   "hierarchical",
@@ -54,6 +54,11 @@
    "date": "2026-10-28",
    "steps": 39000000000.0,
    "note": "Run to 3.9e10, B5 unread. Halt symbol 5: 27.8M writes, every one lives exactly 2 steps."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1336991000000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, nested or multi-mode",

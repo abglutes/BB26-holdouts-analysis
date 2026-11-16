@@ -5,3 +5,7 @@ __pycache__/
 tools/fastsim/fastsim
 tools/symlife
 bb26_bundle.zip
+tools/accel/hl
+tools/accel/cas
+tools/accel/msim
+tools/accel/__pycache__/

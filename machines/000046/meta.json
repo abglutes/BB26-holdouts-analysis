@@ -19,7 +19,7 @@
  "class": "Sqrt-width left bouncer, frozen right side, irregular nested word",
  "summary": "Width 288096 at 1e11 steps (exponent 0.504), left records 288078, right records only 17 (frozen at cell 17). Record times satisfy t ~ 1.2 w^2 (t/w^2 = 1.238, 1.222, 1.216 ... 1.2064 at width 1.5e5), converging slowly; the decode stage finds no numeric reading of the record tapes. Not decided; no macro rules found.",
  "growth_law": "width ~ t^0.504 on the left (sqrt), right side frozen; t/w^2 ~ 1.206 at w=1.5e5, still decreasing",
- "ran_steps": 100000000000.0,
+ "ran_steps": 1954803000000.0,
  "tags": [
   "bouncer",
   "sqrt",
@@ -46,6 +46,11 @@
    "date": "2026-11-09",
    "steps": 100000000000.0,
    "note": "bb stage horizon ladder: no halt to 1e11 (width 288096, L/R records 288078/17); A2 unread"
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1954803000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",

@@ -19,7 +19,7 @@
  "class": "Two-sided sqrt: left binary ruler counter (exact gap law, 3000 records); right +12 gap progressions with 3/2-chain run lengths",
  "summary": "Left tape at record -2k is (3 00)^k-ish with 3 0^N 3 2 tails; left record gaps are exact: 4k-1 (k odd), 4k+c(v2(k)) (k even), checked for k<=3000 (t<=3e10). Right record gaps are arithmetic runs 21,33,45,... (+12) ending in break values 59,83,119,173,...; run lengths follow L'=floor(3L/2)+1 on the main chain. Halt cell A3 (written only by A1) never read to 1e12; symbol 3 lives at most 1034 cells at a time, lifetimes <=3e8.",
  "growth_law": "width ~ t^0.5 (exponent 0.52 at 1e11; 1e12: width 842,481, records L/R 65,535/776,945)",
- "ran_steps": 1000000000000.0,
+ "ran_steps": 7349281000000.0,
  "tags": [
   "counter-bouncer",
   "two-sided-sqrt",
@@ -53,6 +53,11 @@
    "date": "2026-11-07",
    "steps": 1000000000000.0,
    "note": "bb stage horizon 2026-11-07 ladder to 1e12 (240 s): no halt; width 842481, left/right records 65535/776945; A3 unread."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 7349281000000.0,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Two-sided sqrt hierarchical",

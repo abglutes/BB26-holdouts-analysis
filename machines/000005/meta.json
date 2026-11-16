@@ -19,7 +19,7 @@
  "class": "Exponential-time counter with Fibonacci-type record times (log-width tape)",
  "summary": "Both edges grow by one cell per record. At the n-th left record the head is in state A on a fresh blank at -n with tape 0·3^n·4^(n-1). Record times obey the second-order recurrence T(n+2)=T(n+1)+T(n)+(linear) and have the exact closed form T(n)=10F(n)+14F(n+1)-9n-12 (F Fibonacci), verified at all 39 records to 3e9 steps. Within a cycle the sub-configurations A> 0 3^j 4^(j+1) 2^(n-1-j) recur with n-independent gaps 11,21,35,59,97,... (g(j+2)=g(j+1)+g(j)+3). The halt cell B1 is never read.",
  "growth_law": "width ~ 2n, t ~ phi^n (dominant root 1.618): |lo| ~ log_phi t; T(n)=10F(n)+14F(n+1)-9n-12",
- "ran_steps": 143000000000.0,
+ "ran_steps": 2023213000000.0,
  "tags": [
   "counter",
   "fibonacci-recurrence",
@@ -52,6 +52,11 @@
    "date": "2026-10-28",
    "steps": 143000000000.0,
    "note": "Run to 1.43e11 (5x), B1 unread, 47 left and right records. Halt symbol 1 long-lived (lifetimes to 3e8)."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 2023213000000.0,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, linear-recurrence record times (Fibonacci/Pell/Narayana-type)",

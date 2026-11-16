@@ -19,7 +19,7 @@
  "class": "Frozen-left base-4 counter, exponential time (right edge ~ log_4 t)",
  "summary": "Left edge frozen at -1; the right edge grows one cell per record pair. Records come in pairs (U_k, U_k+3) with the exact law U_k = 10*4^k - 8k^2 - 6k - 10 (k=1..16, to 4.3e10 steps; 5 values fitted, 11 out-of-sample checks). Tape at the pair-k records is 1 4 3^k (2) 0..; the head returns to the left end in state A exactly 4^k - 1 times before the k-th pair (k=1..9): a base-4 counter whose digits cycle through {3,5,2} patterns, with a left cell alternating 1/0. Halt cell B4 never read (5e10 steps); B0 used 40 times and B1 27 times only. FAR ladder fails.",
  "growth_law": "width ~ log_4(t/10); t ~ 10*4^k; U_k = 10*4^k - 8k^2 - 6k - 10",
- "ran_steps": 93000000000.0,
+ "ran_steps": 1145179000000000.0,
  "tags": [
   "counter",
   "base-4",
@@ -56,6 +56,11 @@
    "date": "2026-10-28",
    "steps": 93000000000.0,
    "note": "Run to 9.3e10, B4 unread. Halt symbol 4 bounded: 250M writes, max lifetime 708, max 26 live."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1145179000000000.0,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

@@ -33,3 +33,6 @@ Counter-like machines remain the bottleneck: expect ~1e10 steps in 15-40 s, not 
 - Counters get a constant-factor speedup, not an asymptotic one. A Hashlife-style or rule-induction layer would be the next step (not done).
 - Flat engine limited to tape width <= 2^26 cells (falls back to block engine). Pattern period <= 64, <= 8 states, <= 16 symbols.
 - Wall-clock timeout (`-t`) is checked between chunks, so steps at timeout vary.
+
+## See also
+`tools/accel/` (HashLife, Cascade, macro sim, rule-jump; counters are 1e2-1e7x faster with hl). Report: `docs/ACCEL_REPORT.md`.

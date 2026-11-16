@@ -19,7 +19,7 @@
  "class": "Counter: X(n,y) -> X(n+4,y) (n even) / X(n+1,y) (n odd); t(-(8+j)) from X(14,3) at t=1596 with S = 40*2^(n/2)-{21,43}",
  "summary": "Left records from -8 are [A:0] 1^n 2 4 y 2 with n = 14, 18, 22, ... (n = 2 mod 4) and y alternating 3,1. The exact first-return map on all (n,y) is a table by n mod 4 and y with step counts A*2^(n/2)+B. The only halting inputs are y=5 with n even (B5 read at step 3n+5); the orbit never has y=5 because y in {1,3} on n=2 mod 4 is closed under the rule. A macro-jump induction reproduces the naive map for 3<=n<=40 from the rules for smaller n; the sub-call sequence is regular but its regularity is verified, not proved.",
  "growth_law": "n = 14+4j at left record -(8+j) (width ~ 4j), t_{j+2} = 16 t_j + O(1) so t ~ 2^(n/2): width ~ 2 log2 t",
- "ran_steps": 80930553648.0,
+ "ran_steps": 2303635000000.0,
  "tags": [
   "counter",
   "log-width",
@@ -48,6 +48,11 @@
    "date": "2026-11-09",
    "steps": 80930553648.0,
    "note": "bb stage horizon (to 1e12, 240 s): no halt to 8.09e10; width 70; L/R records 20/49; B5 unread"
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 2303635000000.0,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

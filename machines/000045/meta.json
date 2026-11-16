@@ -19,7 +19,7 @@
  "class": "Bounce-counter: left sqrt bouncer (edge -2 per bounce), right wall = binary counter with exact ruler turning depth; no closed family yet",
  "summary": "Tape = 2^m | (40)^k | wall(25/04 words, 5s, 14 4 2 end). The head bounces between the growing left edge and a wall near cell -33; the left extreme moves exactly -2 per bounce (1558 bounces, one transient -7 jump). The right turning depth sequence is exactly the ruler 2,0,1,0,3,0,1,0,2,0,1,0,4,...: a binary counter incremented once per 2 bounces with carry depth nu2(k+1)+1 (histogram 772:386:194:97:48:24:12:6:3:2:1). Left record times come in adjacent pairs with irregular gaps. Not closed.",
  "growth_law": "width ~ t^0.5 (exponent 0.499 at 1.13e11; left edge exactly -2 per bounce; right side frozen with 6 records)",
- "ran_steps": 113000000000.0,
+ "ran_steps": 2154443000000.0,
  "tags": [
   "bouncer",
   "counter-wall",
@@ -44,6 +44,13 @@
   ]
  },
  "p_halt": 0.012,
+ "horizon_log": [
+  {
+   "date": "2026-11-16",
+   "steps": 2154443000000.0,
+   "note": "2026-11-16 accel toolkit (msim, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
+  }
+ ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
  "zoo_family_code": "BC",
  "zoo_measured": "width exp 0.498 (L sqrt, R frozen/log); records L poly / R too few records; 11 transitions used, top-2 share 0.40; halt cell read: no (budget 3e+09 steps)",

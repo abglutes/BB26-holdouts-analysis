@@ -19,7 +19,7 @@
  "class": "Rotor-router counter: bulk cells cycle 1->3->4->5->1 with exit directions R,L,L,R; B is a boundary/carry state; sqrt-width right, log-width left, left record times grow by rho^2=2.148 per record",
  "summary": "No halt to 9.68e10 steps; B2 (halt cell) never read; width exponent ~0.49 (sqrt type). fastsim equals naive at 2e6/2e7/2e8. Left records n=1..39 (to 6.8e10) at 3,10,39,70,103,200,... with consecutive ratio -> rho^2=2.148 (rho=1.4656, x^3=x^2+1); NO linear recurrence of order<=13 (with constant, n, n^2, parity) fits them. Right records at cell m: pairs (m, m+1 at +1), head on a fresh blank, the frontier leaves 1 2 pattern and the tape holds no 2. Left record tape = 0 (455)^k <irregular skeleton> (45)^h [3] with (n-2)//3<=k<=n//3; skeleton run lengths (4-runs, 5-runs, alternating-region length 313,463,673,979,1431,2099,... ) form ONE sequence s(n) shifted one index per record with s(n+1)-s(n)-s(n-2) in [-16,3] (not constant). Rotor-router model: A on 1,3,4,5 cycles 1->3->4->5->1 exiting R,L,L,R; visit counts form a tent (slope 4 right, ~11/3 left). Halting reduction: only B0 writes 2, and B reads a 2 only if it enters B moving right (A0 or B4 transitions) onto a 2 at the frontier. No macro-rule system, no tape family, no proof.",
  "growth_law": "width ~ sqrt(t) (exponent 0.49); left record n at t_n with t_{n+1}/t_n -> rho^2 (1.4656^2=2.148), t_n ~ c*rho^(2n); right records pair (m,m+1) at E, E+1",
- "ran_steps": 173000000000.0,
+ "ran_steps": 11782940000000.0,
  "tags": [
   "counter",
   "rotor-router",
@@ -56,6 +56,11 @@
    "date": "2026-10-28",
    "steps": 173000000000.0,
    "note": "Run to 1.73e11. Tracked symbol 2 (the halting precursor): 18,121 writes, max live 1, max lifetime 28 (18,120 live 4-7): local."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 11782940000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",

@@ -19,7 +19,7 @@
  "class": "Log-width nested ternary counter; right-edge records at 133(23)^m 0 / 3320 / 33230 with exact times; T_{j+1}=81 T_j+240 j+177",
  "summary": "No halt to 2.2e10 steps; A5 (halt cell) never read. fastsim equals naive at 2e8. Width exponent ~0.05 (log width, width=2m+4). Right records r=2..17 are exact: tape 133(23)^m followed by 0 / 3320 / 33230, head on the right edge in B. Exact macro law (m=0..13 checked, first-arrival): A(m)=133(23)^m 0 -> B(m)=133(23)^m 3320 in 24*3^m+7; B(m)->C(m+1)=133(23)^(m+1) 33230 in 72*3^m+5; C(m+1)->A(m+4) in 324*3^m-15; composite A(m)->A(m+4) in 420*3^m-3. Orbit visits A(4j) at t=(21*81^j-12j+3)/4 (6, 423, 34440, 2790057, 225995274, 18305618091). Conditional on the rules for all m the machine never halts. Not proved: the inner counter and A5 unreachability for all m; prefixes 135/155 halt, so a prefix invariant is needed.",
  "growth_law": "width ~ 2*log_3 t (A(m): 2m+4 cells, t~(21/4)81^(m/4)); right record time at A(4j)=(21*81^j-12j+3)/4; t_{r+3}=81 t_r+240j+177",
- "ran_steps": 1480000000000.0,
+ "ran_steps": 3620514000000.0,
  "tags": [
   "counter",
   "nested",
@@ -54,6 +54,11 @@
    "date": "2026-10-28",
    "steps": 1000000000.0,
    "note": "The stored prediction was tested: at t = (21*81^6-69)/4 = 1,482,755,066,508 the real orbit is in state B on tape `1 3 3 (23)^24 0` = A(24) exactly (fastsim --at --dump), 5,682 s run, A5 unread (usage has no A5). That is the first exact check beyond the m<=13 range of the macro law (j=6 of the A(4j) chain). Halt symbol 5 is a long-lived digit (83M writes in 1e9 steps, lifetimes to 2.6e8), so the prefix invariant is still the missing piece."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 3620514000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, nested or multi-mode",

@@ -19,7 +19,7 @@
  "class": "Log-width nested counter (Pell-type): tiny tape, right records on an exact order-2 recurrence",
  "summary": "Tape stays tiny: -27..26 after 6e10 steps (width ~ 2*log_2.414(t)). At every right record the tape is exactly 1 5^a 2^b 0 with the head in state B at the right end. Right-record times satisfy T(n+2)=2T(n+1)+T(n)+d(n) with d(n+2)-d(n)=-12 (verified over records 3..26, i.e. 22 records, the last five predicted before being simulated; records 22-26 come from a 6e10-step C run). Left records interleave 21-100s of steps after right ones and follow the same root 1+sqrt2 with a sign-alternating part. The only halt cell is B1, a state-B read of a 1; the unique 1 sits at the left edge and is created and erased by sweeps, but I have no invariant showing B never meets it. Run-length acceleration gives no compression (macro steps ~ steps). FAR ladders (suffix+window, k<=6: 72, k<=9: 188 abstractions) all fail: every closure reaches B1.",
  "growth_law": "width ~ 2 log_{1+sqrt2}(t); right record times T(n+2)=2T(n+1)+T(n)+d(n), d(n+2)-d(n)=-12",
- "ran_steps": 286000000000.0,
+ "ran_steps": 330215800000.0,
  "tags": [
   "counter",
   "log-width",
@@ -50,6 +50,11 @@
    "date": "2026-10-28",
    "steps": 286000000000.0,
    "note": "Run to 2.86e11 steps (5x). Pell recurrence T(n+2)=2T(n+1)+T(n)+d(n) now holds for 24 consecutive checks (records 1..28) with d(n+2)-d(n) = -12 exactly (two more records predicted before simulation). B1 never read. The halt symbol 1 is persistent (47 writes in 1e9 steps, lifetimes doubling up to 3.3e8), so safety still needs an invariant."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 330215800000.0,
+   "note": "2026-11-16 accel toolkit (cas6, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, linear-recurrence record times (Fibonacci/Pell/Narayana-type)",

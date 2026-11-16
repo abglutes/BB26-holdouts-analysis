@@ -19,7 +19,7 @@
  "class": "Frozen-left base-3 counter, exponential time (right edge ~ 2 log_3 t)",
  "summary": "Left edge frozen at -1; the n-th right record is at cell n (cells 1..41 to 6e10 steps) and its time obeys the exact law T(n) = 9*3^(n/2) - 7n - 9 (n even), T(n) = 49*3^((n-3)/2) - 7n - 9 (n odd, n>=3): equivalently T(n+2) = 3T(n) + 14n + 4 (auto-detected recurrence). 6 values fitted, 33 out-of-sample checks (n=3..41, last T = 56,950,811,587). Tape at records is 0 0 3^(n-1) 0. The head returns to the left end exactly 3^m + 1 times before each record pair (m=0..8): a base-3 counter written as `1 1 4 d ... 1 2` with digits over {0,1,2}. Halt cell B5 never read (6e10 steps; B0..B4 heavily used). FAR ladder fails.",
  "growth_law": "width ~ 2 log_3(t/9); T(n+2) = 3T(n) + linear",
- "ran_steps": 224000000000.0,
+ "ran_steps": 50948160000000.0,
  "tags": [
   "counter",
   "base-3",
@@ -56,6 +56,11 @@
    "date": "2026-10-28",
    "steps": 224000000000.0,
    "note": "Run to 2.24e11 (4x), B5 unread. Halt symbol 5 bounded (92M writes, max lifetime 122)."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 50948160000000.0,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, single radix (frozen side)",

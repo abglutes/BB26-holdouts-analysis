@@ -19,7 +19,7 @@
  "class": "Log-width hierarchical counter: orbit sits in P(m)=[A:0] 5^m 3 4, m=1 mod 4, with P(m)->P(m+4) in 28*2^m-17 steps",
  "summary": "From t=47 the head is in A on a blank before 5^5 3 4 = P(5) and the orbit runs P(5)->P(9)->P(13)... Exact pass law (m=1..25 checked on synthetic tapes, naive m<=15): odd m: P(m)->P(m+4) in 28*2^m-17 steps; even m: P(m)->P(m+1) in 3.5*2^m-3 (never on the orbit). Arrival times t_n=(896*16^n-191)/15-17n (t_0=47, t_1=926, t_7=16,034,544,440), t_{n+1}=16t_n+255n+174. Inside a pass the left word over {1,3,4} runs through a binary-counter-like cycle; T(m+1)=2T(m)+17. fastsim --at --dense gives the exact tape P(5+4n) at t_n for n=1,3,5,6,7. B1 never read to 4.3e10 steps; usage A0=15 A2=15 B0=16 B2=1 in 2e8 steps. Not proved: the pass lemma for all m (internal counter) hence closure and the no-B1 invariant.",
  "growth_law": "width ~ log2 t: P(m) has m+3 cells; arrival t_n=(896*16^n-191)/15-17n at tape 5^(5+4n) 3 4, left edge -(n+3) approx",
- "ran_steps": 260000000000.0,
+ "ran_steps": 459089700000.0,
  "tags": [
   "counter",
   "log-width",
@@ -53,6 +53,11 @@
    "date": "2026-10-28",
    "steps": 130000000000.0,
    "note": "t_8 = 256,552,712,999 confirmed exactly: left record 11 occurs at that step and the tape is P(37) = `[A:0] 5^37 3 4` (law (896*16^n-191)/15-17n predicted it before simulation). Run to 1.3e11 separately, B1 unread; halt symbol 1 long-lived."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 459089700000.0,
+   "note": "2026-11-16 accel toolkit (cas6, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter, nested or multi-mode",

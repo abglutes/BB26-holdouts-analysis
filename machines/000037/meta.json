@@ -19,7 +19,7 @@
  "class": "Frozen-right self-similar counter: left record tapes [A:0] 1^n 2 2, F(n)->F(n+2) in T(n)=46*2^(n/2)-22 steps; exact record times t(n)=46*2^(n/2)-11n-44",
  "summary": "Orbit enters F(2)=[A:0]1^2 22 at t=26; F(n)->F(n+2) in T(n)=46*2^(n/2)-22 (n even), 62*2^((n-1)/2)-22 (n odd); left record -n at t(n)=46*2^(n/2)-11n-44 exact for n=2..50 (t to 1.5e9) vs fastsim; only 2 right records. T=a+3P(n+1)+1 with a=16*2^(n/2)-11 and a Pass lemma (odd m: c=1,4->4,3, P(m)=10*2^((m-1)/2)-4) proved by a constant-skeleton induction; phase 1 not abstracted.",
  "growth_law": "width ~ 2 log2 t (exponent 0.057 at 8.5e10); left time doubles per 2 cells; right frozen",
- "ran_steps": 85400000000.0,
+ "ran_steps": 1.019913e+17,
  "tags": [
   "counter",
   "self-similar",
@@ -54,6 +54,11 @@
    "date": "2026-11-03",
    "steps": 85400000000.0,
    "note": "bb stage horizon 280 s: no halt; width 64, left/right records 61/2; B5 unread."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1.019913e+17,
+   "note": "2026-11-16 accel toolkit (hl3, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Counter (frozen-right, self-similar)",

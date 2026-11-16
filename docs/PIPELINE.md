@@ -19,6 +19,8 @@ triage status?
       ├─ ran_steps < 1e11 and no exact law?  -> EXTEND THE HORIZON FIRST (-n 1e12 -t 200; bouncers reach 1e11-1e13 in minutes, counters ~5e8 steps/s).
       │       Lawless machines checked only to ~1e9 are the likeliest halters (#14 halted at 4.19e9). Record with `make horizon N=.. STEPS=.. NOTE=..`.  [archive: #14]
       │
+      ├─ ACCELERATE (docs/ACCEL_REPORT.md, tools/accel/ACCEL.md): `python3 tools/accel/accel.py probe N` races fastsim, HashLife (hl), Cascade (cas), macro sim (msim); counters -> hl, cubic/quadratic bouncers -> msim --auto, short-period log counters -> cas. #49/51/53/54 also have rule-jump horizons (`rulejump.py at N T`, rule-extrapolated, not simulation). Cross-check any new engine/parameters with `crosscheck.py` against fastsim.
+      │
       ├─ DECODE THE RECORD TAPES FIRST (cheapest high-yield step, #36): `python3 -m bb stage decode N [--side right] [--every 2]` (also run by `bb stage zoo`). It dumps the tape at every 2nd record,
       │     strips the constant run, reads the tail as a number (single symbols / symbol pairs, both assignments, both bit orders) and fits exact rationals: arithmetic, v'=a*v+c (=> A*a^j+C),
       │     2nd-order recurrences, power+offset. #36 prints `9*3^j - 4` immediately. No common reading = hand decode (tails and run lengths are printed). Output work/NNNNNN/decode.json.

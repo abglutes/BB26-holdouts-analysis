@@ -19,7 +19,7 @@
  "class": "Sqrt-width two-sided bouncer: periodic zones (121)^j on the right and (324)^k on the left around an irregular word",
  "summary": "Width grows like t^0.5 (fitted exponent 0.499 over 2^19..2^36 steps); at 8.1e10 steps the extremes are -176,084 and +88,200 (left about twice the right) and the tape has about 23,000 periodic blocks. Right-record tapes end (121)^j 1 4 2 2 2 1 4 1 0 after an irregular word over {1,2,3,4}; left-record tapes end ... 0 4 (324)^k 3 0 5553 after an irregular prefix over {0..5}. Early right-record steps 1,8,27,58,105,166,243,330,457,564,709,848,1057,1228,1461,1700,2019,2182,2457,2670; no gap law fitted. Halt cell A5 is never read (usage A5 = 0 to 8.1e10 steps). Analysed with fastsim; no FAR/frontier tools run.",
  "growth_law": "width ~ t^0.5 (exponent 0.499); left extent ~ 2x right extent (-176,084 / +88,200 at 8.1e10 steps)",
- "ran_steps": 172000000000.0,
+ "ran_steps": 1647274000000.0,
  "tags": [
   "bouncer",
   "sqrt-width",
@@ -50,6 +50,11 @@
    "date": "2026-10-28",
    "steps": 172000000000.0,
    "note": "Run to 1.72e11 steps (2x), A5 unread. Halt symbol 5 is non-local (286M writes in 2e9 steps, up to 6,941 live at once, lifetimes to 3e6)."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1647274000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Two-sided bouncer with periodic zones",

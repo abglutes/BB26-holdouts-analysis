@@ -19,7 +19,7 @@
  "class": "Nested self-similar bouncer: left words are tilings of 3^(2^a) 2 4^(2^(a-1)) blocks; sqrt-width, ruler-like record gaps",
  "summary": "Width 28,672 at 1e9 steps (left -12,287, right +16,385, both ~sqrt t). Tape alphabet seen: 0,2,3,4 (5 only as a transient marker). At left record 2^k the whole word is 3^(2^(k+1)) 2 4^(2^k), and later words split it recursively (e.g. 3^8 2 4^4 -> 3^2 2 4 | 3^5 2 4^4); left record gaps are 17 at even index and, at odd index, 45 plus a term growing about x4 per level of the ruler function of (index+1) with a second correction when the index is not a power of two; the right edge records at every cell with big gaps at indices 18,34,66,130,... Only one cell 5 ever exists (checked 3e6 steps): A3=5RA writes it and the next two steps (A2/A4 moving left in B, then B5=2RA) erase it, provided the cell right of an A3 head is 2 or 4. Halting would need A reading 3 with right neighbour 0,1,3 or 5. No proof. FAR ladders (k<=9, 234 abstractions) fail.",
  "growth_law": "both edges ~ sqrt(t) (width exponent 0.496); left record gaps ruler-like",
- "ran_steps": 168000000000.0,
+ "ran_steps": 4731686000000.0,
  "tags": [
   "bouncer",
   "nested",
@@ -55,6 +55,11 @@
    "date": "2026-10-28",
    "steps": 168000000000.0,
    "note": "Run to 1.68e11 (170x), A5 unread. Tracked symbol 5: 7.2M writes, every one lives exactly 2 steps, max live 1: local."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 4731686000000.0,
+   "note": "2026-11-16 accel toolkit (hl5, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Two-sided bouncer with periodic zones",

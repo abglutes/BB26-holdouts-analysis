@@ -19,7 +19,7 @@
  "class": "Bouncer plus slow logarithmic counter (hierarchical bouncer)",
  "summary": "Tape at every right record is P . (31)^a . M . (30)^b . 3434310 with P a fixed 50-cell prefix and b = k/2 - 90 exactly. The left region is a counter incremented once per cycle; each doubling of the cycle count consumes 3 pairs of (31) as fuel (2a+|M| = 130). The fuel drained to 0 at k ~ 4.6e6 (~1.6e13 real steps); afterwards the prefix P is consumed more slowly. A collapsed simulator (validated exactly) ran to ~1e16 real steps with no halt.",
  "growth_law": "k^2/steps -> 4/3 (k = right extent), i.e. steps ~ (3/4)k^2 + O(k); left edge frozen at -6",
- "ran_steps": 1.05e+16,
+ "ran_steps": 1.187473e+16,
  "tags": [
   "bouncer",
   "counter",
@@ -51,6 +51,11 @@
    "date": "2026-10-28",
    "steps": 200000000000.0,
    "note": "fastsim reaches only 2.0e11 steps (k=516k, 6 left records): same as the project's notes, no halt. Halt symbol 5 (B5) is strictly local: all 25,916 writes in 2e9 steps live exactly 2 steps, max live 1. Prefix-exhaustion event (k~1e9-1e13) still not reached; a collapsed simulator is needed and was not rebuilt this session."
+  },
+  {
+   "date": "2026-11-16",
+   "steps": 1.187473e+16,
+   "note": "2026-11-16 accel toolkit (msim, 25 s, exact, cross-checked vs fastsim): no halt; docs/ACCEL_REPORT.md"
   }
  ],
  "zoo_family": "Bounce-counter (one sqrt-moving side, one counter/log side)",
