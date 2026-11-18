@@ -17,7 +17,10 @@ def machine(x):
         for l in open(os.path.join(HERE, 'machines_undecided.txt')):
             n, m = l.split()
             if n == x: return m
-        return json.load(open(os.path.join(HERE, '..', '..', 'machines', f'{int(x):06d}', 'meta.json')))['machine']
+        for d in ('machines', 'work'):      # catalogued machines, else the work/ scaffold of `make machine N=`
+            f = os.path.join(HERE, '..', '..', d, f'{int(x):06d}', 'meta.json')
+            if os.path.exists(f): return json.load(open(f))['machine']
+        raise SystemExit('machine %s not in tools/accel/machines_undecided.txt, machines/ or work/' % x)
     return x
 def cmd(tool, m, t):
     T = {'fastsim': [FS, '-n', '1e30', '-t', str(t), '--json', m],

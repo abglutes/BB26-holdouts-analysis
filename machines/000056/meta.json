@@ -1,0 +1,69 @@
+{
+ "index": 56,
+ "machine": "1RB3RB4LB2RA---5LA_2LA2RA3RB5RB3LB3LB",
+ "halt_cells": [
+  "A4"
+ ],
+ "status": "proven-halting",
+ "evidence": "proven",
+ "zoology": "Cubic-type bouncer (width exponent 0.34) that HALTS at step 59,637,215,168,695",
+ "zoology_sub": "HALTS: state A reads 4 after 59,637,215,168,695 steps; final tape 2 4 5^117146 2; tape 6 runs at step 59,636,715,168,695: 2^1081 3 5^17522 3^96377 5^2163 2",
+ "zoology_confidence": "solid",
+ "d_abstraction": 0,
+ "d_hierarchy": 0,
+ "d_law": 0,
+ "d_arithmetic": 0,
+ "d_chaos": 0,
+ "difficulty_route": "done: the machine halts; the halt (exhibited by fastsim, msim x5 block settings and a naive C simulator on the last 5e8 steps) is a complete proof",
+ "difficulty_analogue": "#14 (halts, found by longer horizon); here the halt lies at 6e13, 600x beyond the 1e11 triage horizon",
+ "class": "Cube-root bouncer; HALTS at step 59,637,215,168,695 when A reads 4 (A4)",
+ "summary": "Resolved 2026-11-17: the machine HALTS. Triage (fastsim, 1e11 steps) saw no halt (width 13915, exponent 0.336); the macro simulator msim (probe winner, x10 over fastsim) halted at 59,637,215,168,695 steps. Confirmed by: fastsim from the blank tape in three segments (2e13+2e13+1.96e13, each restarted from its own dense dump; restart mechanism round-trip tested) -> status=halt at exactly 59,637,215,168,695, state A reads 4, final tape 2 4 5^117146 2 (width 117,149); msim with k/off = (4,2),(3,1),(5,2),(2,1),(6,3): same step and tape; an independent naive C simulator (embedded in proof/check.py) run from the blank tape agrees with fastsim at 5e9 (state, head, extents, tape hash) and from the 6-run snapshot at step 59,636,715,168,695 reaches the halt in exactly 5e8 steps with the same final tape. The symbol 4 is written only by A2=4LB. No law (quasi-polynomial) was found for the records, the halt is an observation.",
+ "growth_law": "width ~ t^0.34 (cube root, 117,149 at the halt); halts at 59,637,215,168,695",
+ "ran_steps": 59637215168695.0,
+ "tags": [
+  "halts",
+  "resolved-by-simulation",
+  "bouncer",
+  "cubic",
+  "accel",
+  "msim"
+ ],
+ "next_steps": [
+  "None needed for the decision: #56 is decided (halting).",
+  "Optional: explain why the halting context (A reads a 4 at the left end of 2 4 5^N 2) first occurs at 6e13; the tape at 6e13 is only 6 runs, so a rule family for the last rounds should exist (fit with msim --rle snapshots)."
+ ],
+ "claims": {
+  "proven": [
+   "HALTS: deterministic run from the blank tape reaches state A reading 4 (halt cell A4) after exactly 59,637,215,168,695 steps, final tape 2 4 5^117146 2. A halt exhibited by exact simulation is a complete proof. Reproduced by fastsim (3 segments), msim (5 block settings), and a naive C simulator (blank->5e9 vs fastsim; last 5e8 steps from a snapshot). See proof/proof.md and proof/check.py."
+  ],
+  "computed": [
+   "fastsim == naive at 2e7; triage 1e11 no halt (before this session's accel run)."
+  ],
+  "open": [
+   "The complete naive one-cell-per-step run (~6e13 steps) was not done; the chain is fastsim (full, segmented) + msim + naive C (first 5e9 and last 5e8 steps)."
+  ]
+ },
+ "p_halt": 1.0,
+ "horizon_log": [],
+ "zoo_family": "Cubic-time bouncer with closed parameter cycle",
+ "zoo_family_code": "CU",
+ "zoo_measured": "width exp 0.341 (L cuberoot, R cuberoot); records L poly / R poly; 11 transitions used, top-2 share 1.00; halt cell read: no (budget 3e+09 steps)",
+ "zoo_regularity": "left: no quasi-polynomial (d<=4,p<=24); right: no quasi-polynomial (d<=4,p<=24)",
+ "zoo_flags": [],
+ "zoo_proof_direction": "Closed parameter-cycle proof (done for 24, 26, 29): setup lemma, pivot/rounds automaton, parity invariant, negative tests.",
+ "zoo_reason": "curated: cube-root bouncer, no quasi-polynomial record law found, halts",
+ "zoo_sideL": "cuberoot",
+ "zoo_sideR": "cuberoot",
+ "zoo_width_exp": 0.341,
+ "zoo_qp_left": "none",
+ "zoo_qp_right": "none",
+ "zoo_records": [
+  1456,
+  2867
+ ],
+ "zoo_horizon": 3000000000,
+ "dlo": 0.6,
+ "dhi": 1.4,
+ "p_resolve": 1.0,
+ "effort": "done (halts; proof is the run itself)"
+}

@@ -166,5 +166,26 @@
    "{FASTSIM}"
   ],
   "note": "laws + grid (not a proof); ~10 s"
+ },
+ "55": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~35 s, --quick (5 s) skips the fastsim part"
+ },
+ "56": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "halt proof: ~30 s incl. naive C 5e9 steps; msim check if tools/accel/msim is built (~60 s); --full adds msim x3 and a 20-min fastsim run; --quick ~5 s"
+ },
+ "57": {
+  "args": [
+   "--fastsim",
+   "{FASTSIM}"
+  ],
+  "note": "laws + grid (not a proof); ~50 s, --quick skips the fastsim part"
  }
 }

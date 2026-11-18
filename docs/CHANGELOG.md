@@ -1,5 +1,11 @@
 # Changelog (newest first; older entries: `archive/CHANGELOG_ARCHIVE.md`)
 
+## 2026-11-17 - holdouts #55, #56, #57
+- #56 HALTS at step 59,637,215,168,695 (state A reads 4, final tape 2 4 5^117146 2): found by the macro simulator (triage 1e11 had no halt); confirmed by fastsim (3 segments restarted from its own dumps), msim with 5 block settings and a naive C simulator (blank->5e9 vs fastsim; last 5e8 steps from a 6-run snapshot). proven-halting, check.py 12 checks.
+- #55 log-width counter, tape 3^(2n-1)[2] at left records: R X(m,e)->X(m+2,e') in 2^((m+7)/2)-9(+2) steps (odd m, exact), inner pass table V(k,e) (4 residues x 6 tails) whose macro-jump skeleton grows linearly (staircase lemma missing); halting only via tail 5 + odd k. verified-law, 13 checks, no halt to 2.39e11.
+- #57 bounce-counter: right arrivals F(a,b,e)=(2550)^a 255 e (25)^b 0, rules P,Q (integer step polynomials, mod-3 invariant, halt classes found) closing to the exact quartic t_R(k); verified-law, 11 checks, no halt to 7.0e13 (HashLife).
+- `accel.py` now resolves uncatalogued machines from `work/`. Lesson: probe + 150 s accelerator run on every new bouncer BEFORE structure work (PIPELINE).
+
 ## 2026-11-15 - maximal fastsim sweep of all undecided machines
 - New `tools/maxrun.py` (resumable, 2 workers). 100 s fastsim run of all 45 undecided machines + 400 s on 9 (#1, 8, 13, 22, 40, 49, 50, 51, 54): no halt anywhere; 9 horizons raised (#13 1.5e18 project maximum, #40 3.1e17, #51 7.8e17, #54 6.4e13, #50 3.7e13, #1/#22 ~9e13, #8 3.7e11, #49 1.0e11). Table and analysis: `docs/MAXRUN_2026-11-15.md`.
 - Laws checked at the new horizons: #54 records 57627=2n+1 and #53 4086 records match the closed forms exactly; #51, #50 growth consistent; width exponents (0.5 / 1/3 / log) unchanged, no class change.

@@ -19,6 +19,8 @@ triage status?
       ├─ ran_steps < 1e11 and no exact law?  -> EXTEND THE HORIZON FIRST (-n 1e12 -t 200; bouncers reach 1e11-1e13 in minutes, counters ~5e8 steps/s).
       │       Lawless machines checked only to ~1e9 are the likeliest halters (#14 halted at 4.19e9). Record with `make horizon N=.. STEPS=.. NOTE=..`.  [archive: #14]
       │
+      ├─ NEW BOUNCER: before any structure work run `python3 tools/accel/accel.py probe N` and then a 150 s run of the probe winner (`msim --auto 6 -n 1e30 -t 150 M` / `hl --leaf 3`; works on `work/NNNNNN/meta.json` machines): #56 showed no halt to 1e11 in triage and HALTED at 5.96e13 (msim, 55 s). A halt must be confirmed with a second engine: fastsim segments restarted from its own `--at T --dense` dump via `--tape/--head/--state` (each <= 590 s) + several msim (k,off) + a naive C simulator on the last 5e8 steps from a snapshot (template machines/000056/proof/check.py).
+      │
       ├─ ACCELERATE (docs/ACCEL_REPORT.md, tools/accel/ACCEL.md): `python3 tools/accel/accel.py probe N` races fastsim, HashLife (hl), Cascade (cas), macro sim (msim); counters -> hl, cubic/quadratic bouncers -> msim --auto, short-period log counters -> cas. #49/51/53/54 also have rule-jump horizons (`rulejump.py at N T`, rule-extrapolated, not simulation). Cross-check any new engine/parameters with `crosscheck.py` against fastsim.
       │
       ├─ DECODE THE RECORD TAPES FIRST (cheapest high-yield step, #36): `python3 -m bb stage decode N [--side right] [--every 2]` (also run by `bb stage zoo`). It dumps the tape at every 2nd record,
