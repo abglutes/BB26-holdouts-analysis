@@ -1,0 +1,15 @@
+{
+ "generated": "2026-11-22 16:46:27",
+ "ledger_rows": 5116,
+ "cpu_hours": 2.02,
+ "machines": 608,
+ "flags": 0,
+ "halts": [],
+ "phases": {
+  "T0": 608,
+  "S1": 4508
+ },
+ "statuses": {
+  "timeout": 5116
+ }
+}

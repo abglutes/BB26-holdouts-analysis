@@ -1,0 +1,14 @@
+  hl3    ok=  190 nocheck=    2 MISMATCH=0
+  hl5    ok=  188 nocheck=    4 MISMATCH=0
+  hl6    ok=  188 nocheck=    4 MISMATCH=0
+  cas4   ok=  192 nocheck=    0 MISMATCH=0
+  cas12  ok=  192 nocheck=    0 MISMATCH=0
+  cas28  ok=  192 nocheck=    0 MISMATCH=0
+  casL   ok=  192 nocheck=    0 MISMATCH=0
+  casA   ok=  192 nocheck=    0 MISMATCH=0
+  ms1    ok=  172 nocheck=   20 MISMATCH=0
+  ms3    ok=  169 nocheck=   23 MISMATCH=0
+  ms6    ok=  162 nocheck=   30 MISMATCH=0
+  ms10   ok=  162 nocheck=   30 MISMATCH=0
+  ms6nc  ok=  181 nocheck=   11 MISMATCH=0
+accel: 192 machines, mismatches = 0
