@@ -1,0 +1,26 @@
+[23:38:25] phase DEEP: 608 jobs to run
+!!!! ERROR line 18 (4905) hl/hl5-big steps=None err
+!!!! ERROR line 45 (12189) hl/hl6 steps=None err
+!!!! ERROR line 46 (12600) hl/hl3-big steps=None err
+!!!! ERROR line 69 (19219) hl/hl3 steps=None err
+!!!! ERROR line 86 (23160) hl/hl5-big steps=None err
+!!!! ERROR line 101 (25899) hl/hl4 steps=None err
+!!!! ERROR line 141 (36703) hl/hl4-big steps=None err
+!!!! ERROR line 150 (39511) hl/hl6 steps=None err
+[00:11:25] DEEP: 200/608 done
+!!!! ERROR line 224 (60575) hl/hl6 steps=None err
+!!!! ERROR line 307 (83189) hl/hl3-big steps=None err
+!!!! ERROR line 325 (91443) hl/hl5 steps=None err
+!!!! ERROR line 344 (96840) hl/hl5 steps=None err
+!!!! ERROR line 349 (97509) hl/hl6 steps=None err
+[00:44:51] DEEP: 400/608 done
+!!!! ERROR line 405 (114265) hl/hl5 steps=None err
+!!!! ERROR line 448 (127983) hl/hl4-big steps=None err
+!!!! ERROR line 508 (145825) hl/hl2 steps=None err
+!!!! ERROR line 510 (147121) hl/hl5 steps=None err
+!!!! ERROR line 543 (157488) hl/hl3 steps=None err
+!!!! ERROR line 579 (170561) hl/hl2 steps=None err
+!!!! ERROR line 598 (178401) hl/hl3-big steps=None err
+[01:18:00] DEEP: 600/608 done
+!!!! ERROR line 602 (180268) hl/hl4-big steps=None err
+[01:19:18] phase DEEP: finished 608/608 this call

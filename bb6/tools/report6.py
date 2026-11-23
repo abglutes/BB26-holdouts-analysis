@@ -99,6 +99,37 @@ if done:
     h = Counter(int(lg(m['best_steps'])) for m in done); P('| log10(steps) | machines |\n|---|---|'); [P(f'| {k}-{k+1} | {h[k]} |') for k in sorted(h)]
     P('\n### Growth classes (T0 fastsim width exponent)\n'); c = Counter(m['klass'] for m in ms if m['t0_steps']); P('| class | machines |\n|---|---|'); [P(f'| {k} | {v} |') for k, v in c.most_common()]
     P('\n### Which tool reached furthest (all phases)\n'); c = Counter(m['best_tool'] for m in done); P('| tool | machines where it is the furthest |\n|---|---|'); [P(f'| {k} | {v} |') for k, v in c.most_common()]
+# ---- equal-wall comparison (S1 only: every config had the same 1 s wall limit)
+s1 = defaultdict(lambda: defaultdict(int))
+for r in rows:
+    if r['phase'] == 'S1' and r.get('steps'): s1[r['line']][r['tool']] = max(s1[r['line']][r['tool']], r['steps'])
+if s1:
+    full = [l for l in s1 if len(s1[l]) == 4]
+    P(f'\n## Equal-wall comparison of the four simulators (S1, {sweep.S1_SECS:g} s per configuration, best parameters of each tool; {len(full)} machines with all four)\n')
+    win = Counter(); rat = defaultdict(list); byclass = defaultdict(Counter); cl = {m['line']: m['klass'] for m in ms}
+    for l in full:
+        b = max(s1[l].values()); w = max(s1[l], key=s1[l].get); win[w] += 1; byclass[cl[l]][w] += 1
+        for t, s in s1[l].items(): rat[t].append(s / b)
+    P('| tool | machines won | median fraction of the winner | machines within 10x of the winner | within 1000x |\n|---|---|---|---|---|')
+    for t in ('fastsim', 'hl', 'cas', 'msim'):
+        v = sorted(rat[t]); P(f'| {t} | {win[t]} | {v[len(v)//2]:.3g} | {sum(1 for x in v if x >= 0.1)} | {sum(1 for x in v if x >= 1e-3)} |')
+    P('\nWinner by growth class:\n\n| class | fastsim | hl | cas | msim |\n|---|---|---|---|---|')
+    for k, c in sorted(byclass.items()): P(f'| {k} | {c["fastsim"]} | {c["hl"]} | {c["cas"]} | {c["msim"]} |')
+
+# ---- parameter sensitivity (which parameter value wins, per tool, over S1+S2 results)
+bestcfg = defaultdict(lambda: defaultdict(lambda: (0, '')))
+for r in rows:
+    if r['phase'] in ('S1', 'S2') and r.get('steps'):
+        f = sweep.family(r['cfg'])
+        if r['steps'] > bestcfg[r['line']][f][0]: bestcfg[r['line']][f] = (r['steps'], r['cfg'])
+sens = defaultdict(Counter)
+for l, d in bestcfg.items():
+    for f, (st, c) in d.items():
+        top = max(v[0] for v in d.values())
+        if st * 4 >= top: sens[f][c if f != 'ms' else re.sub(r'-o\d+', '', c)] += 1
+P('\n## Parameter sensitivity: which setting is the best of its tool (S1+S2), counted over machines where the tool is within 4x of the best tool\n')
+for f in ('fs', 'hl', 'cas', 'ms'):
+    P(f'**{f}**: ' + ', '.join(f'{k}: {v}' for k, v in sens[f].most_common(14)) + '\n')
 P('\n## Parameters swept (every configuration actually run)\n\n`frac` = median over machines of (steps reached by this config) / (furthest reach on that machine in any phase); `best` = machines where this config tied the furthest reach of all phases; times are the per-job wall limit.\n')
 P('| phase | tool | config | jobs | machines | wall limit s | median log10 steps | median frac of furthest | best on | errors | status counts |\n|---|---|---|---|---|---|---|---|---|---|---|')
 for c in cs:

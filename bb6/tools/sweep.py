@@ -50,7 +50,10 @@ for b in (2, 4, 8): CFG[f'fs-flat{b}'] = fs_cfg('--engine', 'flat', '--blk', str
 for pd in (2, 3, 4, 6, 8):
     for thr in (1, 2, 4, 8): CFG[f'fs-block-pd{pd}-thr{thr}'] = fs_cfg('--engine', 'block', '--pd', str(pd), '--thr', str(thr))
 for ra in (2, 20, 100): CFG[f'fs-auto-raccel{ra}'] = fs_cfg('--raccel', str(ra))
-for leaf in (2, 3, 4, 5, 6): CFG[f'hl{leaf}'] = hl_cfg(leaf)
+for leaf in (2, 3, 4, 5, 6):
+    CFG[f'hl{leaf}'] = hl_cfg(leaf)
+    CFG[f'hl{leaf}-big'] = ('hl', ['--leaf', str(leaf), '--maxnodes', '2.4e7'])
+    CFG[f'hl{leaf}-small'] = ('hl', ['--leaf', str(leaf), '--maxnodes', '4e6'])
 for k in (3, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 30): CFG[f'cas-k{k}'] = cas_k(k)
 for kl, kr in ((2, 12), (12, 2), (4, 20), (20, 4), (8, 16), (16, 8), (1, 8), (8, 1), (6, 24), (24, 6)): CFG[f'cas-{kl}x{kr}'] = cas_kk(kl, kr)
 for lv in ((3, 6, 9), (4, 8, 16), (6, 12, 24), (8, 16, 30), (3, 8, 16)):
@@ -64,26 +67,28 @@ CFG['ms-auto8'] = ms_auto(8)
 S1 = ['fs-block', 'fs-flat8', 'fs-flat4', 'fs-flat2', 'hl3', 'hl4', 'hl5', 'hl6',
       'cas-k4', 'cas-k8', 'cas-k12', 'cas-k16', 'cas-k24', 'cas-lv3-6-9-p4', 'cas-lv4-8-16-p4', 'cas-lv6-12-24-p4',
       'ms-k1-o0', 'ms-k2-o0', 'ms-k3-o1', 'ms-k4-o2', 'ms-k6-o3', 'ms-k8-o4', 'ms-k10-o5', 'ms-k12-o6']
-T0_SECS, S1_SECS, S2_SECS = 4.0, 1.0, 3.0
+T0_SECS, S1_SECS, S2_SECS = 4.0, 1.0, 2.0
 
 def family(name):
     return name.split('-')[0] if name.startswith(('fs', 'cas', 'ms')) else 'hl'
+S2_RULE = 4.0      # a tool family is refined on a machine only if its best S1 result is within S2_RULE x of the best S1 result of any tool
 def neighbours(name):
-    """parameter neighbourhood used by S2 around a winning S1 configuration (same tool family)"""
-    f = family(name); out = []
+    """S2 neighbourhood of the winning S1 configuration of one tool family (the winner itself is re-run at the S2 wall limit so S2 rows are comparable among themselves)"""
+    f = family(name); out = [name]
     if f == 'fs':
-        out = ['fs-auto'] + [n for n in CFG if n.startswith('fs-block-pd')] + ['fs-flat2', 'fs-flat4', 'fs-flat8', 'fs-auto-raccel2', 'fs-auto-raccel20', 'fs-auto-raccel100']
+        out += ['fs-auto', 'fs-block-pd2-thr1', 'fs-block-pd2-thr4', 'fs-block-pd4-thr1', 'fs-block-pd4-thr4', 'fs-block-pd8-thr1', 'fs-block-pd8-thr4', 'fs-auto-raccel2', 'fs-auto-raccel20']
     elif f == 'hl':
-        out = [f'hl{l}' for l in (2, 3, 4, 5, 6)]
+        m = re.match(r'hl(\d)', name); lf = int(m.group(1)) if m else 3
+        out += [f'hl{l}' for l in (2, 3, 4, 5, 6)] + [f'hl{lf}-big', f'hl{lf}-small']
     elif f == 'cas':
-        out = [f'cas-k{k}' for k in (6, 10, 14, 20, 28, 30)] + [n for n in CFG if n.startswith('cas-') and 'x' in n] + [n for n in CFG if n.startswith('cas-lv')]
+        out += ['cas-k10', 'cas-k20', 'cas-k28', 'cas-k30', 'cas-4x20', 'cas-20x4', 'cas-8x16', 'cas-16x8', 'cas-2x12', 'cas-12x2', 'cas-lv8-16-30-p4', 'cas-lv3-8-16-p4', 'cas-lv4-8-16-p16']
     elif f == 'ms':
-        m = re.match(r'ms-k(\d+)-o(\d+)', name); k = int(m.group(1)) if m else 4
-        for kk in sorted({max(1, k - 1), k, min(14, k + 1), min(14, k + 2)}):
-            for off in range(kk):
-                out.append(f'ms-k{kk}-o{off}')
-                if kk <= 8: out.append(f'ms-k{kk}-o{off}-nc')
-    seen = set(); return [n for n in out if not (n in seen or seen.add(n))]
+        m = re.match(r'ms-k(\d+)-o(\d+)', name); k = int(m.group(1)) if m else 4; o = int(m.group(2)) if m else 0
+        out += [f'ms-k{k}-o{x}' for x in range(k)]
+        for kk in (k - 1, k + 1):
+            if 1 <= kk <= 14: out.append(f'ms-k{kk}-o{min(kk - 1, int(round(o * kk / k)))}')
+        if k <= 8: out.append(f'ms-k{k}-o{o}-nc')
+    seen = set(); return [n for n in out if n in CFG and not (n in seen or seen.add(n))]
 
 # ------------------------------------------------------------------ ledger
 _lock = threading.Lock()
@@ -156,11 +161,11 @@ def flag_of(rec):
     return None
 
 # ------------------------------------------------------------------ job generation
-def best_by_cfg(rows):
-    """best[(line)][cfg] = max steps among T0/S1/S2 rows (non-flag)"""
+def best_by_cfg(rows, phases=('S1',)):
+    """best[(line)][cfg] = max steps among the given phases' rows (S1 = equal 1 s wall for every config)"""
     b = {}
     for r in rows:
-        if r['phase'] in ('T0', 'S1', 'S2') and r.get('steps'):
+        if r['phase'] in phases and r.get('steps'):
             d = b.setdefault(r['line'], {}); d[r['cfg']] = max(d.get(r['cfg'], 0), r['steps'])
     return b
 def jobs_T0(): return [dict(id=f'T0:{l}:fs-auto', phase='T0', line=l, cfg='fs-auto', secs=T0_SECS, extra=['--usage', '--records', '12']) for l in sorted(M)]
@@ -175,14 +180,14 @@ def jobs_S2(rows):
             f = family(c)
             if s > fam_best.get(f, (0, ''))[0]: fam_best[f] = (s, c)
         for f, (s, c) in fam_best.items():
-            if s * 30 < top: continue                    # clearly failing family on this machine: not refined
+            if s * S2_RULE < top: continue               # clearly failing family on this machine: not refined
             for n in neighbours(c):
                 jobs.append(dict(id=f'S2:{l}:{n}', phase='S2', line=l, cfg=n, secs=S2_SECS))
     return jobs
 def deep_choice(rows, line):
     best = {};
     for r in rows:
-        if r['line'] == line and r['phase'] in ('T0', 'S1', 'S2', 'DEEP') and r.get('steps') and r['tool'] != 'symlife' and r.get('cfg') in CFG:
+        if r['line'] == line and r['phase'] in ('S1', 'S2', 'DEEP') and r.get('steps') and r['tool'] != 'symlife' and r.get('cfg') in CFG:
             # compare at equal wall: only rows with status budget/timeout (no halt) and secs_req <= 4
             if r['phase'] != 'DEEP': best[r['cfg']] = max(best.get(r['cfg'], 0), r['steps'])
     if not best: return 'fs-auto'

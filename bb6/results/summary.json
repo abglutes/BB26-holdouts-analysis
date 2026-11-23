@@ -1,15 +1,19 @@
 {
- "generated": "2026-11-22 16:46:27",
- "ledger_rows": 5116,
- "cpu_hours": 2.02,
+ "generated": "2026-11-23 02:16:53",
+ "ledger_rows": 25784,
+ "cpu_hours": 15.57,
  "machines": 608,
- "flags": 0,
+ "flags": 21,
  "halts": [],
  "phases": {
   "T0": 608,
-  "S1": 4508
+  "S1": 14592,
+  "S2": 9931,
+  "DEEP": 653
  },
  "statuses": {
-  "timeout": 5116
+  "timeout": 25759,
+  "err": 21,
+  "memcap": 4
  }
 }

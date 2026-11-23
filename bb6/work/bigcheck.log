@@ -1,0 +1,18 @@
+99 T=1e+10 OK
+479 T=1e+10 OK
+22 T=1e+10 OK
+187 T=1e+10 OK
+283 T=1e+10 OK
+413 T=1e+10 OK
+516 T=1e+10 OK
+542 T=1e+10 OK
+269 T=1e+10 OK
+320 T=1e+10 OK
+msim ok 10 mismatch 0 skipped 0
+99 T=3.43e+10 OK
+479 T=1.139e+10 OK
+22 T=3.017e+10 OK
+187 T=2.974e+10 OK
+283 T=1.284e+10 OK
+413 T=2.608e+10 OK
+hl ok 6 mismatch 0 skipped 0
