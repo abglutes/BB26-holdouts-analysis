@@ -43,3 +43,10 @@ Re-running DEEP with a larger `--deep-secs` creates new job ids and continues ea
 * checkpoint/resume: 10 holdouts to 1e9 steps with forced kills every 0.03 s (hundreds of restarts) equal the uninterrupted run in all those fields.
 * hl (leaf 3/5/6), cas (k 4/12/28, multi-level, asymmetric), msim (k 1/3/6/10, with and without chain steps) vs the naive stepper: 192 machines at 3e5 steps and 21 holdouts at 3e7, 0 mismatches.
 Simulation is never a proof except a confirmed `halt` and the rigorous `nonhalt_translated_cycler` / `nonhalt_window_cycle` statuses.
+
+## Sweep 2 (2026-11-23..25): new tools
+`tools/ind.c` (macro simulator + inductive rule prover `--prove sel|aggr` + `--reblock`), `tools/hl2.c` (leaf up to 9), `tools/cas2.c` (128-bit windows, k up to ~60),
+`tools/sweep2.py` (phases N1, N2, D150; ledger `work/ledger2.jsonl`, same restart semantics), `tools/report2.py`, `tools/indcheck.py`, `tools/indlines.py`, `tools/fix2.py`, `tools/fix3.py`.
+Build: `gcc -O3 -march=native -o ind ind.c -lm; gcc -O3 -march=native -o hl2 hl2.c; gcc -O3 -march=native -o cas2 cas2.c`.
+Run: `python3 sweep2.py run --phase N1,N2,D150 --workers 2 --deep-secs 150` (rerunning resumes). Verify: `python3 validate6.py accel --new --n 2e5 --fuzz 30 --holdouts --stride 40`, `python3 indcheck.py fuzz 40 3e5 "--k 5 --off 2 --prove aggr"`.
+Results: `results2/`, report `../docs/BB6_SWEEP2_REPORT.md`.

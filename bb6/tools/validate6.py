@@ -76,6 +76,10 @@ def cmd_accel(argv):
                 ('casL', [CAS, '-t', '15', '--levels', '3,8,16', '--promote', '4', '-n', n]), ('casA', [CAS, '-t', '15', '--kl', '3', '--kr', '14', '-n', n]),
                 ('ms1', [MS, '-t', '15', '--k', '1', '--check', '-n', n]), ('ms3', [MS, '-t', '15', '--k', '3', '--off', '1', '--check', '-n', n]), ('ms6', [MS, '-t', '15', '--k', '6', '--off', '5', '--check', '-n', n]),
                 ('ms10', [MS, '-t', '15', '--k', '10', '--off', '3', '--check', '-n', n]), ('ms6nc', [MS, '-t', '15', '--k', '6', '--off', '2', '--no-chain', '--check', '-n', n])]
+    if '--new' in argv:
+        HL2 = HERE + '/hl2'; CAS2 = HERE + '/cas2'
+        variants = [('hl2-7', [HL2, '--check', '-t', '15', '-n', n, '--leaf', '7']), ('hl2-8', [HL2, '--check', '-t', '15', '-n', n, '--leaf', '8']), ('hl2-9', [HL2, '--check', '-t', '15', '-n', n, '--leaf', '9']),
+                    ('cas2-20', [CAS2, '-t', '15', '--k', '20', '-n', n]), ('cas2-40', [CAS2, '-t', '15', '--k', '40', '-n', n]), ('cas2-60', [CAS2, '-t', '15', '--k', '60', '-n', n]), ('cas2-L', [CAS2, '-t', '15', '--levels', '5,20,45', '--promote', '4', '-n', n])]
     def one(a):
         m, (name, c) = a
         try: p = subprocess.run(c + [m], capture_output=True, text=True, env=env, timeout=90); o = p.stdout

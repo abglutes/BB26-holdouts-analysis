@@ -6,3 +6,10 @@ bb6/tools/msim
 bb6/tools/symlife
 bb6/work/.lock
 __pycache__/
+bb6/tools/ind
+bb6/tools/hl2
+bb6/tools/cas2
+bb6/tools/*.new
+bb6/work/.lock2
+bb6/work/v/
+bb6/work/ledger2.jsonl
