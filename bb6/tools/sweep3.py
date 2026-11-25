@@ -33,7 +33,7 @@ def build(cfg, line, secs, ckpt=None):
     if tool == 'fastsim': return [HERE + '/fastsim', '-n', '1e38', '-t', str(secs), '--json'] + (['--ckpt', ckpt, '--save-every', '120'] if ckpt else []) + [m]
     if tool in ('hl2', 'cas2'): return [HERE + '/' + tool, '-n', '1e38', '-t', str(secs), '--json'] + a + [m]
     if tool in ('ctl', 'brd'): return [HERE + '/' + tool, '-t', str(secs)] + a + [m]
-    return [HERE + '/' + tool, '-n', '1e38', '-t', str(secs)] + a + [m]
+    return [HERE + '/' + tool, '-n', '1e300', '-t', str(secs)] + a + [m]
 def lg(r):
     if r.get('log10_steps') is not None: return float(r['log10_steps'])
     s = r.get('steps')
