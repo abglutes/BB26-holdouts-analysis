@@ -13,3 +13,4 @@ bb6/tools/*.new
 bb6/work/.lock2
 bb6/work/v/
 bb6/work/ledger2.jsonl
+bb6/work/.lock3

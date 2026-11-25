@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """indcheck.py -- exactness cross-check for ind (and other --rle tools): run tool at budget B with --rle, then fastsim to the tool's exact T, compare tape/state/head.
 usage: indcheck.py holdouts N B 'ind args' | fuzz N B 'ind args' [seed]"""
@@ -29,7 +30,7 @@ def main():
     else: ms = [rnd(r) for _ in range(N)]
     ok = bad = skip = 0; stat = {}
     for m in ms:
-        o = subprocess.run([H + '/ind'] + args + ['-n', B, '-t', '30', '--rle', m], capture_output=True, text=True).stdout
+        o = subprocess.run([H + '/' + os.environ.get('INDBIN','ind')] + args + ['-n', B, '-t', '30', '--rle', m], capture_output=True, text=True).stdout
         js = json.loads(o.splitlines()[0]); st = js['status']; stat[st] = stat.get(st, 0) + 1
         if st == 'halt' or st.startswith('nonhalt'):
             # compare final steps with fastsim for halt only
@@ -57,7 +58,7 @@ def main():
             else: fr.append([int(ch), 1])
         fr = trim(fr); fst = re.search(r'state=(\w)', q).group(1); fpos = int(re.search(r' pos=(-?\d+)', q).group(1))
         good = fr == runs and fst == s and fpos == pos
-        if not good: print('MISMATCH', m, T, js['jumps']); bad += 1
+        if not good: print('MISMATCH', m, T, js.get('jumps', js.get('bulk_passes'))); bad += 1
         else: ok += 1
     print(mode, args, 'ok', ok, 'bad', bad, 'skip', skip, stat)
 main()
