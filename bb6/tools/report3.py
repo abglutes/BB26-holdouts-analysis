@@ -14,7 +14,7 @@ for l in sorted(S.M):
         v = [r['log10'] for r in sim if r['tool'] == t]; d['best_' + t] = round(max(v), 2) if v else ''
     if sim:
         b = max(sim, key=lambda r: r['log10']); d['best_cfg'] = b['cfg']; d['best_log10'] = round(b['log10'], 2); d['best_status'] = b.get('status')
-    L = [r for r in sim if r['phase'] == 'L']
+    L = [r for r in sim if r['phase'] in ('L', 'L2')]
     if L: b = max(L, key=lambda r: r['log10']); d['L_cfg'] = b['cfg']; d['L_log10'] = round(b['log10'], 2); d['L_status'] = b.get('status'); d['L_secs'] = b.get('secs')
     d['ctl_proof'] = int(any(r['tool'] == 'ctl' and r.get('status') == 'nonhalt_ctl' for r in R)); d['brd_proof'] = int(any(r['tool'] == 'brd' and r.get('status') == 'nonhalt_brd' for r in R))
     d['ind3_proof'] = int(any(r['tool'] == 'ind3' and r.get('status') == 'nonhalt_inductive' for r in R))

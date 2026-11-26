@@ -50,3 +50,8 @@ Simulation is never a proof except a confirmed `halt` and the rigorous `nonhalt_
 Build: `gcc -O3 -march=native -o ind ind.c -lm; gcc -O3 -march=native -o hl2 hl2.c; gcc -O3 -march=native -o cas2 cas2.c`.
 Run: `python3 sweep2.py run --phase N1,N2,D150 --workers 2 --deep-secs 150` (rerunning resumes). Verify: `python3 validate6.py accel --new --n 2e5 --fuzz 30 --holdouts --stride 40`, `python3 indcheck.py fuzz 40 3e5 "--k 5 --off 2 --prove aggr"`.
 Results: `results2/`, report `../docs/BB6_SWEEP2_REPORT.md`.
+
+
+## Sweep 3 (uncapped ind3, pw, ctl, brd)
+Build: `gcc -O3 -march=native -include string.h -I. -o ind3 ind3.c /usr/lib/x86_64-linux-gnu/libgmp.so.10 -lm; gcc -O3 -march=native -o pw pw.c ...; gcc -O3 -march=native -o ctl ctl.c; gcc -O3 -march=native -o brd brd.c` (pw: see its header; ind3 needs libgmp.so.10, headers via gmpmini.h).
+Run: `python3 sweep3.py run --phase G1,G2,L --workers 2 --long-tools 1 --deep-secs 300` (restartable, ledger `work/ledger3.jsonl`); report: `python3 report3.py` -> `../docs/BB6_SWEEP3_REPORT.md`, `results3/machines3.csv`.

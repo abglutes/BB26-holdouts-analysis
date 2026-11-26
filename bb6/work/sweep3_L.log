@@ -1,1 +1,17 @@
 [21:45:12] phase L: 608 jobs
+!!!! ERROR line 87 (23376) hl2-9 err log10=None
+!!!! ERROR line 93 (25239) hl2-9 err log10=None
+!!!! ERROR line 158 (41716) hl2-9 err log10=None
+!!!! ERROR line 160 (42011) hl2-7 err log10=None
+!!!! ERROR line 166 (44531) hl2-8 err log10=None
+!!!! ERROR line 173 (45924) hl2-7 err log10=None
+!!!! ERROR line 181 (48815) hl2-8 err log10=None
+[02:15:58] L: 200/608
+!!!! ERROR line 344 (96840) hl2-7 err log10=None
+!!!! ERROR line 349 (97509) hl2-8 err log10=None
+[06:37:44] L: 400/608
+!!!! ERROR line 475 (134427) hl2-7 err log10=None
+!!!! ERROR line 508 (145825) hl2-8 err log10=None
+!!!! ERROR line 510 (147121) hl2-9 err log10=None
+[11:44:16] L: 600/608
+[11:54:54] phase L: finished 608/608
