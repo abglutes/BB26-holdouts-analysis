@@ -1,0 +1,8 @@
+{
+ "name": "V_G1_k3o0",
+ "engine": "macro",
+ "args": "--k=3 --off=0 --ms=2e10 --tms=12000",
+ "input": "ids:g1dec.ids",
+ "workers": 2,
+ "created": "Tue Dec  1 20:49:35 2026"
+}

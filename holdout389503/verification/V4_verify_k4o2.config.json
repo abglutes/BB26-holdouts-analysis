@@ -1,0 +1,8 @@
+{
+ "name": "V4_verify_k4o2",
+ "engine": "macro",
+ "args": "--k=4 --off=2 --ms=1e10 --tms=25000",
+ "input": "ids:v4.ids",
+ "workers": 2,
+ "created": "Fri Nov 27 10:19:13 2026"
+}

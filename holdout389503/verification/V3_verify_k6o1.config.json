@@ -1,0 +1,8 @@
+{
+ "name": "V3_verify_k6o1",
+ "engine": "macro",
+ "args": "--k=6 --off=1 --ms=2e9 --tms=3000",
+ "input": "ids:v3.ids",
+ "workers": 2,
+ "created": "Fri Nov 27 10:09:11 2026"
+}

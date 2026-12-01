@@ -1,0 +1,19 @@
+{
+ "name": "S5_deepA_k6",
+ "role": "targeted band",
+ "kind": "band-complete",
+ "note": "k=6 2e8 it 600 ms on 12,000 random band-A leftovers",
+ "config": {
+  "name": "S5_deepA_k6",
+  "engine": "macro",
+  "args": "--k=6 --ms=2e8 --tms=600",
+  "input": "ids:band_A2.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 08:34:39 2026"
+ },
+ "covered": 12000,
+ "halts": 241,
+ "nonhalts": 0,
+ "undecided": 11759,
+ "core_hours": 1.99
+}

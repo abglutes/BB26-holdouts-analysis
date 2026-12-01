@@ -1,0 +1,8 @@
+{
+ "name": "V5_verify_k5",
+ "engine": "macro",
+ "args": "--k=5 --off=2 --ms=5e10 --tms=110000",
+ "input": "ids:v5.ids",
+ "workers": 2,
+ "created": "Fri Nov 27 10:21:10 2026"
+}

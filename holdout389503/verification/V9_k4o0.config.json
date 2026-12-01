@@ -1,0 +1,8 @@
+{
+ "name": "V9_k4o0",
+ "engine": "macro",
+ "args": "--k=4 --off=0 --ms=1e11 --tms=150000",
+ "input": "ids:u17.ids",
+ "workers": 2,
+ "created": "Mon Nov 30 05:13:22 2026"
+}

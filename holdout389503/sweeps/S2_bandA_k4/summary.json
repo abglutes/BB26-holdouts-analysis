@@ -1,0 +1,19 @@
+{
+ "name": "S2_bandA_k4",
+ "role": "targeted band",
+ "kind": "band-complete",
+ "note": "extent 1000-1130 (band A), complete on its band",
+ "config": {
+  "name": "S2_bandA_k4",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=300",
+  "input": "ids:band_A.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 01:15:58 2026"
+ },
+ "covered": 36580,
+ "halts": 1163,
+ "nonhalts": 2,
+ "undecided": 35415,
+ "core_hours": 3.0
+}

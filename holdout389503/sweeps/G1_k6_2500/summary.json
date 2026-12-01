@@ -1,0 +1,19 @@
+{
+ "name": "G1_k6_2500",
+ "role": "FULL SWEEP (part 1)",
+ "kind": "full",
+ "note": "k=6 off=0, 2.5 s, 100,567 undecided machines with extent >= 1000",
+ "config": {
+  "name": "G1_k6_2500",
+  "engine": "macro",
+  "args": "--k=6 --off=0 --ms=2e10 --tms=2500",
+  "input": "ids:sw_G1.ids",
+  "workers": 2,
+  "created": "Mon Nov 30 09:28:05 2026"
+ },
+ "covered": 100567,
+ "halts": 1626,
+ "nonhalts": 1,
+ "undecided": 98940,
+ "core_hours": 69.17
+}

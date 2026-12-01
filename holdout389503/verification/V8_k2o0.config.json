@@ -1,0 +1,8 @@
+{
+ "name": "V8_k2o0",
+ "engine": "macro",
+ "args": "--k=2 --off=0 --ms=2e10 --tms=60000",
+ "input": "ids:unver2.ids",
+ "workers": 2,
+ "created": "Mon Nov 30 04:51:09 2026"
+}

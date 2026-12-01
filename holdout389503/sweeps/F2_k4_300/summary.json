@@ -1,0 +1,19 @@
+{
+ "name": "F2_k4_300",
+ "role": "FULL SWEEP (part 1)",
+ "kind": "full",
+ "note": "k=4, 300 ms, 351,436 machines",
+ "config": {
+  "name": "F2_k4_300",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=300",
+  "input": "ids:F2.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 12:31:30 2026"
+ },
+ "covered": 351436,
+ "halts": 668,
+ "nonhalts": 1,
+ "undecided": 350767,
+ "core_hours": 28.09
+}

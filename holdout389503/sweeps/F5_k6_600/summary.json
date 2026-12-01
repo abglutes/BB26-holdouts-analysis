@@ -1,0 +1,19 @@
+{
+ "name": "F5_k6_600",
+ "role": "FULL SWEEP",
+ "kind": "full",
+ "note": "k=6, 600 ms, whole list",
+ "config": {
+  "name": "F5_k6_600",
+  "engine": "macro",
+  "args": "--k=6 --ms=2e8 --tms=600",
+  "input": "all",
+  "workers": 2,
+  "created": "Sat Nov 28 17:36:41 2026"
+ },
+ "covered": 386620,
+ "halts": 994,
+ "nonhalts": 0,
+ "undecided": 385626,
+ "core_hours": 64.44
+}

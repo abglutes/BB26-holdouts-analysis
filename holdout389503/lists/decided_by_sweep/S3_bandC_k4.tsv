@@ -1,0 +1,5 @@
+id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	independent_verification
+4354	H	1RB4RA---4RB1LA4LA_2LB3RB4LB3LA5RB2LA	3181159996	A2	1	S3_bandC_k4	earlier sessions (V2-V5 / hash-life; see report_session2)
+237681	H	1RB2RA4LA2LB5RB0RB_1LB2LA3RB1LA2RB---	5241952476	B5	1	S3_bandC_k4	earlier sessions (V2-V5 / hash-life; see report_session2)
+315511	H	1RB5RB1LA4RB2LA2RA_2LB2RB3LA4RB2LB---	2424703916	B5	1	S3_bandC_k4	earlier sessions (V2-V5 / hash-life; see report_session2)
+318731	H	1RB3LA1LA0RB5LB---_2LA2RB4LB1RA1LA4RA	1103456315	A5	1	S3_bandC_k4	earlier sessions (V2-V5 / hash-life; see report_session2)

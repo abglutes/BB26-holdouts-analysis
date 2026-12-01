@@ -1,0 +1,8 @@
+{
+ "name": "V6_k6o3",
+ "engine": "macro",
+ "args": "--k=6 --off=3 --ms=2e9 --tms=8000",
+ "input": "ids:newdec.ids",
+ "workers": 2,
+ "created": "Mon Nov 30 04:18:25 2026"
+}

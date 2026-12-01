@@ -1,0 +1,19 @@
+{
+ "name": "G2_k6_1000",
+ "role": "FULL SWEEP (part 2)",
+ "kind": "full",
+ "note": "k=6 off=0, 1 s, the 285,059 undecided machines with extent < 1000",
+ "config": {
+  "name": "G2_k6_1000",
+  "engine": "macro",
+  "args": "--k=6 --off=0 --ms=2e10 --tms=1000",
+  "input": "ids:sw_G2.ids",
+  "workers": 2,
+  "created": "Tue Dec  1 21:10:14 2026"
+ },
+ "covered": 660,
+ "halts": 1,
+ "nonhalts": 0,
+ "undecided": 659,
+ "core_hours": 0.18
+}

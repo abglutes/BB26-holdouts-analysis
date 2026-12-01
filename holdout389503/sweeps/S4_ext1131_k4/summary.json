@@ -1,0 +1,19 @@
+{
+ "name": "S4_ext1131_k4",
+ "role": "targeted band",
+ "kind": "band-complete",
+ "note": "extent >= 1131, complete on its band",
+ "config": {
+  "name": "S4_ext1131_k4",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=180",
+  "input": "ids:band_E.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 03:00:41 2026"
+ },
+ "covered": 67119,
+ "halts": 598,
+ "nonhalts": 1,
+ "undecided": 66520,
+ "core_hours": 3.35
+}

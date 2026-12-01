@@ -1,0 +1,19 @@
+{
+ "name": "S3_bandC_k4",
+ "role": "targeted band",
+ "kind": "partial-stopped",
+ "note": "extent 120-180; stopped at 867 of 9,228 (inefficient); remainder run as S3b",
+ "config": {
+  "name": "S3_bandC_k4",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=300",
+  "input": "ids:band_C.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 02:47:14 2026"
+ },
+ "covered": 867,
+ "halts": 4,
+ "nonhalts": 0,
+ "undecided": 863,
+ "core_hours": 0.07
+}

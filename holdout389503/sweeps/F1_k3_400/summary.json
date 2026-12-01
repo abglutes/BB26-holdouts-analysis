@@ -1,0 +1,19 @@
+{
+ "name": "F1_k3_400",
+ "role": "FULL SWEEP",
+ "kind": "full",
+ "note": "k=3, 400 ms, whole list",
+ "config": {
+  "name": "F1_k3_400",
+  "engine": "macro",
+  "args": "--k=3 --ms=2e7 --tms=400",
+  "input": "all",
+  "workers": 2,
+  "created": "Sat Nov 28 02:45:15 2026"
+ },
+ "covered": 386804,
+ "halts": 184,
+ "nonhalts": 0,
+ "undecided": 386620,
+ "core_hours": 29.39
+}

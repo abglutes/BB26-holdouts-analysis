@@ -1,0 +1,19 @@
+{
+ "name": "S0_direct",
+ "role": "prefilter",
+ "kind": "full",
+ "note": "direct sim 1e6 steps; decides nothing; records tape extent per machine (feature used to prioritise)",
+ "config": {
+  "name": "S0_direct",
+  "engine": "direct",
+  "args": "--steps=1e6 --bcyc=1",
+  "input": "all",
+  "workers": 2,
+  "created": "Fri Nov 27 00:01:34 2026"
+ },
+ "covered": 389503,
+ "halts": 0,
+ "nonhalts": 0,
+ "undecided": 389503,
+ "core_hours": 0.79
+}

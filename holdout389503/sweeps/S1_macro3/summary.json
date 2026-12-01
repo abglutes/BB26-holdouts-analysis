@@ -1,0 +1,19 @@
+{
+ "name": "S1_macro3",
+ "role": "early sweep",
+ "kind": "partial-stopped",
+ "note": "k=3 random order; stopped at 5,431 machines (superseded by banded S2/S4)",
+ "config": {
+  "name": "S1_macro3",
+  "engine": "macro",
+  "args": "--k=3 --ms=2e7 --tms=400",
+  "input": "ids:/home/claude/runs/shuf_all.ids",
+  "workers": 2,
+  "created": "Fri Nov 27 00:28:42 2026"
+ },
+ "covered": 5431,
+ "halts": 19,
+ "nonhalts": 0,
+ "undecided": 5412,
+ "core_hours": 0.6
+}
