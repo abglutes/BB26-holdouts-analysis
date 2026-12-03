@@ -6,7 +6,7 @@ def load(d):
             if l.rstrip('\n').endswith('$'):
                 x=l.rstrip('\n').split('\t'); r[int(x[0])]=x
     return r
-o=load('sweeps/G1_k6_2500'); o={k:v for k,v in o.items() if v[1]!='U'}
+o=load('sweeps/'+__import__('os').environ.get('BASE','G1_k6_2500')); o={k:v for k,v in o.items() if v[1]!='U'}
 cell=lambda x:[t for t in x[4].split() if t.startswith('u=')]
 for n in sys.argv[1:]:
     v=load('sweeps/'+n); ok=bad=un=0

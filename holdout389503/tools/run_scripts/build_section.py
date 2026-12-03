@@ -29,7 +29,7 @@ CAT = [
  ('G2_k6_1000', 'FULL SWEEP (part 2)', 'full', 'k=6 off=0, 1 s, the 285,059 undecided machines with extent < 1000'),
 ]
 VER = ['V2_verify_k3o1','V3_verify_k6o1','V4_verify_k4o2','V5_verify_k5','V6_k6o3','V8_k2o0','V9_k4o0',
-       'V_G1_k6o2','V_G1_k3o0','V1_k2off0','V1_k4off0','V1_k6off0','V1_k6off4']
+       'V_G1_k6o2','V_G1_k3o0','V_G2_k6o2','V2_k6off4','V2_k6off0','V2_k4off0','V3_k6off3','V3_k6off1','V3_k5off0','V1_k2off0','V1_k4off0','V1_k6off0','V1_k6off4']
 
 def load(name):
     r = {}
@@ -99,7 +99,7 @@ for name in ['G1_k6_2500', 'F2b_k4_300', 'S3b_bandC_k4', 'G2_k6_1000']:
     for i, x in rows_by_sweep.get(name, {}).items():
         if i in allrows: continue
         inf = info(x)
-        allrows[i] = [str(i), x[1], M[i], x[2] if x[1] == 'H' else '', inf.get('u', ''), inf.get('nu', ''), name, 'see verification/']
+        allrows[i] = [str(i), x[1], M[i], x[2] if x[1] == 'H' else '', inf.get('u', ''), inf.get('nu', ''), name, 'macro k=6 off=2 (V_G1_k6o2 / V_G2_k6o2); exceptions 356111 (k=6 off=4), 25603 (k=6 off=3)' if name.startswith(('G1','G2')) else 'none (F2b/S3b)']
 AH = 'id\tstatus\tmachine\tsteps_before_undefined_cell\tundefined_cell\tnu\tdecided_by\tindependent_verification\n'
 with open(f'{OUT}/lists/decided_cumulative.tsv', 'w') as f:
     f.write(AH)

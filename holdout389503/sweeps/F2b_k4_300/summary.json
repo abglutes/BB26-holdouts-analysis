@@ -1,0 +1,19 @@
+{
+ "name": "F2b_k4_300",
+ "role": "FULL SWEEP (part 2)",
+ "kind": "full",
+ "note": "same parameters on the 35,566 undecided machines not in part 1",
+ "config": {
+  "name": "F2b_k4_300",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=300",
+  "input": "ids:sw_F2b.ids",
+  "workers": 2,
+  "created": "Thu Dec  3 14:00:06 2026"
+ },
+ "covered": 35566,
+ "halts": 0,
+ "nonhalts": 0,
+ "undecided": 35566,
+ "core_hours": 2.95
+}

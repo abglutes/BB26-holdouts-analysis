@@ -1,0 +1,19 @@
+{
+ "name": "S3b_bandC_k4",
+ "role": "completion",
+ "kind": "band-complete",
+ "note": "remainder of band C",
+ "config": {
+  "name": "S3b_bandC_k4",
+  "engine": "macro",
+  "args": "--k=4 --ms=3e7 --tms=300",
+  "input": "ids:sw_S3b.ids",
+  "workers": 2,
+  "created": "Thu Dec  3 15:29:56 2026"
+ },
+ "covered": 8307,
+ "halts": 0,
+ "nonhalts": 0,
+ "undecided": 8307,
+ "core_hours": 0.69
+}

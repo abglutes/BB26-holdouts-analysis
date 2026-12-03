@@ -11,9 +11,9 @@
   "workers": 2,
   "created": "Tue Dec  1 21:10:14 2026"
  },
- "covered": 660,
- "halts": 1,
+ "covered": 285059,
+ "halts": 435,
  "nonhalts": 0,
- "undecided": 659,
- "core_hours": 0.18
+ "undecided": 284624,
+ "core_hours": 79.18
 }

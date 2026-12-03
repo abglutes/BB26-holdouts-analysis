@@ -1,5 +1,7 @@
 # BB(2,6) holdouts
 
+> **Full-list sweep work on the 389,503 holdout list lives in [`holdout389503/`](holdout389503/README.md)**: all sweeps, decided lists, current holdout list, multi-undefined halts, tools.
+
 Analysis of Busy Beaver (2 states, 6 symbols) holdout machines. Each machine is one folder of observations and proofs; everything in `generated/` (catalogue md, html, xlsx, machines.json, and the **project site** `generated/site/`) is built from those folders by `generate/`. The site is published to GitHub Pages by CI and needs no step in a session beyond the normal deliverables.
 
 ## Start a session (cheap)

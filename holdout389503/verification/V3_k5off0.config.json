@@ -1,0 +1,8 @@
+{
+ "name": "V3_k5off0",
+ "engine": "macro",
+ "args": "--k=5 --off=0 --ms=2e10 --tms=170000",
+ "input": "ids:one.ids",
+ "workers": 2,
+ "created": "Thu Dec  3 16:16:22 2026"
+}
