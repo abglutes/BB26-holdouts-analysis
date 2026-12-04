@@ -12,6 +12,9 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | **remaining holdouts** | **383,564** (`lists/current_holdout_list.txt.gz`) |
 | halts of machines with 2+ undefined transitions | 61, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
 
+**In progress (session 4):** full-list hash-life sweep `H1_hl2_1300` over all 383,564 undecided machines
+(tests and parameter choice: `reports/report_H1_hashlife.md`; fresh-clone setup/resume: `tools/bbx/setup.sh`).
+
 ## Full-list coverage
 Every machine undecided at the time was covered by at least one long-cap macro sweep:
 - **F1** (k=3, 0.4 s) and **F5** (k=6, 0.6 s): whole list.

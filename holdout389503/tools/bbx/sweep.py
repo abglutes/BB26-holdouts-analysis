@@ -4,6 +4,7 @@
   sweep.py run --name S1 --engine macro --args "--k=3 --ms=2e5 --tms=40" [--input all|prev:S0|ids:FILE] [--workers 2]
   sweep.py summary --name S1
   sweep.py status
+  sweep.py checkpoint --name S1 --out DIR      compact resumable copy (see setup.sh)
 
 Layout (ROOT=/home/claude/runs):
   sweeps/<name>/{config.json,input.ids,p0.tsv,p1.tsv,state.json,summary.md,undecided.ids,decided.tsv}
@@ -15,13 +16,15 @@ Everything is restartable: re-running `run` with the same --name resumes (worker
 """
 import argparse, json, os, subprocess, sys, time, collections, math, signal
 
-ROOT = '/home/claude/runs'; LIST = '/home/claude/data/2x6_holdouts_389503.txt'; BBX = '/home/claude/bbx'
+# Paths can be overridden with environment variables (BBX_RUNS, BBX_LIST, BBX_DIR); see tools/bbx/README.md
+ROOT = os.environ.get('BBX_RUNS', '/home/claude/runs')
+LIST = os.environ.get('BBX_LIST', '/home/claude/data/2x6_holdouts_389503.txt')
+BBX = os.environ.get('BBX_DIR', os.path.dirname(os.path.abspath(__file__)))
 
 def load_results(d):
     res = {}
-    for p in (0, 1, 2, 3):
-        f = os.path.join(d, f'p{p}.tsv')
-        if not os.path.exists(f): continue
+    import glob
+    for f in sorted(glob.glob(os.path.join(d, 'p*.tsv'))):   # p0..pN workers, p9 = restored checkpoint
         for l in open(f):
             if not l.rstrip('\n').endswith('$'): continue
             x = l.rstrip('\n').split('\t')
@@ -109,10 +112,13 @@ def run(a):
         cfg = dict(name=a.name, engine=a.engine, args=a.args, input=a.input, workers=a.workers, created=time.ctime())
         json.dump(cfg, open(cf, 'w'), indent=1)
     cfg['workers'] = a.workers or cfg['workers']
+    # only machines without a result in ANY p*.tsv are handed to the workers (supports restored checkpoints / worker-count changes)
+    done = load_results(d); allids = read_ids(os.path.join(d, 'input.ids'))
+    open(os.path.join(d, 'todo.ids'), 'w').write('\n'.join(str(i) for i in allids if i not in done) + '\n')
     procs = []
     for p in range(cfg['workers']):
         out = os.path.join(d, f'p{p}.tsv')
-        base = ['--list=' + LIST, '--ids=' + os.path.join(d, 'input.ids'), '--out=' + out, f'--part={p}', f'--nparts={cfg["workers"]}']
+        base = ['--list=' + LIST, '--ids=' + os.path.join(d, 'todo.ids'), '--out=' + out, f'--part={p}', f'--nparts={cfg["workers"]}']
         extra = cfg['args'].split()
         if cfg['engine'] == 'ind': cmd = ['python3', '-I', os.path.join(BBX, 'ind.py')] + base + extra
         else: cmd = [os.path.join(BBX, 'bbx'), cfg['engine']] + base + extra
@@ -125,6 +131,19 @@ def run(a):
     txt = summarize(a.name)
     json.dump(dict(status='finished', ended=time.ctime()), open(os.path.join(d, 'state.json'), 'w'))
     print(txt)
+
+def checkpoint(name, out):
+    """compact copy of an in-progress sweep for the repo: config, input ids, results (info kept only for decided machines)"""
+    import gzip, shutil
+    d = os.path.join(ROOT, 'sweeps', name); os.makedirs(out, exist_ok=True); res = load_results(d)
+    shutil.copy(os.path.join(d, 'config.json'), out)
+    with open(os.path.join(d, 'input.ids'), 'rb') as fi, gzip.open(os.path.join(out, 'input.ids.gz'), 'wb') as fo: shutil.copyfileobj(fi, fo)
+    with gzip.open(os.path.join(out, 'results.tsv.gz'), 'wt') as f:
+        for i in sorted(res):
+            x = res[i]
+            if 'reason=stop' in x[4]: continue          # interrupted machines are re-run on resume
+            f.write('\t'.join([x[0], x[1], x[2], x[3], x[4] if x[1] != 'U' else ' '.join(t for t in x[4].split() if t.startswith('reason=')), '$']) + '\n')
+    print(f'checkpoint {name}: {len(res)} results -> {out}')
 
 def status():
     sd = os.path.join(ROOT, 'sweeps')
@@ -141,9 +160,10 @@ def status():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd')
     ap.add_argument('--name'); ap.add_argument('--engine'); ap.add_argument('--args', default=''); ap.add_argument('--input', default='all')
-    ap.add_argument('--workers', type=int, default=2); ap.add_argument('--skip-decided', action='store_true')
+    ap.add_argument('--workers', type=int, default=2); ap.add_argument('--out', default=''); ap.add_argument('--skip-decided', action='store_true')
     a = ap.parse_args()
     os.makedirs(ROOT, exist_ok=True)
     if a.cmd == 'run': run(a)
+    elif a.cmd == 'checkpoint': checkpoint(a.name, a.out)
     elif a.cmd == 'summary': print(summarize(a.name))
     elif a.cmd == 'status': status()
