@@ -58,6 +58,16 @@ The sweep runs at ~**9.6e8 steps/s/thread = ~1.9e9 steps/s total**, i.e. about 4
   Raising the cap to 2.3-2.4e9 would add the 2.30e9 halt seen in the pilot but costs 8-9% more for ~1 decision per 1e3-sample; it is below the sweep average, so 2.2e9 is kept.
 * Caveat: 10 events only (decision counts +-30%); the marginal rates above 2.2e9 are consistent between the pilot (1.1) and the independent halt-shape fit (1.3), which is the main evidence the knee is real.
 
+### 4c. Preperiod data for (translated) cyclers (`sweeps/D5_direct_2p2e9/cyclers_preperiod.tsv`)
+The sweep's own proof gives the cycle only at snapshot times (`t1` = a power of two, `period` = a multiple of the true period), so `tools/bbx/d2pre.cpp` post-processes every N:
+replay to `t1`; find the **minimal period** (divisors of the detected period, one-period relation with the exact head excursion); then bisect the **earliest t0 <= t1** at which that relation holds = **preperiod**
+(proof-certified: the relation at t0 is itself a non-halting proof by the same half-tape induction). Columns: id, type, period_min, shift_min, preperiod, detected_at_step, period_detected, excursion_width, verified.
+Check: 400/400 small random cases matched a brute-force Python search (minimal period, preperiod exact, preperiod-1 fails); on the 6 pilot cyclers the detected periods were 500-600x the true periods
+(e.g. true period 2054, shift -16, preperiod 1.26e9, detected at 2.1485e9 after the 2^31 snapshot). Cost ~13 s per cycler (~1.5% of the sweep); done incrementally at each checkpoint.
+
+### 4d. Running it (watchdog)
+`tools/run_scripts/watchdog_D5.sh` restarts the sweep if it dies (resume skips finished ids) and every 60 min runs `checkpoint_push_D5.sh` (refresh ledger/multi-undefined note, preperiods, compact checkpoint, git push).
+
 ## 5. Status / how to resume
 Sweep `D5_direct_2p2e9` (input: 382,516 undecided ids, `--steps=2.2e9 --lanes=5 --tape=2^28`, 2 workers). Checkpoints in `checkpoints/D5_direct_2p2e9/` (restore with `tools/bbx/setup.sh`, resume with the
 same `sweep.py run --name D5_direct_2p2e9 --engine d2 --args "--steps=2.2e9 --lanes=5 --tape=2^28" --input ids:undecided.ids --skip-decided --workers 2`; `tools/run_scripts/checkpoint_push_D5.sh` saves+pushes).
