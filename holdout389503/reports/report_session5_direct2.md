@@ -47,6 +47,17 @@ The sweep runs at ~**9.6e8 steps/s/thread = ~1.9e9 steps/s total**, i.e. about 4
 * Honest expectation: far fewer decisions than the "lots at e^8-2e9" hoped for: holdouts are those the macro/hashlife sweeps already could not decide, and the direct engine
   only adds machines that halt/cycle in 5e8-2.3e9 without macro structure (~0.1% halts, ~0.3% translated cyclers per pilot).
 
+### 4b. Threshold fit (added after the pilot; why 2.2e9 and not 1.4e9 / 3e9)
+* **Halt-time shape.** The ~7,000 halts decided by all earlier sweeps are smooth across the range (per half-octave: 5.4e8: 182, 7.6e8: 140, 1.07e9: 119, 1.5e9: 102, 2.15e9: 106, 3.0e9: 122, 4.3e9: 101),
+  so there is no structure at 2.2e9 and no reason to expect a halt cluster there. Scaling that shape to the 4 pilot halts (MLE ~1.2 residual halts per known halt, i.e. ~770 +-50% halts hidden in
+  5e8-3e9) gives a halt-only yield beyond 2.2e9 of ~14 halts per extra 1e8 steps for ~11 core-h, i.e. **~1.3 halts per core-hour**, against ~7 decisions per core-hour for the sweep as a whole.
+* **Marginal yield from the pilot (decisions per core-hour of extra cap):** 1.0->1.4e9: 4.5; 1.4->1.8e9: 2.3; 1.8->2.2e9: 6.8 (the three translated cyclers detected right after the 2^31 snapshot, period ~1e6);
+  2.2->3.0e9: 1.1. Cumulative: 1.4e9: 6.2/core-h, **2.2e9: 7.1**, 2.4e9: 7.2, 3.0e9: 5.8.
+* **Why the cluster just under 2.2e9.** Non-halt detection is aligned to the doubling snapshot schedule: a cycle already running at snapshot time 2^k is proven at about 2^k + period. Three pilot cyclers
+  entered their cycle before 2^31 = 2.147e9 and were proven at 2.1485e9 (period ~1.0e6), so the cap must sit just above 2^31 plus the largest period wanted (2.2e9 allows period <= 5e7).
+  Raising the cap to 2.3-2.4e9 would add the 2.30e9 halt seen in the pilot but costs 8-9% more for ~1 decision per 1e3-sample; it is below the sweep average, so 2.2e9 is kept.
+* Caveat: 10 events only (decision counts +-30%); the marginal rates above 2.2e9 are consistent between the pilot (1.1) and the independent halt-shape fit (1.3), which is the main evidence the knee is real.
+
 ## 5. Status / how to resume
 Sweep `D5_direct_2p2e9` (input: 382,516 undecided ids, `--steps=2.2e9 --lanes=5 --tape=2^28`, 2 workers). Checkpoints in `checkpoints/D5_direct_2p2e9/` (restore with `tools/bbx/setup.sh`, resume with the
 same `sweep.py run --name D5_direct_2p2e9 --engine d2 --args "--steps=2.2e9 --lanes=5 --tape=2^28" --input ids:undecided.ids --skip-decided --workers 2`; `tools/run_scripts/checkpoint_push_D5.sh` saves+pushes).
