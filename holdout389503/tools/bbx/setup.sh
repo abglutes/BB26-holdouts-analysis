@@ -16,6 +16,7 @@ W="${1:-/home/claude}"
 mkdir -p "$W/bbx" "$W/data" "$W/runs/sweeps"
 cp "$SEC"/tools/bbx/*.h "$SEC"/tools/bbx/*.cpp "$SEC"/tools/bbx/*.py "$W/bbx/"
 g++ -O3 -march=native -DHAVE_MACRO -DHAVE_HASH -o "$W/bbx/bbx" "$W/bbx/bbx.cpp"
+g++ -O3 -march=native -fno-tree-slp-vectorize -fno-tree-vectorize -w -o "$W/bbx/d2" "$W/bbx/d2.cpp"   # direct2 engine (K=4 codegen needs the no-vectorize flags)
 [ -s "$W/data/2x6_holdouts_389503.txt" ] || zcat "$SEC/lists/holdout_389503.txt.gz" > "$W/data/2x6_holdouts_389503.txt"
 zcat "$SEC/lists/current_holdout_ids.txt.gz" > "$W/runs/undecided.ids"
 if [ ! -s "$W/runs/ledger.tsv" ]; then

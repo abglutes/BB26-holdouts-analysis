@@ -121,6 +121,7 @@ def run(a):
         base = ['--list=' + LIST, '--ids=' + os.path.join(d, 'todo.ids'), '--out=' + out, f'--part={p}', f'--nparts={cfg["workers"]}']
         extra = cfg['args'].split()
         if cfg['engine'] == 'ind': cmd = ['python3', '-I', os.path.join(BBX, 'ind.py')] + base + extra
+        elif cfg['engine'] == 'd2': cmd = [os.path.join(BBX, 'd2')] + base + extra      # multi-lane direct simulator (session 5)
         else: cmd = [os.path.join(BBX, 'bbx'), cfg['engine']] + base + extra
         procs.append(subprocess.Popen(cmd, stderr=open(os.path.join(d, f'p{p}.log'), 'a')))
     json.dump(dict(status='running', pids=[p.pid for p in procs], started=time.ctime()), open(os.path.join(d, 'state.json'), 'w'))
