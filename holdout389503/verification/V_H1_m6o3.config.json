@@ -1,0 +1,8 @@
+{
+ "name": "V_H1_m6o3",
+ "engine": "macro",
+ "args": "--k=6 --off=3 --ms=1e11 --tms=30000",
+ "input": "ids:unconf_round3.ids",
+ "workers": 2,
+ "created": "Mon Dec  7 00:40:47 2026"
+}

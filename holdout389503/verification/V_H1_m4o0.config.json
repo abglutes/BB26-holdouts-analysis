@@ -1,0 +1,8 @@
+{
+ "name": "V_H1_m4o0",
+ "engine": "macro",
+ "args": "--k=4 --off=0 --ms=3e10 --tms=3000",
+ "input": "ids:sw_H1_decided.ids",
+ "workers": 2,
+ "created": "Sun Dec  6 23:37:55 2026"
+}

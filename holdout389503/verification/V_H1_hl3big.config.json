@@ -1,0 +1,8 @@
+{
+ "name": "V_H1_hl3big",
+ "engine": "hash",
+ "args": "--base=3 --nodes=2e7 --tms=40000",
+ "input": "ids:unconf_round1.ids",
+ "workers": 1,
+ "created": "Mon Dec  7 00:03:21 2026"
+}

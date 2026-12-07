@@ -1,0 +1,8 @@
+{
+ "name": "V_H1_hl4",
+ "engine": "hash",
+ "args": "--base=4 --nodes=8e6 --tms=8000",
+ "input": "ids:sw_H1_decided.ids",
+ "workers": 2,
+ "created": "Sun Dec  6 22:57:06 2026"
+}

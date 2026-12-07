@@ -1,0 +1,44 @@
+{
+ "name": "H1_hl2_1300",
+ "role": "FULL SWEEP (hash-life)",
+ "kind": "full",
+ "note": "hash-life base 2, 1.3 s, all 383,564 undecided machines (random order); tests in reports/report_H1_hashlife.md",
+ "config": {
+  "name": "H1_hl2_1300",
+  "engine": "hash",
+  "args": "--base=2 --nodes=8e6 --tms=1300",
+  "input": "ids:sw_H1.ids",
+  "workers": 2,
+  "created": "Fri Dec  4 01:04:52 2026"
+ },
+ "covered": 383564,
+ "halts": 1045,
+ "nonhalts": 3,
+ "undecided": 382516,
+ "core_hours": 138.61,
+ "undecided_reasons": {
+  "time": 382304,
+  "maxlev": 212
+ },
+ "verified_independently": 1031,
+ "verified_by_2_or_more": 767,
+ "unverified_ids": [
+  77896,
+  92564,
+  95546,
+  119086,
+  127042,
+  163377,
+  166895,
+  172444,
+  196201,
+  199524,
+  211731,
+  254822,
+  255762,
+  301062,
+  347086,
+  360544,
+  378308
+ ]
+}

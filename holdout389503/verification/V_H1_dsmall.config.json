@@ -1,0 +1,8 @@
+{
+ "name": "V_H1_dsmall",
+ "engine": "direct",
+ "args": "--steps=1e11 --tcyc=0 --bcyc=0 --ms=1500000",
+ "input": "ids:d_small.ids",
+ "workers": 2,
+ "created": "Mon Dec  7 00:23:06 2026"
+}

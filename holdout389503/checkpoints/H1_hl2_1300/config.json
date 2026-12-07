@@ -1,8 +1,0 @@
-{
- "name": "H1_hl2_1300",
- "engine": "hash",
- "args": "--base=2 --nodes=8e6 --tms=1300",
- "input": "ids:sw_H1.ids",
- "workers": 2,
- "created": "Fri Dec  4 01:04:52 2026"
-}
