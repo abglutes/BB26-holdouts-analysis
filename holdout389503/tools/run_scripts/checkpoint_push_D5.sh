@@ -4,7 +4,7 @@
 R="${1:-/home/claude/bb26-holdouts-analysis}"; N=D5_direct_2p2e9; RUNS=/home/claude/runs; SD=$RUNS/sweeps/$N
 cd $RUNS && python3 /home/claude/bbx/sweep.py summary --name $N > /dev/null 2>&1      # refresh decided.tsv / ledger / multi-undefined notes
 # preperiod / minimal period of every proven cycler found so far (incremental; restartable)
-nice -n 19 /home/claude/bbx/d2pre --list=/home/claude/data/2x6_holdouts_389503.txt --in=$SD/decided.tsv --out=$SD/cyclers_pre.tsv 2>&1 | tail -1
+/home/claude/bbx/d2pre --list=/home/claude/data/2x6_holdouts_389503.txt --in=$SD/decided.tsv --out=$SD/cyclers_pre.tsv 2>&1 | tail -1
 python3 /home/claude/bbx/sweep.py checkpoint --name $N --out "$R/holdout389503/checkpoints/$N"
 O="$R/holdout389503/sweeps/$N"; mkdir -p "$O"
 cp $SD/summary.md "$O/summary_partial.md"; cp $SD/decided.tsv "$O/decided.tsv"
