@@ -1,9 +1,9 @@
 # Sweep D5_direct_2p2e9
 engine `d2` args `--steps=2.2e9 --lanes=5 --tape=2^28`  input=ids:undecided.ids (382516 machines)
-status: PARTIAL (164124/382516 done)
-results: H=360 N=638 U=163126  decided=998 (0.608%)
-cpu: 365504.1 core-s (101.529 core-h);  decisions/core-hour = 9.8;  avg 2227.0 ms/machine
-non-halt proofs by type: tcyc_R=377, tcyc_L=260, cycler=1
-halt step magnitude (10^k): 8:134, 9:226
+status: PARTIAL (167331/382516 done)
+results: H=365 N=646 U=166320  decided=1011 (0.604%)
+cpu: 372820.1 core-s (103.561 core-h);  decisions/core-hour = 9.8;  avg 2228.0 ms/machine
+non-halt proofs by type: tcyc_R=380, tcyc_L=265, cycler=1
+halt step magnitude (10^k): 8:136, 9:229
 NOTE: 2 halts of machines with >=2 undefined transitions (noted in notes/multi_undefined_halts.tsv, not enumerated)
-undecided reasons: steps=163126
+undecided reasons: steps=166320
