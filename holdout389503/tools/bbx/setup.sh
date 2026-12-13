@@ -17,6 +17,8 @@ mkdir -p "$W/bbx" "$W/data" "$W/runs/sweeps"
 cp "$SEC"/tools/bbx/*.h "$SEC"/tools/bbx/*.cpp "$SEC"/tools/bbx/*.py "$W/bbx/"
 g++ -O3 -march=native -DHAVE_MACRO -DHAVE_HASH -o "$W/bbx/bbx" "$W/bbx/bbx.cpp"
 g++ -O3 -march=native -fno-tree-slp-vectorize -fno-tree-vectorize -w -o "$W/bbx/d2" "$W/bbx/d2.cpp"   # direct2 engine (K=4 codegen needs the no-vectorize flags)
+g++ -O2 -w -o "$W/bbx/d2pre" "$W/bbx/d2pre.cpp"   # preperiod / minimal-period post-processor for d2 cycler proofs
+g++ -O2 -march=native -w -o "$W/bbx/verify_N_proofs_c" "$W/bbx/verify_N_proofs_c.cpp"   # independent plain-C++ replay of d2 cycler proofs
 [ -s "$W/data/2x6_holdouts_389503.txt" ] || zcat "$SEC/lists/holdout_389503.txt.gz" > "$W/data/2x6_holdouts_389503.txt"
 zcat "$SEC/lists/current_holdout_ids.txt.gz" > "$W/runs/undecided.ids"
 if [ ! -s "$W/runs/ledger.tsv" ]; then

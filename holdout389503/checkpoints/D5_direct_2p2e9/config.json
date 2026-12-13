@@ -1,8 +1,0 @@
-{
- "name": "D5_direct_2p2e9",
- "engine": "d2",
- "args": "--steps=2.2e9 --lanes=5 --tape=2^28",
- "input": "ids:undecided.ids",
- "workers": 2,
- "created": "Mon Dec  7 21:22:59 2026"
-}

@@ -1,0 +1,25 @@
+{
+ "name": "D5_direct_2p2e9",
+ "role": "direct (no macro)",
+ "kind": "full",
+ "note": "d2 purely direct, 5-lane interleaved, cap 2.2e9 steps; 787 halts + 1,461 (translated) cyclers; every survivor simulated >= 2,200,000,512 exact steps",
+ "config": {
+  "name": "D5_direct_2p2e9",
+  "engine": "d2",
+  "args": "--steps=2.2e9 --lanes=5 --tape=2^28",
+  "input": "ids:undecided.ids",
+  "workers": 2,
+  "created": "Mon Dec  7 21:22:59 2026"
+ },
+ "covered": 382516,
+ "halts": 787,
+ "nonhalts": 1461,
+ "undecided": 380268,
+ "core_hours": 236.29,
+ "undecided_reasons": {
+  "steps": 380268
+ },
+ "verified_independently": 2248,
+ "verified_by_2_or_more": 0,
+ "unverified_ids": []
+}

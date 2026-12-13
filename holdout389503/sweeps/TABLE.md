@@ -14,3 +14,4 @@
 | `G1_k6_2500` | FULL SWEEP (part 1) | `--k=6 --off=0 --ms=2e10 --tms=2500` | 100,567 | 1,626 | 1 | 98,940 | 69.2 | k=6 off=0, 2.5 s, 100,567 undecided machines with extent >= 1000 |
 | `G2_k6_1000` | FULL SWEEP (part 2) | `--k=6 --off=0 --ms=2e10 --tms=1000` | 285,059 | 435 | 0 | 284,624 | 79.2 | k=6 off=0, 1 s, the 285,059 undecided machines with extent < 1000 |
 | `H1_hl2_1300` | FULL SWEEP (hash-life) | `--base=2 --nodes=8e6 --tms=1300` | 383,564 | 1,045 | 3 | 382,516 | 138.6 | hash-life base 2, 1.3 s, all 383,564 undecided machines (random order); tests in reports/report_H1_hashlife.md |
+| `D5_direct_2p2e9` | direct (no macro) | `--steps=2.2e9 --lanes=5 --tape=2^28` | 382,516 | 787 | 1461 | 380,268 | 236.3 | d2 purely direct, 5-lane interleaved, cap 2.2e9 steps; 787 halts + 1,461 (translated) cyclers; every survivor simulated >= 2,200,000,512 exact steps |

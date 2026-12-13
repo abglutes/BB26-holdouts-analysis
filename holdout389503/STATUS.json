@@ -1,10 +1,10 @@
 {
  "total": 389503,
- "decided": 6987,
- "halts": 6979,
- "nonhalts": 8,
- "remaining": 382516,
- "multi_undefined_halts": 75,
+ "decided": 9235,
+ "halts": 7766,
+ "nonhalts": 1469,
+ "remaining": 380268,
+ "multi_undefined_halts": 82,
  "by_sweep": {
   "F5_k6_600": 994,
   "G2_k6_1000": 435,
@@ -13,10 +13,13 @@
   "G1_k6_2500": 1627,
   "H1_hl2_1300": 1048,
   "F2_k4_300": 669,
+  "D5_direct_2p2e9": 2248,
   "F1_k3_400": 184,
   "S5_deepA_k6": 241,
   "S3_bandC_k4": 4,
   "TUNE_deep": 2,
   "S1_macro3": 19
- }
+ },
+ "uniform_floor_steps_all_remaining": 2200000512,
+ "uniform_floor_note": "every one of the 380,268 remaining holdouts has been simulated directly, exactly, for >= 2,200,000,512 steps (D5 sweep); none ended on a tape cap"
 }

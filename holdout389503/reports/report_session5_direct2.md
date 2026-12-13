@@ -1,7 +1,7 @@
 # Session 5 — optimised direct simulator `d2` and the D5 direct sweep
 
-Status: **tooling, validation and pilot complete; full sweep D5_direct_2p2e9 launched and in progress** (see "Status / how to resume").
-The final numbers (decisions, "steps all machines have been simulated past") are filled in at the end; what is known now is below.
+Status: **COMPLETE.** Sweep `D5_direct_2p2e9` covered all 382,516 machines left after H1; 2,248 decided (787 halts, 1,461 cyclers); the other 380,268 were
+simulated directly and exactly for at least **2,200,000,512 steps** each. Results are folded into `lists/`, `STATUS.json`, `sweeps/D5_direct_2p2e9/` (section 5).
 
 ## 1. The engine (`tools/bbx/direct2.h`, `d2.cpp`)
 Purely direct: no macro, no hashlife, no skipping. One transition = one step.
@@ -68,12 +68,45 @@ Check: 400/400 small random cases matched a brute-force Python search (minimal p
 ### 4d. Running it (watchdog)
 `tools/run_scripts/watchdog_D5.sh` restarts the sweep if it dies (resume skips finished ids) and every 60 min runs `checkpoint_push_D5.sh` (refresh ledger/multi-undefined note, preperiods, compact checkpoint, git push).
 
-## 5. Status / how to resume
-Sweep `D5_direct_2p2e9` (input: 382,516 undecided ids, `--steps=2.2e9 --lanes=5 --tape=2^28`, 2 workers). Checkpoints in `checkpoints/D5_direct_2p2e9/` (restore with `tools/bbx/setup.sh`, resume with the
-same `sweep.py run --name D5_direct_2p2e9 --engine d2 --args "--steps=2.2e9 --lanes=5 --tape=2^28" --input ids:undecided.ids --skip-decided --workers 2`; `tools/run_scripts/checkpoint_push_D5.sh` saves+pushes).
-A container pause killed the pilot once; the engine is restartable per machine so no results are lost.
-**Final decided counts, translated-cycler detail and the "steps all machines were simulated past" figure are pending sweep completion.**
+## 5. Final results of the D5 sweep (2026-12-08 to 2026-12-13)
+Input: the 382,516 machines undecided after H1. Config: `d2 --steps=2.2e9 --lanes=5 --tape=2^28`, 2 workers (2 vCPU), 236.3 core-hours of compute (average 2.224 s per machine, inside the 0.1-4 s budget;
+about 118 h of 2-core compute, 127 h elapsed including container restarts and idle gaps). Every machine finished normally; no machine ended on the tape cap.
 
-## 6. Steps all machines have been simulated past (what can be stated now)
-Every machine that finishes the D5 sweep undecided has been run **directly, exactly, for >= 2.2e9 steps** (unless it ended with `reason=tape`, listed separately in the final summary). So the sweep's
-floor is 2.2e9 transitions for all remaining holdouts; this will be restated from the finished results. Earlier macro/hash sweeps recorded their own (much larger) reach per machine but not as a uniform floor.
+| outcome | machines |
+|---|---|
+| halts (exact step count + undefined cell) | **787** (7 of them are halts of machines with two undefined transitions, see below) |
+| right-translating cyclers | **873** |
+| left-translating cyclers | **587** |
+| plain (non-translating) cycler | **1** |
+| decided total | **2,248** (0.588%; 9.5 decisions per core-hour) |
+| undecided, `reason=steps` (reached the cap) | **380,268** (min steps reached 2,200,000,512) |
+
+Cumulative state of the 389,503 list after this sweep: **9,235 decided** (7,766 halting, 1,469 non-halting), **380,268 remaining**.
+
+**Halts.** Steps range from 3.06e8 to 2,195,171,455 (median 1.23e9). Decades: 1e8: 289, 1e9: 498. Half-octave histogram (2^k to 2^(k+0.5)): 2^28: 3, 2^28.5: 53, 2^29: 92, 2^29.5: 173, 2^30: 215, 2^30.5: 229,
+2^31: 22 (2^31 = 2.147e9 up to the cap). 53 halts lie in [1.8e9, 2.0e9) and 62 in [2.0e9, 2.2e9): no pile-up at the cap and a smooth density, as the threshold fit in 4b assumed.
+**7 halts of machines with two undefined transitions** (ids 95337, 107745, 192623 and 4 more) are noted, not enumerated, in `lists/multi_undefined_halts_NOT_enumerated.tsv` (82 in total now).
+Largest tape extent of any halting run: 1.1e7 cells.
+**Verification of all 787 halts:** re-run with the independent old engine `bbx direct` (steps=2.3e9, tape 2^28): 787/787 identical step count and undefined cell (`verification/D5_halts_bbx_direct.results.tsv`).
+
+**Cyclers (`sweeps/D5_direct_2p2e9/cyclers_preperiod.tsv`: id, type, minimal period, minimal shift, preperiod, detected-at step, detected period, excursion width, machine).**
+* Detection snapshot (the doubling time t1 at which the proof was found): 2^27: 76, 2^28: 92, 2^29: 154, 2^30: 174, **2^31: 965** (66%). Cyclers with a preperiod above 2^30 = 1.07e9 can only be seen at the 2^31 snapshot, which is why the cap sits just above 2^31 + period.
+* Minimal period: min 2, 10th percentile 1,442, median 2,054, 90th percentile 49,980, max 25,532,256 (123 with period <= 1000, 32 above 1e6). Shift per period: |shift| = 16 for 1,028 cyclers (651 right, 377 left); the others mostly 8, 9, 10, 12, 320 etc.
+* Preperiod (steps before the cycle starts): min 6.8e7, 10th percentile 1.98e8, median 1.263e9, 90th percentile 1.2637e9, max 2.079e9. At least 40% of them (everything between the median and the 90th percentile) have a preperiod within 0.04% of 1.263e9, one dominant family.
+* d2pre certified the relation at the preperiod for all 1,461 (`verified=1`). **All 1,461 proofs were then replayed by an independent plain C++ checker** (`tools/bbx/verify_N_proofs_c.cpp`: naive interpreter, replays t1 and t2 steps,
+  checks state, head shift, tape equality beyond the excursion bound, and 3 more periods without an undefined transition): **1,461/1,461 OK** (`verification/D5_cyclers_replay_cpp.results.tsv`).
+
+**Against the pilot fit.** The pilot (2,000 machines, 0.5% decided) predicted about 1,500-1,900 decisions in about 120 h. Actual: 2,248 decisions in 118 compute-hours. Halts match the prediction (4/2000 -> about 765 expected, 787 found);
+translated cyclers were above it (6/2000 -> about 1,150 expected, 1,461 found).
+
+Totals simulated by the sweep: 8.40e14 exact steps (8.366e14 on the undecided machines, 2.41e12 on cyclers, 9.8e11 on halts).
+
+## 6. Resume / reproduce
+Checkpoints were removed on completion. To redo: `tools/bbx/setup.sh`, then `python3 tools/bbx/sweep.py run --name D5_direct_2p2e9 --engine d2 --args "--steps=2.2e9 --lanes=5 --tape=2^28" --input ids:FILE --skip-decided --workers 2`
+(ids file = `lists/current_holdout_ids.txt.gz` plus the 2,248 D5 decisions, or the pre-D5 undecided list). Fold-in script: `tools/run_scripts/build_D5.py` (adapted from `build_H1.py`); live checkpoint + watchdog: `tools/run_scripts/checkpoint_push_D5.sh`, `watchdog_D5.sh`.
+Further decisions beyond 2.2e9 cost about 1.1-1.3 decisions per core-hour (marginal rate in 4b), versus 9.5 on average here.
+
+## 7. Steps all machines have been simulated past
+**Every one of the 380,268 remaining holdouts has now been simulated directly (no macro, no hashlife, no skipping) and exactly for at least 2,200,000,512 transitions without halting and without being proved a cycler.**
+That is the uniform floor after this sweep (the cap is checked at 1024-step batch boundaries, hence the 512 overshoot). The remaining machines had their step total each recorded as `reason=steps`, and their summed direct simulation is 8.37e14 steps.
+Earlier macro/hash-life sweeps recorded their own reach per machine, often much larger in equivalent steps, but not as a uniform floor.
