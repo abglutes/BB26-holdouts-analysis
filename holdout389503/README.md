@@ -8,10 +8,13 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **9,235** (7,766 halting, 1,469 proved non-halting) = 2.37% |
-| **remaining holdouts** | **380,268** (`lists/current_holdout_list.txt.gz`) |
+| decided | **90,644** (7,766 halting, 82,878 proved non-halting) = 23.27% |
+| **remaining holdouts** | **298,859** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (session 5, sweep D5) |
 | halts of machines with 2+ undefined transitions | 82, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+
+**Session 6:** full-list learned-FAR sweep `L1_lfar` (new non-halting decider `tools/bbx/lfar.cpp`: DFA learned from the machine's own run, then verified exactly) over all 380,268 machines: **81,409 proved non-halting**; every certificate re-checked by `verify_lfar.py`.
+See `reports/report_session6_lfar.md`.
 
 **Session 5:** purely direct sweep `D5_direct_2p2e9` (new multi-lane simulator `d2`, ~9.6e8 steps/s/thread, cap 2.2e9 steps, no macro/hashlife) over all 382,516 machines left after H1 decided 2,248 more:
 787 halts (all verified by the old direct engine) and 1,461 translated/plain cyclers (all replayed by an independent C++ checker; preperiod + minimal period in `sweeps/D5_direct_2p2e9/cyclers_preperiod.tsv`).
@@ -29,6 +32,7 @@ Every machine undecided at the time was covered by at least one long-cap macro s
 - **H1** (hash-life, base 2, 1.3 s, session 4): all 383,564 undecided machines after G1/G2; 1,048 decided.
 - **D5** (direct, `d2`, 2.2e9 steps, session 5): all 382,516 machines undecided after H1; 2,248 decided; 380,268 simulated to the cap.
 - S0 is a prefilter (decides nothing; records tape extent). S1, S2, S3(+S3b), S4, S5 are targeted/early band sweeps (not full sweeps; S1 was stopped early; S3 was completed as S3b).
+- **L1** (learned FAR, session 6): all 380,268 machines undecided after D5; 81,409 decided.
 Full per-sweep table: `sweeps/TABLE.md`.
 
 ## Result by sweep (machines decided)
@@ -38,9 +42,12 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | F2 / F2b | 669 / 0 | | G2 | 435 H |
 | F5 | 994 | | earlier band sweeps S1-S5 + tuning | 2,030 |
 | H1 (hash-life) | 1,048 (1,045 H + 3 N) | D5 (direct) | 2,248 (787 H + 1,461 N) |
+| L1 (learned FAR) | 81,409 (N) | | |
+
 (Each machine is attributed to the first sweep that decided it; later sweeps re-find some of the same machines.)
 
 ## Findings
+- Session 6 (learned FAR): 21.4% of the leftover list has a regular-language non-halting proof with a DFA of 5-201 states (median 18), 133 ms/machine, 14 core-h: far the highest yield of any sweep here. These DFAs are beyond exhaustive enumeration but easy to read off the machine's own run. The 0.59% and lower yields below refer to the pre-L1 leftover list.
 - Session 5 (direct): 0.59% of the leftover list is decided by exact direct simulation to 2.2e9 steps (9.5 decisions per core-hour, 236 core-h): 787 halts at 3.1e8 to 2.195e9 steps and 1,461 translated cyclers (all but one right/left-translating; preperiods up to 2.08e9 steps). These were all out of reach of the 1.3 s hash-life and the 1-2.5 s macro sweeps.
 - Session 4 (hash-life): 0.27% of the leftover list halts within 1.3 s of hash-life, all beyond earlier macro reach; halt sizes up to 1e37 and four beyond 2^128 steps. 17 of the 1,048 are single-run (see report). Yield per core-hour is flat, further passes at similar cost will find less.
 - Yield falls sharply with tape extent: G1 (extent >= 1000, 2.5 s) decided 1.62% at 69 core-h; G2 (extent < 1000, 1 s) decided 0.15% at 79 core-h. F2b and S3b (extent-agnostic leftovers at 0.3 s) decided nothing.
@@ -54,14 +61,15 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | `sweeps/TABLE.md` | one row per sweep: parameters, coverage, results, CPU |
 | `sweeps/<name>/` | `summary.json`, `decided.tsv` (decided by that sweep: id, status, steps, undefined cell, nu, machine), `ids_covered.txt.gz` |
 | `lists/holdout_389503.txt.gz` | original list (line n = machine id n-1, 0-based) |
-| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 380,268 still-undecided machines (strings / ids) |
-| `lists/decided_cumulative.tsv` | all 9,235 decided machines, first decider, verification note |
+| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 298,859 still-undecided machines (strings / ids) |
+| `lists/decided_cumulative.tsv` | all 90,644 decided machines, first decider, verification note |
 | `lists/decided_by_sweep/<sweep>.tsv` | decided machines attributed to the first sweep that decided them |
 | `lists/multi_undefined_halts_NOT_enumerated.tsv` | halts of machines with >= 2 undefined transitions |
 | `verification/` | configs and results of independent re-runs |
 | `tools/bbx/` | accelerator suite: C++ direct, macro, hash-life engines; python inductive engine; restartable `sweep.py` (see its README) |
 | `tools/run_scripts/` | queue/poll scripts used for the sweeps, comparison scripts, `build_section.py` (regenerates `sweeps/`, `lists/`, `STATUS.json`, `verification/` from raw results) |
 | `reports/` | session reports (earlier sessions, G1 sweep, `report_H1_hashlife.md` with the hash-life tests and the H1 sweep) |
+| `tests/L1_tuning/` | tuning sample, soundness run on known halters, replay test (not counted as sweeps) |
 | `tests/H1_tuning/` | raw data and scripts of the hash-life parameter tests (not counted as sweeps) |
 
 Regenerate: `python3 tools/run_scripts/build_section.py RUNS_DIR LIST_FILE .` (needs the raw `sweeps/*/p*.tsv`, not stored here).
