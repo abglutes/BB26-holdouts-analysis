@@ -1,8 +1,0 @@
-{
- "name": "P1_sip",
- "engine": "sip",
- "args": "--tlimit 12",
- "input": "ids:P1_input.ids",
- "workers": 2,
- "created": "Mon Dec 14 23:10:49 2026"
-}

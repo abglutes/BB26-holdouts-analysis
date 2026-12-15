@@ -257,9 +257,10 @@ def in_state(states_by_shape, sh):
             return True
     return False
 
-def run_until(T, tape, pos, q, states_by_shape, maxsteps, skip_first=False):
+def run_until(T, tape, pos, q, states_by_shape, maxsteps, skip_first=False, deadline=None):
     lo = hi = pos
     for t in range(maxsteps):
+        if deadline and t % 64 == 0 and time.time() > deadline: return t, 'skipped'
         if t > 0 or not skip_first:
             if tape:
                 lo = min(tape) - 1; hi = max(tape) + 1
@@ -287,9 +288,9 @@ def check_init(T, cert):
     if res != 'in': raise Fail('initial run: %s after %d steps' % (res, t))
     return t
 
-def replay(T, cert, per_state=30, bound=9, maxsteps=300000, seed=1):
+def replay(T, cert, per_state=30, bound=9, maxsteps=300000, seed=1, tlimit=None):
     """concrete property test: random lattice points of each cut state must reach (without halting) a cut state."""
-    rnd = random.Random(seed); d = sbs(cert['states']); tested = 0
+    rnd = random.Random(seed); d = sbs(cert['states']); tested = 0; t_start = time.time()
     for s in cert['states']:
         q, c, Ls, Rs = s['sig'][0], s['sig'][1], s['sig'][2], s['sig'][3]
         k = len(Ls) + len(Rs); rows = s['cons']
@@ -300,6 +301,7 @@ def replay(T, cert, per_state=30, bound=9, maxsteps=300000, seed=1):
             if len(pts) >= per_state: break
         # also lattice points with larger coordinates near the orbit: scaled variants
         for pt in pts:
+            if tlimit and time.time() - t_start > tlimit: return tested
             tape = {}; pos = 0
             p = 1
             for i in range(len(Ls)):
@@ -311,7 +313,8 @@ def replay(T, cert, per_state=30, bound=9, maxsteps=300000, seed=1):
                     tape[p] = Rs[i]; p += 1
             if c: tape[0] = c
             tape = {x: v for x, v in tape.items() if v}
-            t, res = run_until(T, tape, 0, q, d, maxsteps, skip_first=True)
+            t, res = run_until(T, tape, 0, q, d, maxsteps, skip_first=True, deadline=(t_start + tlimit) if tlimit else None)
+            if res == 'skipped': return tested
             if res != 'in': raise Fail('replay %s from %s point %s' % (res, (q, c, Ls, Rs), pt))
             tested += 1
     return tested

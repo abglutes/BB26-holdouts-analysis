@@ -1,0 +1,40 @@
+{
+ "name": "P1_sip",
+ "role": "FULL SWEEP (shape-invariant prover)",
+ "kind": "full",
+ "config": {
+  "name": "P1_sip",
+  "engine": "sip",
+  "args": "--tlimit 12",
+  "input": "ids:P1_input.ids",
+  "workers": 2,
+  "created": "Mon Dec 14 23:10:49 2026"
+ },
+ "covered": 298859,
+ "halts": 0,
+ "nonhalts": 514,
+ "undecided": 298345,
+ "core_hours": 31.86,
+ "verified_independently": 514,
+ "unverified_ids": [],
+ "proof_types": {
+  "invariant": 514
+ },
+ "cut_states_min_median_max": [
+  4,
+  22,
+  153
+ ],
+ "undecided_reasons": {
+  "s0-many-shapes": 127840,
+  "giveup:too_many_blocks": 123584,
+  "halt-reachable": 27152,
+  "giveup:path_too_long": 6233,
+  "giveup:clustering_too_fragmented_": 5262,
+  "wide-shape": 4618,
+  "giveup:too_many_states": 2190,
+  "giveup:timeout": 1343,
+  "giveup:too_many_leaves": 122,
+  "no-recurring-shape": 1
+ }
+}

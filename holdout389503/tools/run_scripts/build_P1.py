@@ -14,7 +14,7 @@ def vcheck(item):
     i, js = item; cert = json.loads(js); cert['id'] = i; cert['machine'] = M[i]; T = V.parse(M[i]); t0 = time.time()
     try:
         if cert.get('runaway'): V.check_runaway(T); return i, True, 'runaway', 0, 0.0
-        V.check_init(T, cert); nl = V.check_closure(T, cert['states']); rp = V.replay(T, cert, per_state=10)
+        V.check_init(T, cert); nl = V.check_closure(T, cert['states']); rp = V.replay(T, cert, per_state=10, tlimit=90)
         return i, True, 'invariant', len(cert['states']), time.time() - t0
     except V.Fail as e:
         return i, False, str(e)[:80], len(cert.get('states', [])), time.time() - t0

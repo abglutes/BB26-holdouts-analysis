@@ -12,3 +12,6 @@ Status **proven-nonhalting (proof-draft)**, evidence proof-draft. Session 2026-1
 
 ## Not established
 Skeleton checks for entry/exit/R10/P1; formalisation (Rocq/Lean); independent review; FAR ladder not run. See proof.md section 5.
+
+## Update (session 7)
+Decided non-halting in the 389503 holdout list by sweep P1_sip (id 61958): shape-invariant certificate with 115 cut states, exact-checked by `holdout389503/tools/bbx/verify_sip.py` (see `holdout389503/reports/report_session7_sip.md`). Not a formal proof (no Rocq/Lean).

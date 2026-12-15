@@ -1,9 +1,9 @@
 {
  "total": 389503,
- "decided": 90644,
+ "decided": 91158,
  "halts": 7766,
- "nonhalts": 82878,
- "remaining": 298859,
+ "nonhalts": 83392,
+ "remaining": 298345,
  "multi_undefined_halts": 82,
  "by_sweep": {
   "L1_lfar": 81409,
@@ -16,6 +16,7 @@
   "F2_k4_300": 669,
   "D5_direct_2p2e9": 2248,
   "F1_k3_400": 184,
+  "P1_sip": 514,
   "S5_deepA_k6": 241,
   "S3_bandC_k4": 4,
   "TUNE_deep": 2,
