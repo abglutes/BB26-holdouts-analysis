@@ -122,6 +122,7 @@ def run(a):
         extra = cfg['args'].split()
         if cfg['engine'] == 'ind': cmd = ['python3', '-I', os.path.join(BBX, 'ind.py')] + base + extra
         elif cfg['engine'] == 'd2': cmd = [os.path.join(BBX, 'd2')] + base + extra      # multi-lane direct simulator (session 5)
+        elif cfg['engine'] == 'sip': cmd = ['python3', '-I', os.path.join(BBX, 'sip.py')] + base + extra    # shape-invariant prover (session 7)
         elif cfg['engine'] == 'lfar': cmd = [os.path.join(BBX, 'lfar')] + base + extra  # learned-FAR non-halting decider (session 6)
         else: cmd = [os.path.join(BBX, 'bbx'), cfg['engine']] + base + extra
         procs.append(subprocess.Popen(cmd, stderr=open(os.path.join(d, f'p{p}.log'), 'a')))
