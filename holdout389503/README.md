@@ -8,10 +8,12 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **91,158** (7,766 halting, 83,392 proved non-halting) = 23.40% |
-| **remaining holdouts** | **298,345** (`lists/current_holdout_list.txt.gz`) |
+| decided | **102,541** (7,787 halting, 94,754 proved non-halting) = 26.33% |
+| **remaining holdouts** | **286,962** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (session 5, sweep D5) |
 | halts of machines with 2+ undefined transitions | 82, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+
+**Session 8:** full-list sweep `R1_rulep` (new C++ recursive inductive rule prover `tools/bbx/rulep.cpp`, a generalisation of the user-supplied `tools/attached/inductive_all.py`; checker `verify_rulep.py`) over the 298,345 machines left after P1: **11,383 decided (11,362 non-halting, 21 halting up to 4.4e37 steps)** in 2.5 h on 2 cores. See `reports/report_session8_rulep.md`, which also lists avenues for future sweeps.
 
 **Session 7:** full-list shape-invariant-prover sweep `P1_sip` (new decider `tools/bbx/sip.py`, exact checker `verify_sip.py`) over the 298,859 machines left after L1: **514 proved non-halting**, including earlier-work machine #38 (id 61958, cubic bouncer). See `reports/report_session7_sip.md`.
 
@@ -36,6 +38,7 @@ Every machine undecided at the time was covered by at least one long-cap macro s
 - **P1** (shape-invariant prover, session 7): all 298,859 machines undecided after L1; 514 decided.
 - S0 is a prefilter (decides nothing; records tape extent). S1, S2, S3(+S3b), S4, S5 are targeted/early band sweeps (not full sweeps; S1 was stopped early; S3 was completed as S3b).
 - **L1** (learned FAR, session 6): all 380,268 machines undecided after D5; 81,409 decided.
+- **R1** (recursive rule prover, session 8): all 298,345 machines undecided after P1; 11,383 decided.
 Full per-sweep table: `sweeps/TABLE.md`.
 
 ## Result by sweep (machines decided)
@@ -46,6 +49,7 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | F5 | 994 | | earlier band sweeps S1-S5 + tuning | 2,030 |
 | H1 (hash-life) | 1,048 (1,045 H + 3 N) | D5 (direct) | 2,248 (787 H + 1,461 N) |
 | L1 (learned FAR) | 81,409 (N) | P1 (SIP) | 514 (N) |
+| R1 (rule prover) | 11,383 (21 H + 11,362 N) | | |
 
 (Each machine is attributed to the first sweep that decided it; later sweeps re-find some of the same machines.)
 
@@ -64,14 +68,16 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | `sweeps/TABLE.md` | one row per sweep: parameters, coverage, results, CPU |
 | `sweeps/<name>/` | `summary.json`, `decided.tsv` (decided by that sweep: id, status, steps, undefined cell, nu, machine), `ids_covered.txt.gz` |
 | `lists/holdout_389503.txt.gz` | original list (line n = machine id n-1, 0-based) |
-| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 298,345 still-undecided machines (strings / ids) |
-| `lists/decided_cumulative.tsv` | all 91,158 decided machines, first decider, verification note |
+| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 286,962 still-undecided machines (strings / ids) |
+| `lists/decided_cumulative.tsv` | all 102,541 decided machines, first decider, verification note |
 | `lists/decided_by_sweep/<sweep>.tsv` | decided machines attributed to the first sweep that decided them |
 | `lists/multi_undefined_halts_NOT_enumerated.tsv` | halts of machines with >= 2 undefined transitions |
 | `verification/` | configs and results of independent re-runs |
 | `tools/bbx/` | accelerator suite: C++ direct, macro, hash-life engines; python inductive engine; restartable `sweep.py` (see its README) |
 | `tools/run_scripts/` | queue/poll scripts used for the sweeps, comparison scripts, `build_section.py` (regenerates `sweeps/`, `lists/`, `STATUS.json`, `verification/` from raw results) |
 | `reports/` | session reports (earlier sessions, G1 sweep, `report_H1_hashlife.md` with the hash-life tests and the H1 sweep) |
+| `tools/attached/` | user-supplied inductive deciders, a SymPy stand-in to run them, and notes on what to reuse |
+| `tests/R1_tuning/` | rulep pilots, soundness, step-count and mutation tests (not counted as sweeps) |
 | `tests/P1_tuning/` | SIP tuning, soundness runs on known halters and random machines (not counted as sweeps) |
 | `tests/L1_tuning/` | tuning sample, soundness run on known halters, replay test (not counted as sweeps) |
 | `tests/H1_tuning/` | raw data and scripts of the hash-life parameter tests (not counted as sweeps) |

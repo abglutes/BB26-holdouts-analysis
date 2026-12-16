@@ -1,0 +1,33 @@
+{
+ "name": "R1_rulep",
+ "role": "FULL SWEEP (recursive inductive rule prover)",
+ "kind": "full",
+ "setting": "--front=1 --ks=4,2,12,6,8,3 --ops=20000 --work=150000 --blocks=60",
+ "covered": 298345,
+ "halts": 21,
+ "nonhalts": 11362,
+ "undecided": 286962,
+ "core_hours": 4.96,
+ "wall_hours": 2.52,
+ "workers": 2,
+ "verified_independently": 11383,
+ "unverified_ids": [],
+ "decided_by_method": {
+  "closure k4": 9181,
+  "closure k2": 975,
+  "closure k6": 637,
+  "closure k3": 273,
+  "closure k12": 158,
+  "closure k8": 138,
+  "halt k4": 19,
+  "halt k2": 1,
+  "halt k3": 1
+ },
+ "undecided_reasons_per_block_size_run": {
+  "ops": 1207110,
+  "work": 288997,
+  "blocks": 210183,
+  "overflow": 15265,
+  "bighalt": 217
+ }
+}
