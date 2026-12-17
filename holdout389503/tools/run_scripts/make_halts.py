@@ -2,6 +2,7 @@
 """make_halts.py RUN_DIR -- write RUN_DIR/halts.tsv (id, steps, cell, nu) for every H certificate in
 RUN_DIR/chunks/*.cert.jsonl, using steps_rulep.py (exact symbolic step count, independent of rulep2.cpp)."""
 import sys, glob, json, importlib.util
+sys.path.insert(0, sys.argv[1] + '/frozen')
 RUN = sys.argv[1]
 spec = importlib.util.spec_from_file_location('steps_rulep', f'{RUN}/frozen/steps_rulep.py')
 SR = importlib.util.module_from_spec(spec); spec.loader.exec_module(SR)

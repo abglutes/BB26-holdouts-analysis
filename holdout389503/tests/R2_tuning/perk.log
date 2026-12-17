@@ -1,0 +1,13 @@
+k4 n 3000 decided 6 cpu_s 110 wall 57 ms/m 37 {'ops': 2104, 'work': 516, 'blocks': 280, 'overflow': 94}
+k5 n 3000 decided 6 cpu_s 102 wall 52 ms/m 34 {'ops': 2101, 'work': 433, 'blocks': 371, 'overflow': 89}
+k2 n 3000 decided 6 cpu_s 95 wall 49 ms/m 32 {'ops': 1689, 'work': 641, 'blocks': 558, 'overflow': 106}
+k6 n 3000 decided 3 cpu_s 95 wall 49 ms/m 32 {'ops': 2318, 'work': 436, 'blocks': 141, 'overflow': 102}
+k3 n 3000 decided 3 cpu_s 95 wall 49 ms/m 32 {'ops': 1863, 'blocks': 583, 'work': 477, 'overflow': 74}
+k8 n 3000 decided 3 cpu_s 110 wall 56 ms/m 37 {'ops': 2421, 'work': 342, 'overflow': 138, 'blocks': 95, 'bighalt': 1}
+k10 n 3000 decided 1 cpu_s 107 wall 56 ms/m 36 {'ops': 2483, 'work': 309, 'overflow': 130, 'blocks': 76, 'bighalt': 1}
+k12 n 3000 decided 0 cpu_s 106 wall 54 ms/m 35 {'ops': 2562, 'work': 294, 'overflow': 109, 'blocks': 29, 'bighalt': 6}
+k7 n 3000 decided 2 cpu_s 109 wall 56 ms/m 36 {'ops': 2319, 'work': 314, 'blocks': 241, 'overflow': 123, 'bighalt': 1}
+k9 n 3000 decided 2 cpu_s 106 wall 53 ms/m 35 {'ops': 2439, 'work': 318, 'blocks': 132, 'overflow': 109}
+k11 n 3000 decided 0 cpu_s 101 wall 52 ms/m 34 {'ops': 2593, 'overflow': 170, 'work': 146, 'blocks': 91}
+k1 n 3000 decided 3 cpu_s 86 wall 45 ms/m 29 {'ops': 1504, 'blocks': 928, 'work': 413, 'overflow': 152}
+DONE

@@ -1,0 +1,4 @@
+id	status	steps	engine	note
+306637	H	3716673706757	bbx macro k=4	cell B5, matches steps_rulep
+5482	H	120167712072962	bbx macro k=4	cell B1, matches steps_rulep
+341278	H	1130301158521	bbx hash base=2 nodes=4e7	cell A5, matches steps_rulep (found by the bighalt re-run, rulep2b)
