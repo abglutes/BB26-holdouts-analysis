@@ -78,6 +78,6 @@ if __name__ == '__main__':
                'remaining': N - len(allrows), 'by_sweep': dict(collections.Counter(r[6] for r in allrows))})
     json.dump(st, open(f'{OUT}/STATUS.json', 'w'), indent=1)
     tf = f'{OUT}/sweeps/TABLE.md'; lines = [l for l in open(tf).read().split('\n') if l and f'`{NAME}`' not in l]
-    lines.append(f'| `{NAME}` | {ROLE} | `sip.py {cfg["args"]}` (SETTING in sip.py: s0=12000 macro-steps, s0maxsig=100, nmacro=60000, R=12, maxrounds=40) | {len(res):,} | 0 | {len(dec):,} | {len(res)-len(dec):,} | {cpu:.1f} | learned shape/polytope invariants closed by symbolic execution + exact LP; every certificate re-checked by an independent exact checker; includes earlier #38 (id 61958) |')
+    lines.append(f'| `{NAME}` | {ROLE} | `sip.py {cfg["args"]}` (SETTING in sip.py: s0=12000 macro-steps, s0maxsig=100, nmacro=60000, R=12, maxrounds=40) | {len(res):,} | 0 | {len(dec):,} | {len(res)-len(dec):,} | {cpu:.1f} | learned shape/polytope invariants closed by symbolic execution + exact LP; every certificate re-checked by an independent exact checker; includes reference machine id 61958 |')
     open(tf, 'w').write('\n'.join(lines) + '\n')
     print(json.dumps(st, indent=1)); print(json.dumps(summary, indent=1))

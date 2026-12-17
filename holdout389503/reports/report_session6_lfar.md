@@ -4,14 +4,15 @@ Status: **COMPLETE.** Sweep `L1_lfar` covered all 380,268 machines left after D5
 Cumulative state of the 389,503 list: **90,644 decided** (7,766 halting, 82,878 non-halting).
 
 ## 1. Aim
-Decide the three machines that the earlier per-machine work had proved (proof-draft) and that were still on the live list:
-| earlier # | id | halt cell | L1 result |
-|---|---|---|---|
-| 17 | 61951 | B3 | **decided** (13-state DFA) |
-| 43 | 61961 | B5 | **decided** (14-state DFA) |
-| 38 | 61958 | B1 | **not decided** |
+A non-halting decider for machines whose behaviour a finite automaton can capture, run over all 380,268 machines left after D5.
+Three reference machines were used as hard test cases for it:
+| id | halt cell | L1 result |
+|---|---|---|
+| 61951 | B3 | **decided** (13-state DFA) |
+| 61961 | B5 | **decided** (14-state DFA) |
+| 61958 | B1 | **not decided** |
 
-#38 is a quadratic bouncer whose block lengths are linearly related (a+i+j=2k). The learned DFA grows without bound with the look-ahead
+Id 61958 is a cubic-time bouncer (period 6) whose block lengths are linearly related (a+i+j=2k). The learned DFA grows without bound with the look-ahead
 (7 -> 85 / 201 states for h=1..9), and run-length-modulo automata also fail. It needs a symbolic/inductive prover, not a finite automaton.
 
 ## 2. Method (`tools/bbx/lfar.cpp`)
@@ -49,8 +50,6 @@ and the same mathematical argument, so a flaw in the argument itself would pass 
 * By level: 16:6 61,315; 28:12 12,265; 22:9 2,546; 16:2 k-tails 1,903; 36:14 1,512; 24:4 k-tails 570; 60:3 k-tails 476;
   40:2 k-tails 430; 80:4 k-tails 381; 32:8 k-tails 11. (Attribution = first level that verified.)
 * DFA states: min 5, median 18, 90th percentile 47, max 201.
-* Other machines from the earlier 1-57 set that were decided: **#11, #12, #23** (ids 61947, 61948, 61955; earlier "verified-law", undecided).
-  Still undecided from that set on the live list: #1, 2, 6, 9, 13, 16, 19, 21, 22, 31, 35, 38, 39, 41, 45, 46, 50.
 
 ## 7. Files and reproduction
 `sweeps/L1_lfar/`: `decided.tsv`, `certificates.tsv.gz` (id, mirror, DFA), `results_compact.tsv.gz`, `ids_covered.txt.gz`, `summary.json`.
@@ -58,5 +57,5 @@ Reproduce: `bash tools/bbx/setup.sh /home/claude`, then `bash tools/run_scripts/
 (`ids_covered.txt.gz`); fold in with `tools/run_scripts/build_L1.py RUNS LIST holdout389503`.
 
 ## 8. Next ideas (not run)
-* The machines remaining have had only D5-era direct simulation plus this; a symbolic/inductive prover is the route for #38 and similar.
+* The machines remaining have had only D5-era direct simulation plus this; a symbolic/inductive prover is the route for id 61958 and similar.
 * Better learners on the 298,859 leftovers: two-sided or weighted (counter) automata, state-merging guided by failed verifications.

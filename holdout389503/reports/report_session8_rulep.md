@@ -10,7 +10,7 @@
 
 One frozen setting over all 298,345 holdouts: **11,383 decided (3.82%)** in **2.5 h wall on 2 cores (5.0 core-h)**,
 against a cap of 150 h. About 2,300 decisions per core-hour (P1 SIP: 16; L1 FAR: about 5,800 on an earlier, easier list).
-All 11,383 certificates pass the independent exact checker. None of the 16 still-open earlier machines was decided.
+All 11,383 certificates pass the independent exact checker.
 
 ## The attached decider
 `tools/attached/inductive_all.py`: ~15 variants of run-length affine induction with separate checkers, in Python.

@@ -2,7 +2,7 @@
 
 Self-contained section: everything here concerns the 389,503-machine list of 2-state, 6-symbol holdouts
 (undefined transition `---` = halt). Step counts = transitions executed before the undefined cell
-(add 1 for the "halt transition counted" convention). It is independent of the per-machine folders elsewhere in this repo.
+(add 1 for the "halt transition counted" convention).
 
 ## Current status
 | | |
@@ -17,7 +17,7 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 
 **Session 8:** full-list sweep `R1_rulep` (new C++ recursive inductive rule prover `tools/bbx/rulep.cpp`, a generalisation of the user-supplied `tools/attached/inductive_all.py`; checker `verify_rulep.py`) over the 298,345 machines left after P1: **11,383 decided (11,362 non-halting, 21 halting up to 4.4e37 steps)** in 2.5 h on 2 cores. See `reports/report_session8_rulep.md`, which also lists avenues for future sweeps.
 
-**Session 7:** full-list shape-invariant-prover sweep `P1_sip` (new decider `tools/bbx/sip.py`, exact checker `verify_sip.py`) over the 298,859 machines left after L1: **514 proved non-halting**, including earlier-work machine #38 (id 61958, cubic bouncer). See `reports/report_session7_sip.md`.
+**Session 7:** full-list shape-invariant-prover sweep `P1_sip` (new decider `tools/bbx/sip.py`, exact checker `verify_sip.py`) over the 298,859 machines left after L1: **514 proved non-halting**, including reference machine id 61958 (a cubic bouncer that L1 could not decide). See `reports/report_session7_sip.md`.
 
 **Session 6:** full-list learned-FAR sweep `L1_lfar` (new non-halting decider `tools/bbx/lfar.cpp`: DFA learned from the machine's own run, then verified exactly) over all 380,268 machines: **81,409 proved non-halting**; every certificate re-checked by `verify_lfar.py`.
 See `reports/report_session6_lfar.md`.

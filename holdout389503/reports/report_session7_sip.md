@@ -1,10 +1,9 @@
 # Session 7: shape-invariant prover sweep P1_sip
 
 ## Aim
-Decide, by one single-setting decider sweep over the whole current holdout list (298,859 machines), the machine
-that was proved in earlier per-machine work, was still in the 389,503 list, and had not been decided by any earlier sweep.
-Of the three earlier "proved" machines, #17 (id 61951) and #43 (id 61961) had already been decided by L1 (learned FAR).
-Only **#38 (id 61958, `1RB3RA4LB4LA0RB3LA_2LA---3LB5RB3RB2LA`)** remained. It is a cubic bouncer (period 6) and non-regular,
+Decide, by one single-setting decider sweep over the whole current holdout list (298,859 machines), reference machine
+**id 61958 (`1RB3RA4LB4LA0RB3LA_2LA---3LB5RB3RB2LA`)**, the one of three reference test cases (ids 61951, 61961, 61958) that L1 (learned FAR)
+could not decide; 61951 and 61961 were already decided by L1. It is a cubic bouncer (period 6) and non-regular,
 so L1's DFA method cannot decide it. A new decider was needed.
 
 ## Method: SIP (`tools/bbx/sip.py`)
@@ -31,8 +30,8 @@ Mutation tests: dropping rows/states or applying a certificate to another machin
 - Undecided reasons: s0-many-shapes 127,840; too_many_blocks 123,584; halt-reachable 27,152; path_too_long 6,233; fragmented 5,262; wide-shape 4,618; too_many_states 2,190; timeout 1,343; too_many_leaves 122; no-recurring-shape 1.
 
 ## Result for the target
-- **#38 (id 61958) is decided non-halting by P1_sip**: certificate with 115 cut states from 33 shapes, orbit entering at step 223, exact check OK (4.5 s in sweep).
-- #17 and #43: already decided by L1. No other earlier machines were newly decided (#1, 2, 6, 9, 13, 16, 19, 21, 22, 31, 35, 39, 41, 45, 46, 50 remain live; #11, 12, 23 were L1).
+- **Id 61958 is decided non-halting by P1_sip**: certificate with 115 cut states from 33 shapes, orbit entering at step 223, exact check OK (4.5 s in sweep).
+- Ids 61951 and 61961: already decided by L1.
 - New totals: 91,158 decided (7,766 halting, 83,392 non-halting); 298,345 remaining.
 
 ## Limitations

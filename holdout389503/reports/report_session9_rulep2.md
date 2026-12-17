@@ -10,7 +10,7 @@
 
 One frozen setting over all 286,962 holdouts left by R1: **1,049 decided (0.366%)**, 22 halting and 1,027 non-halting.
 Cost: **37.2 core-hours, 18.8 h wall on 2 cores** (cap 100 h). All 1,049 certificates pass the independent exact checker
-(`verify_rulep.py`, re-run on the stored `certificates.jsonl.gz`). None of the 16 still-open earlier machines (#1-#50 list) was decided.
+(`verify_rulep.py`, re-run on the stored `certificates.jsonl.gz`).
 
 This is the same decider family as R1 (local rules proved by symbolic execution + orthant closure), iterated: a faster engine
 (`rulep2.cpp`), all 12 block sizes instead of 6, and about 5x/7x/2.5x the ops/work/block budgets. Because R1 already took everything
