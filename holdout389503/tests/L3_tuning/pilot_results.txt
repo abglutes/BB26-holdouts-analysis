@@ -1,0 +1,10 @@
+V1_base_L2: N=0/4000 (0.00%) cpu/machine=144ms total=577s dec/core-h=0.0
+V2_period: N=0/4000 (0.00%) cpu/machine=139ms total=558s dec/core-h=0.0
+V3_wide: N=0/4000 (0.00%) cpu/machine=209ms total=836s dec/core-h=0.0
+V4_bigh: N=1/4000 (0.03%) cpu/machine=269ms total=1074s dec/core-h=3.4
+V7_cap: N=0/4000 (0.00%) cpu/machine=43ms total=173s dec/core-h=0.0
+V8_short: N=0/4000 (0.00%) cpu/machine=17ms total=66s dec/core-h=0.0
+DONE
+V9_bigh_n800: N=1/4000 (0.03%) cpu/machine=199ms total=796s dec/core-h=4.5
+V10_48_18_12k: N=4/12000 (0.03%) cpu/machine=76ms total=906s dec/core-h=15.9
+DONE2

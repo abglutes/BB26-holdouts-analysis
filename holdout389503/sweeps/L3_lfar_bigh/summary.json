@@ -1,0 +1,29 @@
+{
+ "name": "L3_lfar_bigh",
+ "role": "FULL SWEEP (learned FAR, history length h=18 re-run on L2 leftovers)",
+ "kind": "full",
+ "config": {
+  "name": "L3_lfar_bigh",
+  "engine": "lfar",
+  "args": "--levels=48:18 --steps=1e6 --nmax=300 --fill=sink",
+  "input": "ids:L3_input.ids",
+  "workers": 2,
+  "created": "Fri Dec 18 19:02:16 2026"
+ },
+ "covered": 284853,
+ "halts": 0,
+ "nonhalts": 63,
+ "undecided": 284790,
+ "core_hours": 5.3,
+ "verified_independently": 63,
+ "unverified_ids": [],
+ "decided_by_level": {
+  "48:18:0:1:0": 63
+ },
+ "dfa_states_min_median_p90_max": [
+  55,
+  137,
+  234,
+  287
+ ]
+}
