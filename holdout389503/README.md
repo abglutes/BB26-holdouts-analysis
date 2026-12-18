@@ -8,10 +8,12 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **103,590** (7,809 halting, 95,781 proved non-halting) = 26.59% |
-| **remaining holdouts** | **285,913** (`lists/current_holdout_list.txt.gz`) |
+| decided | **104,650** (7,809 halting, 96,841 proved non-halting) = 26.87% |
+| **remaining holdouts** | **284,853** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (session 5, sweep D5) |
 | halts of machines with 2+ undefined transitions | 82, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+
+**Session 10:** full-list sweep `L2_lfar_wide`, the learned-FAR decider re-run with a wider sampling window (W=48/64, 1e6 steps, 5 levels; same `lfar.cpp`) over the 285,913 machines left after R2: **1,060 more proved non-halting (0.37%)** in 9.2 core-h (~4.7 h wall, 115 decisions/core-h); all certificates re-checked by `verify_lfar.py`. See `reports/report_session10_lfar_wide.md` (pilots, lessons, next steps).
 
 **Session 9:** full-list sweep `R2_rulep2`, an iterated pass of the same rule-prover family (faster engine `tools/bbx/rulep2.cpp`, all 12 block sizes, ~5-7x budgets) over the 286,962 machines left after R1: **1,049 decided (1,027 non-halting, 22 halting, 3.7e12 to 1.7e38 steps)** in 37.2 core-h (18.8 h wall); all certificates re-checked by `verify_rulep.py`. Returns are ~80x lower per core-hour than R1. See `reports/report_session9_rulep2.md` (findings and next steps).
 
@@ -42,6 +44,7 @@ Every machine undecided at the time was covered by at least one long-cap macro s
 - **L1** (learned FAR, session 6): all 380,268 machines undecided after D5; 81,409 decided.
 - **R1** (recursive rule prover, session 8): all 298,345 machines undecided after P1; 11,383 decided.
 - **R2** (iterated rule prover, session 9): all 286,962 machines undecided after R1; 1,049 decided.
+- **L2** (wide-window learned FAR, session 10): all 285,913 machines undecided after R2; 1,060 decided.
 Full per-sweep table: `sweeps/TABLE.md`.
 
 ## Result by sweep (machines decided)
@@ -53,6 +56,7 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | H1 (hash-life) | 1,048 (1,045 H + 3 N) | D5 (direct) | 2,248 (787 H + 1,461 N) |
 | L1 (learned FAR) | 81,409 (N) | P1 (SIP) | 514 (N) |
 | R1 (rule prover) | 11,383 (21 H + 11,362 N) | R2 (iterated rule prover) | 1,049 (22 H + 1,027 N) |
+| L2 (wide-window learned FAR) | 1,060 (N) | | |
 
 (Each machine is attributed to the first sweep that decided it; later sweeps re-find some of the same machines.)
 
@@ -71,8 +75,8 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | `sweeps/TABLE.md` | one row per sweep: parameters, coverage, results, CPU |
 | `sweeps/<name>/` | `summary.json`, `decided.tsv` (decided by that sweep: id, status, steps, undefined cell, nu, machine), `ids_covered.txt.gz` |
 | `lists/holdout_389503.txt.gz` | original list (line n = machine id n-1, 0-based) |
-| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 285,913 still-undecided machines (strings / ids) |
-| `lists/decided_cumulative.tsv` | all 103,590 decided machines, first decider, verification note |
+| `lists/current_holdout_list.txt.gz`, `current_holdout_ids.txt.gz` | the 284,853 still-undecided machines (strings / ids) |
+| `lists/decided_cumulative.tsv` | all 104,650 decided machines, first decider, verification note |
 | `lists/decided_by_sweep/<sweep>.tsv` | decided machines attributed to the first sweep that decided them |
 | `lists/multi_undefined_halts_NOT_enumerated.tsv` | halts of machines with >= 2 undefined transitions |
 | `verification/` | configs and results of independent re-runs |

@@ -1,0 +1,32 @@
+{
+ "name": "L2_lfar_wide",
+ "role": "FULL SWEEP (learned FAR, wide-window re-run on L1 leftovers)",
+ "kind": "full",
+ "config": {
+  "name": "L2_lfar_wide",
+  "engine": "lfar",
+  "args": "--levels=48:6,48:12,64:6,64:3,64:9 --steps=1e6 --nmax=300 --fill=sink",
+  "input": "ids:L2_input.ids",
+  "workers": 2,
+  "created": "Fri Dec 18 09:17:54 2026"
+ },
+ "covered": 285913,
+ "halts": 0,
+ "nonhalts": 1060,
+ "undecided": 284853,
+ "core_hours": 9.2,
+ "verified_independently": 1060,
+ "unverified_ids": [],
+ "decided_by_level": {
+  "48:6:0:1:0": 719,
+  "48:12:0:1:0": 193,
+  "64:9:0:1:0": 130,
+  "64:3:0:1:0": 18
+ },
+ "dfa_states_min_median_p90_max": [
+  13,
+  68,
+  169,
+  297
+ ]
+}
