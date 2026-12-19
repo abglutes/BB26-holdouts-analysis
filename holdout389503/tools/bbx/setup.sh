@@ -18,6 +18,7 @@ cp "$SEC"/tools/bbx/*.h "$SEC"/tools/bbx/*.cpp "$SEC"/tools/bbx/*.py "$W/bbx/"
 g++ -O3 -march=native -DHAVE_MACRO -DHAVE_HASH -o "$W/bbx/bbx" "$W/bbx/bbx.cpp"
 g++ -O3 -march=native -fno-tree-slp-vectorize -fno-tree-vectorize -w -o "$W/bbx/d2" "$W/bbx/d2.cpp"   # direct2 engine (K=4 codegen needs the no-vectorize flags)
 g++ -O3 -march=native -w -o "$W/bbx/lfar" "$W/bbx/lfar.cpp"   # learned-FAR non-halting decider (session 6); checker: verify_lfar.py
+g++ -O3 -march=native -w -o "$W/bbx/tfar" "$W/bbx/tfar.cpp"   # session 12: two-sided generalised FAR (all pilots 0 yield); checker: verify_tfar.py
 g++ -O3 -march=native -std=c++17 -w -o "$W/bbx/rulep" "$W/bbx/rulep.cpp"   # recursive inductive rule prover (session 8); checker: verify_rulep.py, halt steps: steps_rulep.py
 g++ -O3 -march=native -std=c++17 -w -o "$W/bbx/rulep2" "$W/bbx/rulep2.cpp"   # session 9: faster rule prover (same certificates; run_R2.sh builds its own frozen copy)
 g++ -O3 -march=native -std=c++17 -w -o "$W/bbx/rulep2b" "$W/bbx/rulep2b.cpp"   # + real k>6 halts (bighalt follow-up)
