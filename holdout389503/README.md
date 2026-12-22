@@ -77,6 +77,9 @@ Full per-sweep table: `sweeps/TABLE.md`.
 - Most remaining machines time out in the macro engine: they need either far longer runs or symbolic/inductive proofs. Cheap per-machine caps are exhausted; further halts need deeper time (halting times up to 1e15 steps) rather than more breadth.
 - All new halts were re-run with an independent configuration (different grid offset): 2,059 of 2,062 G1/G2 decisions agree directly; the 3 exceptions (non-halt step count differs by 2 for id 382555; ids 356111 and 25603 needed offsets 4 and 3 to finish) agree on status, steps and cell.
 
+## Process rule: publish completed sweeps
+Once a sweep has completed **and** every decision has been verified (certificates re-checked by the independent checker, halts re-run by a second engine, ids/coverage and list consistency asserted), fold it in (`build_<NAME>.py`), write the report, update STATUS/TABLE/README and push to `main` on GitHub (`git -c push.negotiate=true push origin main`). Do not leave a finished, verified sweep only on a branch or in the session. Incomplete or unverified sweeps are not pushed as results.
+
 ## Layout
 | path | contents |
 |---|---|
