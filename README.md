@@ -8,8 +8,8 @@ Work on a list of 389,503 two-state, six-symbol Turing machine holdouts (an unde
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **104,713** (7,809 halting, 96,904 proved non-halting) |
-| remaining | **284,790** (`holdout389503/lists/current_holdout_list.txt.gz`) |
+| decided | **105,651** (7,809 halting, 97,842 proved non-halting) |
+| remaining | **283,852** (`holdout389503/lists/current_holdout_list.txt.gz`) |
 | floor | every remaining machine has been simulated directly and exactly for >= 2,200,000,512 steps |
 
 Machine-readable totals: `holdout389503/STATUS.json`.
@@ -23,11 +23,11 @@ Machine-readable totals: `holdout389503/STATUS.json`.
 | `holdout389503/sweeps/` | one folder per sweep (`summary.json`, `decided.tsv`, covered ids, certificates) and `TABLE.md` |
 | `holdout389503/verification/` | configs and results of independent re-runs and certificate checks |
 | `holdout389503/reports/` | one report per session/sweep |
-| `holdout389503/tools/` | engines (`bbx`: direct, macro, hash-life, learned FAR, shape-invariant and rule provers, checkers), sweep drivers and run scripts, user-supplied reference deciders |
+| `holdout389503/tools/` | engines (`bbx`: direct, macro, hash-life, FAR deciders, shape-invariant and rule provers, checkers), sweep drivers and run scripts, user-supplied reference deciders |
 | `holdout389503/tests/` | tuning and soundness pilots (not counted as sweeps) |
 
 ## Start or resume a sweep
 ```
 bash holdout389503/tools/bbx/setup.sh /home/claude   # builds engines, list, ledger, runs/undecided.ids
 ```
-Run scripts for the latest sweeps: `holdout389503/tools/run_scripts/run_R2.sh` (resumable) and `watchdog_R2.sh`. Details in `holdout389503/tools/bbx/README.md`.
+Latest sweep driver: `holdout389503/tools/bbx/run_C1.sh` (resumable). Details in `holdout389503/tools/bbx/README.md`.
