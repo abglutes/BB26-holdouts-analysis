@@ -8,10 +8,12 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **104,713** (7,809 halting, 96,904 proved non-halting) = 26.88% |
-| **remaining holdouts** | **284,790** (`lists/current_holdout_list.txt.gz`) |
+| decided | **105,651** (7,809 halting, 97,842 proved non-halting) = 27.12% |
+| **remaining holdouts** | **283,852** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (session 5, sweep D5) |
 | halts of machines with 2+ undefined transitions | 82, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+
+**Session 13:** full-list sweep `C1_cfar`, a new certificate-variation FAR decider (`tools/bbx/cfar.cpp`: every known L1/L2/L3 FAR certificate, 55,480 distinct DFAs, is reused and varied against every remaining machine; the families that matter are plain transfer and products with a last-symbol / max-symbol tracker) over the 284,790 machines left after L3: **938 more proved non-halting (0.329%)**, all re-checked by `verify_lfar.py` (938/938 OK), 118.5 core-h, ~16 decisions per wall hour. Remaining: **283,852**. Pilots, single frozen setting, soundness (0 false proofs on 1,000 known halters), lessons and next steps in `reports/report_session13_cfar.md`.
 
 **Session 12:** generalised (two-sided) FAR pilots, **no sweep run, no machine decided** (still 284,790 remaining). New decider `tools/bbx/tfar.cpp` (DFAs on both sides of the head; learned pairs, completion search, fixed windows, counterexample-guided context refinement; checker `verify_tfar.py`, 831/831 certificates OK) was piloted on 41,000 random leftovers: **0 decisions in every family; best setting 0/32,000 (95% upper bound 0.0094%, < 1.8 decisions/core-h, below the 5/hour floor)**. Diagnostic: learned DFAs are not too coarse, they need transitions never observed in the run, and no safe completion exists. See `reports/report_session12_tfar.md` (pilots, lessons, further avenues).
 
@@ -50,6 +52,7 @@ Every machine undecided at the time was covered by at least one long-cap macro s
 - **R2** (iterated rule prover, session 9): all 286,962 machines undecided after R1; 1,049 decided.
 - **L2** (wide-window learned FAR, session 10): all 285,913 machines undecided after R2; 1,060 decided.
 - **L3** (long-history learned FAR, session 11): all 284,853 machines undecided after L2; 63 decided.
+- **C1** (certificate-variation FAR, session 13): all 284,790 machines undecided after L3; 938 decided.
 Full per-sweep table: `sweeps/TABLE.md`.
 
 ## Result by sweep (machines decided)
@@ -62,6 +65,7 @@ Full per-sweep table: `sweeps/TABLE.md`.
 | L1 (learned FAR) | 81,409 (N) | P1 (SIP) | 514 (N) |
 | R1 (rule prover) | 11,383 (21 H + 11,362 N) | R2 (iterated rule prover) | 1,049 (22 H + 1,027 N) |
 | L2 (wide-window learned FAR) | 1,060 (N) | L3 (long-history learned FAR) | 63 (N) |
+| C1 (certificate-variation FAR) | 938 (N) | | |
 
 (Each machine is attributed to the first sweep that decided it; later sweeps re-find some of the same machines.)
 

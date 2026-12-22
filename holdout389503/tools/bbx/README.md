@@ -33,3 +33,6 @@ Step convention: `steps` = transitions executed before the undefined cell is hit
 
 ## Restart
 `python3 sweep.py run --name <existing name> ...` resumes (workers skip finished ids). Ledger: `runs/ledger.tsv`.
+
+## Session 13: cfar (certificate-variation FAR)
+`cfar.cpp` + `cfarlib.h` (+ `farcore.h`, a verbatim copy of lfar's verify used as the reference in cross-checks) take every distinct known FAR certificate (`make_pool.py` builds the canonical, mirror-free, deduplicated pool from the L1/L2/L3 certificate files; 55,480 DFAs), vary it (families: `base`, `perm`, `edge`, `edge2`, `merge`, tracker products `last`/`max`/`first`/`par2`/`mod3`/`sat3`/`lastpar`/..., `xsmall`, `sink0`/`sinkS`) and test the variant against each target machine in both tape frames with an exact FAR closure (`kverify`, 1.9-2.9x faster than lfar's verify, cross-checked on 153,000 pairs with 0 mismatches). Output rows are `verify_lfar.py`-compatible (`type=cfar ... mirror= n= dfa=`; the DFA is written in the original machine's symbol frame). `cfar_pilot` measures per-family pair-level yield; `build_C1.py` folds a finished sweep into the repo; `run_C1.sh` is the frozen sweep driver. Frozen sweep setting and results: `sweeps/C1_cfar/`, report `reports/report_session13_cfar.md`.

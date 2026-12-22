@@ -1,0 +1,13 @@
+FROZEN SINGLE SETTING (decided 2026-12-19 ~20:45 GMT; same for every machine in the list; sweep must run to completion)
+binary:   cfar (tools/bbx/cfar.cpp + cfarlib.h)
+pool:     pool.txt = 55,480 distinct canonical certificates from L1_lfar + L2_lfar_wide + L3_lfar_bigh (mirror flag dropped), ALL used
+ids:      order.ids = all 284,790 undecided ids, shuffled (seed 20261219)
+variants: base:0.5,last:0.5,max:0.5   (each family uses an independent hash-selected 50% of the pool, identical for every machine)
+frames:   both tape frames (mirror 0/1) per variant;  seed=1;  maxn=500 (product cap in DFA states)
+order:    base, then last, then max; first valid certificate decides the machine (status N), else U
+parts:    2 processes (part 0/2, 1/2), restartable
+RESTART Sun Dec 20 05:57:09 GMT 2026 after session shutdown at 47238 done (same setting)
+RESTART Tue Dec 22 03:40:36 GMT 2026 after 2nd session shutdown at 274189 done (same setting)
+
+# pool md5 11376c3a9030158cfb5ad8e616ca97c8 (pool.txt, 55,480 lines)  order.ids md5 52ec849f76ba6fa34d6595b85f354227 (284,790 ids)
+# achieved: 938 N / 284,790 (0.329%), 118.5 core-h, ~59.5 h wall compute, sandbox restarted twice (resumed, same setting)

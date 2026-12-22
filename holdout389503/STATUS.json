@@ -1,9 +1,9 @@
 {
  "total": 389503,
- "decided": 104713,
+ "decided": 105651,
  "halts": 7809,
- "nonhalts": 96904,
- "remaining": 284790,
+ "nonhalts": 97842,
+ "remaining": 283852,
  "multi_undefined_halts": 82,
  "by_sweep": {
   "L1_lfar": 81409,
@@ -24,9 +24,11 @@
   "S3_bandC_k4": 4,
   "TUNE_deep": 2,
   "S1_macro3": 19,
-  "L3_lfar_bigh": 63
+  "L3_lfar_bigh": 63,
+  "C1_cfar": 938
  },
  "uniform_floor_steps_all_remaining": 2200000512,
  "uniform_floor_note": "every one of the remaining holdouts has been simulated directly, exactly, for >= 2,200,000,512 steps (D5 sweep); none ended on a tape cap",
- "session12_note": "two-sided FAR (tfar) pilots only, 0 yield on 32,000 validation leftovers; no sweep run; see reports/report_session12_tfar.md"
+ "session12_note": "two-sided FAR (tfar) pilots only, 0 yield on 32,000 validation leftovers; no sweep run; see reports/report_session12_tfar.md",
+ "session13_note": "C1_cfar: certificate-variation FAR sweep over all remaining machines; see reports/report_session13_cfar.md"
 }

@@ -1,0 +1,5 @@
+VARIANT base     frac 1.000 calls 221920000 hits 72 cpu 1347.8s  us/call 6.07  hits/core-h 192.32  passhist(fail passes 1..7: 75726300 115848447 24821139 4343105 984305 165195 31509)
+VARIANT last     frac 1.000 calls 194436000 hits 76 cpu 1207.0s  us/call 6.21  hits/core-h 226.68  passhist(fail passes 1..7: 15989085 127638362 42920082 6223606 1331197 279134 54534)
+VARIANT first    frac 1.000 calls 194436000 hits 80 cpu 1126.9s  us/call 5.80  hits/core-h 255.56  passhist(fail passes 1..7: 65233553 102535339 21761693 3849982 871002 158385 26046)
+VARIANT max      frac 1.000 calls 194436000 hits 61 cpu 1362.9s  us/call 7.01  hits/core-h 161.13  passhist(fail passes 1..7: 32541853 117754344 35313855 6602536 1787511 353205 82696)
+VARIANT lastpar  frac 1.000 calls 216920000 hits 67 cpu 1331.5s  us/call 6.14  hits/core-h 181.16  passhist(fail passes 1..7: 53310848 127542521 29873129 4944543 1020106 189744 39109)
