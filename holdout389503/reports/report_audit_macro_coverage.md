@@ -42,3 +42,6 @@ G1's halts needed at most 206,921,747 macro iterations (median 8.6e7; G2's maxim
 The follow-up sweep G3 runs this setting over the 187,505 leftovers that only had G2's 1 s, shuffled (seed 20261222) and cut into 38 chunks of 5,000. It is **in progress; no G3 result is included in the totals.**
 
 Coverage table: `python3 -I tools/audit/coverage_audit.py`.
+
+## G3 progress
+1 of 38 chunks complete (chunks [0]): 5,000 machines, **10 new halts**, all reproduced at k=6 off=2 (`verification/G3_halts_macro_k6o2.tsv.gz`). Resume: `tools/run_scripts/run_G3_chunk.sh NN`, then `build_G3.py`.
