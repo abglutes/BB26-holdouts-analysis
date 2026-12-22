@@ -59,12 +59,18 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 - Larger exponents and growing-shape lemmas in the rule prover.
 - Many leftovers look Collatz-like, where fixed-shape induction is unlikely to help.
 
+## Block-macro coverage (audited 2026-12-22)
+See `reports/report_audit_macro_coverage.md`.
+- The S, F and G sweeps ran piecemeal, but no leftover was skipped at k=3, k=4 or k=6 up to 600 ms (per the recorded id lists).
+- The long k=6 run is **not** one setting: 96,347 leftovers had 2.5 s (G1), 187,505 only 1 s (G2).
+- All 5,939 block-macro decisions were re-run and reproduce.
+- A single-setting completion (G3, 2.2e8 iterations) is in progress and not yet counted.
+
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
 - **Halts:** most are reproduced with a second configuration or engine (status, step count and undefined cell). Exceptions:
   - 17 H1 halts are single-run.
   - 18 of R1's 21 halts and 19 of R2's 22 rest on certificate replay and the step counter only.
-  - id 21105 is confirmed only through its twin, id 131717.
 - **Not formally verified:** nothing has been checked in Rocq or Lean, and provers and checkers share an author.
 
 ## Process rule: publish completed sweeps

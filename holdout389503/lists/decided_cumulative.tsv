@@ -5639,7 +5639,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 21081	N	1RB3LA4LA3LB2LB---_2LA5RB4RB2RA3LA1RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 21091	N	1RB3RB0RB---5LB3RB_2LA1RA4LB2RB5LB3LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 21095	N	1RB---0LA5RA0LB3RB_2LB3RB4RB5RB2LA1RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-21105	H	1RB3LA4RA3RA5LA3RB_2LA2RA0LB0LB3LB---	328730329785	B5	1	S4_ext1131_k4	twin 131717 confirmed (same steps); 21105 itself NOT independently re-run (only k=4 off=0 reaches it in <100 s)
+21105	H	1RB3LA4RA3RA5LA3RB_2LA2RA0LB0LB3LB---	328730329785	B5	1	S4_ext1131_k4	twin 131717 confirmed (same steps); 21105 itself NOT independently re-run (only k=4 off=0 reaches it in <100 s); reproduced directly by hash-life base 2 (audit A1)
 21111	N	1RB1RA3RB2RB---2LA_2LB2RA3LA4LA5RB2LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 21116	N	1RB2RA4RB4LA5RB2RB_2LB2LA3RB1LB2LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 21117	N	1RB3RB1RA0RB3LB2RB_2LA5RA4RB2LB2LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
