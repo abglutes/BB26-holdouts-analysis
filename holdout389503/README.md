@@ -8,8 +8,8 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **105,671** (7,829 halting, 97,842 proved non-halting) = 27.13% |
-| **remaining holdouts** | **283,832** (`lists/current_holdout_list.txt.gz`) |
+| decided | **105,685** (7,843 halting, 97,842 proved non-halting) = 27.13% |
+| **remaining holdouts** | **283,818** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (sweep D5) |
 | halts of machines with 2+ undefined transitions | 82, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
 
@@ -33,7 +33,7 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 | 11 | L3 | learned FAR, long history | 284,853 | 0 | 63 | 5 | 284,790 | [11](reports/report_session11_lfar_bigh.md) |
 | 12 | (pilots only) | two-sided FAR | 41,000 sampled | 0 | 0 | ~15 | 284,790 | [12](reports/report_session12_tfar.md) |
 | 13 | C1 | certificate-variation FAR | 284,790 | 0 | 938 | 119 | **283,852** | [13](reports/report_session13_cfar.md) |
-| audit | G3 (3 of 38 chunks) | macro k=6, 2.2e8 iterations | 15,000 | 20 | 0 | 5.5 | 283,832 | [audit](reports/report_audit_macro_coverage.md) |
+| audit | G3 (4 of 38 chunks) | macro k=6, 2.2e8 iterations | 20,000 | 34 | 0 | 7.3 | 283,818 | [audit](reports/report_audit_macro_coverage.md) |
 
 ## Findings
 
@@ -65,7 +65,7 @@ See `reports/report_audit_macro_coverage.md`.
 - The S, F and G sweeps ran piecemeal, but no leftover was skipped at k=3, k=4 or k=6 up to 600 ms (per the recorded id lists).
 - The long k=6 run is **not** one setting: 96,347 leftovers had 2.5 s (G1), 187,505 only 1 s (G2).
 - All 5,939 block-macro decisions were re-run and reproduce.
-- A single-setting completion (G3, 2.2e8 iterations) is partly done: 3 of 38 chunks, 15,000 machines, 20 new halts.
+- A single-setting completion (G3, 2.2e8 iterations) is partly done: 4 of 38 chunks, 20,000 machines, 34 new halts.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
