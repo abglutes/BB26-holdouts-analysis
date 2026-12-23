@@ -105650,6 +105650,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 388927	N	1RB3LA1RA5LB2LA2LB_2LA3LB4RA3RB2RA---				C1_cfar	FAR certificate re-checked (verify_lfar.py)
 389153	N	1RB2LA4RA2LB5LA3LB_2LA2RB3RA2RA5LB---				C1_cfar	FAR certificate re-checked (verify_lfar.py)
 389459	N	1RB3LA1RB1RA5RA4LA_2LB1LA---4RB2RA---				C1_cfar	FAR certificate re-checked (verify_lfar.py)
+2366	H	1RB3RA4LA1LA5RA2LA_2LA2LB1RB0LB0LA---	1143839769894684	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 5343	H	1RB3LA4LA2RA5RB0LA_2LA---4LB0RA5RA4LA	26510604727592	B1	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 17834	H	1RB3RB1LA4LA5RB3RB_1LB2LA2RA2LB3RA---	1090991128318083	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 18608	H	1RB3LA4LB1RA5LB4RA_2LB1LA1LB3RB---0LA	150399453169	B4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
@@ -105674,8 +105675,11 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 118407	H	1RB3LA4LA1RA5RA2LA_2LB1LA1LA3RB5RB---	206744171961	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 124471	H	1RB2RA3RB4LB5LA---_2LA2RB1LA4RB3LB1LB	16600929397544	A5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 161382	H	1RB2LA3RB4LB5RA---_2LA2LA1RA5RB2RB3LB	584037697394074	A5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+162284	H	1RB2RB3RA1LA2LA---_2LB3RB3LA4RB5LA2LA	159001200001	A5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 165356	H	1RB3LB3RA5LA---2LB_2LA2LB4RB2LB1RA1RA	629661357889	A4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 170401	H	1RB3LA4LA5LA2RB1LA_2LA2RA---4RA5RA5LA	1127679956992798	B2	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+178792	H	1RB5LA3LB4LB0RA3RB_2LB3RA---4LA1LA0RB	2210429893	B2	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+181679	H	1RB3RB5RA4LA3RA3LB_2LA5RB1LA0LA4RB---	391880102424	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 195963	H	1RB3LA0LA---5RB4LB_2LA5RA2RB4RA0RB1LA	58509148326	A3	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 196879	H	1RB3LB4LA5RA1RA3LA_2LA4LA4RB2RA---1LB	567356893037535	B4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 201448	H	1RB3LA3LB1RB3RB0LA_2LA4LB5RB1RA1RA---	701708667855	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
@@ -105692,9 +105696,11 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 297189	H	1RB3RA3LB1LA5RA3RA_2LA0LA5RA4LB---3LB	333237694140	B4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 300633	H	1RB4RA1LA2LA5LA4RB_2LB3LA3RA0RB---2RB	628154520129237	B4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 302273	H	1RB3RA4LA4RB2RB3LA_2LA---3LB5RB3RB0LA	73311939823	B1	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+303338	H	1RB4RB5RB1RB3LA2LA_1LB2LA3LA4RA4LA---	727327073896900	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 316196	H	1RB3LA5RB0RB3LA2LA_1LB2LA3LA4RA2RA---	727327073896921	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 326429	H	1RB2LB4RA1LA2LB3LB_2LA2RB3RB5LA2LA---	356646295400	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 339932	H	1RB3RA4LA5LB1LA2RA_2LA4RA1RA1LB5LA---	103684748950	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+351301	H	1RB2LB1RA4LA2LB2RB_2LA2LA3RB5LA2RB---	285666859858	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 351504	H	1RB3LA5RB4RB1RB2LA_1LB2LA3LA1RA3LA---	727327073896921	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 353290	H	1RB2RA3RB4LB0RB1RA_2LA5LA1LB0LA---1RA	84423593188	B4	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 353407	H	1RB3RA3RB3LA5LA---_2LA2RB4RB1LB2LB0LB	184729562077225	A5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
@@ -105706,3 +105712,4 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 376325	H	1RB4LA0LA1LA0RB4LA_1LB2LA3RA---5RA0LA	1073742271833480	B3	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 380277	H	1RB0LA0RB5LB2LA1LB_2LB3LA4RA0RA1LA---	74633668959	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
 382876	H	1RB3LB1RA---4RA5LB_2LA4LB0RB0RA5RB4LB	467485289406	A3	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
+383426	H	1RB4RA5LB4RA1LA2LB_2LB3RB2LA4LB3LA---	385428719681	B5	1	G3_k6_2p2e8	macro k=6 off=2: same steps and cell
