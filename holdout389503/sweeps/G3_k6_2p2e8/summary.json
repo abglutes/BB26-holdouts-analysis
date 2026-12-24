@@ -1,6 +1,6 @@
 {
  "name": "G3_k6_2p2e8",
- "role": "single-setting completion, PARTIAL (27 of 38 chunks)",
+ "role": "single-setting completion, PARTIAL (28 of 38 chunks)",
  "kind": "partial",
  "note": "k=6 off=0, 2.2e8 macro iterations, on the leftovers that G2 ran for 1 s only; shuffled seed 20261222",
  "config": {
@@ -35,11 +35,12 @@
   23,
   24,
   25,
-  26
+  26,
+  27
  ],
- "covered": 135000,
- "halts": 174,
+ "covered": 140000,
+ "halts": 180,
  "nonhalts": 0,
- "undecided": 134826,
- "core_hours": 49.1
+ "undecided": 139820,
+ "core_hours": 51.0
 }
