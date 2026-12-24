@@ -1,6 +1,6 @@
 # Audit of the block-macro sweeps (S, F, G; sessions 1-3b), 2026-12-22
 
-Question: were these sweeps disjointed, out of order or only partly completed?
+Question: were these sweeps disjointed, out of order or only partly completed? The answer below is as of the audit; the gap it found was then filled by G3 (last section).
 
 ## Answer
 - **Out of order and piecemeal: yes.** S1-S5 were early and band runs. F2 ran before F1. F2b and S3b are later completions of F2 and S3. G was split by tape extent with two different caps.
@@ -39,9 +39,15 @@ This also reproduces id 21105 directly (hash-life), which until now was confirme
 ## A reproducible replacement for the G1 cap
 G1's halts needed at most 206,921,747 macro iterations (median 8.6e7; G2's maximum was 1.0e8). A cap of **2.2e8 iterations** therefore reaches every halt G1 or G2 found, on any host, at about 1.3 s per machine with `fastmacro`.
 
-The follow-up sweep G3 runs this setting over the 187,505 leftovers that only had G2's 1 s, shuffled (seed 20261222) and cut into 38 chunks of 5,000. It is **in progress; no G3 result is included in the totals.**
+
 
 Coverage table: `python3 -I tools/audit/coverage_audit.py`.
 
-## G3 progress
-38 of 38 chunks complete (chunks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]): 187,505 machines, **235 new halts**, all reproduced in a second configuration (mostly k=6 off=2) (`verification/G3_halts_macro_k6o2.tsv.gz`). Resume: `tools/run_scripts/run_G3_chunk.sh NN`, then `build_G3.py`.
+## G3: the completion sweep (2026-12-23/24, complete)
+- **Setting:** k=6 off=0, 2.2e8 iterations, on the 187,505 leftovers that only had G2's 1 s; shuffled (seed 20261222) and run as 38 chunks.
+- **Result:** **235 new halts**, no non-halting proofs. 283,852 -> **283,617** remain.
+- **Sizes:** 2.2e9 to 7.97e15 steps before the undefined cell (median 7.0e11). 197 needed more than G2's 1.0e8 iterations.
+- **Verification:** all 235 reproduced with the same steps and cell, 234 at k=6 off=2 and one (id 366925, the longest) at k=6 off=3 after off=2, off=4, k=4 and hash-life did not reach it.
+- **One** of the 235 is a machine with 2+ undefined transitions (noted, not enumerated).
+- **Still not uniform:** the other 96,347 leftovers rest on G1's 2.5 s timer. Running this setting on them would take about 20 h here.
+- **Data:** `sweeps/G3_k6_2p2e8/`, `verification/G3_halts_macro_k6o2.tsv.gz`. Scripts: `tools/run_scripts/{drive_G3.sh,run_G3_chunk.sh,build_G3.py}`.

@@ -46,7 +46,7 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 
 ### Simulation
 - Macro block size matters little at a fixed time budget; iteration budget is the main lever, and yield flattens after about 2 s per machine.
-- Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (G1 1.62% against G2 0.15%).
+- Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (G1 1.62% against G2 0.15%). Low extent is not barren with more time: G3 halted another 0.125% of G2's leftovers.
 - Halting times are heavy-tailed. The F sweeps' halts have a median of 2.0e12 steps, and hash-life found halts up to 1e37 and four beyond 2^128.
 
 ### Diminishing or zero returns
@@ -63,9 +63,10 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 ## Block-macro coverage (audited 2026-12-22)
 See `reports/report_audit_macro_coverage.md`.
 - The S, F and G sweeps ran piecemeal, but no leftover was skipped at k=3, k=4 or k=6 up to 600 ms (per the recorded id lists).
-- The long k=6 run is **not** one setting: 96,347 leftovers had 2.5 s (G1), 187,505 only 1 s (G2).
+- The original long k=6 run was **not** one setting: 96,347 leftovers had 2.5 s (G1), 187,505 only 1 s (G2).
 - All 5,939 block-macro decisions were re-run and reproduce.
-- A single-setting completion (G3, 2.2e8 iterations) is complete: 38 of 38 chunks, 187,505 machines, 235 new halts.
+- **G3 closed that gap** (2026-12-23/24): all 187,505 G2-only leftovers run for 2.2e8 iterations, 235 new halts.
+- Caveat: the 96,347 G1 leftovers still rest on G1's 2.5 s timer, whose iteration reach was not recorded.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
