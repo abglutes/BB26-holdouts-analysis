@@ -44,4 +44,4 @@ The follow-up sweep G3 runs this setting over the 187,505 leftovers that only ha
 Coverage table: `python3 -I tools/audit/coverage_audit.py`.
 
 ## G3 progress
-31 of 38 chunks complete (chunks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]): 155,000 machines, **200 new halts**, all reproduced in a second configuration (mostly k=6 off=2) (`verification/G3_halts_macro_k6o2.tsv.gz`). Resume: `tools/run_scripts/run_G3_chunk.sh NN`, then `build_G3.py`.
+32 of 38 chunks complete (chunks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]): 160,000 machines, **205 new halts**, all reproduced in a second configuration (mostly k=6 off=2) (`verification/G3_halts_macro_k6o2.tsv.gz`). Resume: `tools/run_scripts/run_G3_chunk.sh NN`, then `build_G3.py`.
