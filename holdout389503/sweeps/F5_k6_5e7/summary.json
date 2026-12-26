@@ -1,0 +1,18 @@
+{
+ "name": "F5_k6_5e7",
+ "role": "block-macro stage (restated)",
+ "engine": "macro",
+ "args": "--k=6 --off=0 --ms=50000000",
+ "note": "k=6, 5e7 macro iterations; absorbs S5 and F5",
+ "covered": 386627,
+ "run": 315579,
+ "proven_unreachable_nonhalters": 71048,
+ "halts": 1310,
+ "nonhalts": 0,
+ "undecided": 385317,
+ "core_hours_original_sweeps": 66.4,
+ "original_sweeps": [
+  "S5_deepA_k6",
+  "F5_k6_600"
+ ]
+}

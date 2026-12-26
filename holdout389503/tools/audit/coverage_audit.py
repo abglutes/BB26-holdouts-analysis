@@ -3,24 +3,26 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 N=389503
 ids=lambda f:set(map(int,gzip.open(f,'rt').read().split()))
 rows=[]
-for d in glob.glob('sweeps/*/summary.json'):
+for d in glob.glob('sweeps/history/*/summary.json'):
     s=json.load(open(d)); name=s['name']
     cf=s.get('config'); created=cf.get('created') if isinstance(cf,dict) else None
     rows.append((time.strptime(created) if created else None,name,s))
 rows.sort(key=lambda r:(r[0] or time.gmtime(2e9),r[1]))
 dec={}
-for l in open('lists/decided_cumulative.tsv'):
+# run on the ledger as it was before the 2026-12-26 restatement
+import subprocess
+for l in subprocess.run(['git','show','d6ac9f5:holdout389503/lists/decided_cumulative.tsv'],capture_output=True,text=True,check=True).stdout.splitlines():
     p=l.split('\t')
     if p[0]!='id': dec[int(p[0])]=p[6]
-cur=ids('lists/current_holdout_ids.txt.gz')
+cur=set(range(N))-set(dec)
 done=set(); cov={}
 print('%-16s %-24s %8s %9s %9s %9s %7s'%('sweep','created','covered','undecided','missing','redundant','dec'))
 for t,name,s in rows:
     if name=='D5_direct_2p2e9': break
-    c=ids('sweeps/%s/ids_covered.txt.gz'%name); cov[name]=c
+    c=ids('sweeps/history/%s/ids_covered.txt.gz'%name); cov[name]=c
     und=set(range(N))-done
     mine={i for i,v in dec.items() if v==name}
-    print('%-16s %-24s %8d %9d %9d %9d %7d %s'%(name,time.strftime('%d %b %H:%M',t),len(c),len(und),len(und-c),len(c&done),len(mine),'' if mine<=c else 'DECIDED NOT COVERED %d'%len(mine-c)))
+    print('%-16s %-24s %8d %9d %9d %9d %7d %s'%(name,time.strftime('%d %b %H:%M',t or time.gmtime(0)),len(c),len(und),len(und-c),len(c&done),len(mine),'' if mine<=c else 'DECIDED NOT COVERED %d'%len(mine-c)))
     if name!='S0_direct': done|=mine
 extra={i for i,v in dec.items() if v=='TUNE_deep'}
 print('TUNE_deep',extra, 'decided total by macro',len(done|extra))

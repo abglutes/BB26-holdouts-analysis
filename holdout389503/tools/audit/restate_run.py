@@ -20,7 +20,7 @@ dec = {}
 for l in list(open(os.path.join(R, 'lists/decided_cumulative.tsv')))[1:]:
     p = l.rstrip('\n').split('\t'); dec[int(p[0])] = p
 flags = {int(x[0]): dict(zip((3, 4, 6), map(int, x[1:]))) for x in (l.split() for l in list(gzip.open(os.path.join(C, 'static_flags.tsv.gz'), 'rt'))[1:])}
-g3 = set(rd(os.path.join(R, 'sweeps/G3_k6_2p2e8/ids_covered.txt.gz')))
+g3 = set(rd(os.path.join(R, 'sweeps/history/G3_k6_2p2e8/ids_covered.txt.gz')))
 STAGES = ((3, '2e7'), (4, '3e7'), (6, '2.2e8'))
 def needs(i, k):
     d = dec.get(i)

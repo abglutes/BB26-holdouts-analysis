@@ -8,8 +8,8 @@ Work on a list of 389,503 two-state, six-symbol Turing machine holdouts (an unde
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **105,886** (8,044 halting, 97,842 proved non-halting) |
-| remaining | **283,617** (`holdout389503/lists/current_holdout_list.txt.gz`) |
+| decided | **106,041** (8,199 halting, 97,842 proved non-halting) |
+| remaining | **283,462** (`holdout389503/lists/current_holdout_list.txt.gz`) |
 | floor | every remaining machine has been simulated directly and exactly for >= 2,200,000,512 steps |
 
 Machine-readable totals: `holdout389503/STATUS.json`.

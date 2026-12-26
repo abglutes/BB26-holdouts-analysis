@@ -8,32 +8,33 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **105,886** (8,044 halting, 97,842 proved non-halting) = 27.18% |
-| **remaining holdouts** | **283,617** (`lists/current_holdout_list.txt.gz`) |
+| decided | **106,041** (8,199 halting, 97,842 proved non-halting) = 27.22% |
+| **remaining holdouts** | **283,462** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (sweep D5) |
-| halts of machines with 2+ undefined transitions | 83, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+| halts of machines with 2+ undefined transitions | 84, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
 
 ## Sweep history
-In order. H = proved halting, N = proved non-halting; each machine counts for the first sweep that decided it. "Input" is the number of machines the sweep ran on. Parameters are in `sweeps/TABLE.md`.
+Restated in pipeline order (2026-12-26). H = proved halting, N = proved non-halting; each machine counts for the first sweep in this order that reaches it. "Input" is the number of machines still open when the sweep is reached, and every sweep has been run over all of them. This is not strictly the order of work: F1, F2, F5 and G were completed last. Parameters are in `sweeps/TABLE.md`.
 
 | session | sweep | method | input | H | N | core-h | left after | report |
 |---|---|---|---|---|---|---|---|---|
-| 1-2 | S0 | direct, 1e6 steps (records tape extent) | 389,503 | 0 | 0 | 0.8 | | [1](reports/report_session1.md), [2](reports/report_pass1-2_F_S_sweeps.md) |
-| 1-2 | S1-S5 + tuning | macro, early and band sweeps | parts of the list | 2,027 | 3 | 9.0 + tuning | 387,473 | as above |
-| 3 | F1, F2, F5 | macro, k = 3, 4, 6 | whole list (F2: 351,436) | 1,846 | 1 | 122 | 385,626 | [3](reports/report_session3.md) |
-| 3b | G1 | macro k=6, 2.5 s | 100,567 (extent >= 1000) | 1,626 | 1 | 69 | | [G1](reports/report_G1_sweep.md) |
-| 3b | G2, F2b, S3b | macro | the rest of the list | 435 | 0 | 83 | 383,564 | [G2](reports/report_G2_F2b_S3b_final.md) |
-| 4 | H1 | hash-life, 1.3 s | 383,564 | 1,045 | 3 | 139 | 382,516 | [4](reports/report_H1_hashlife.md) |
-| 5 | D5 | direct, 2.2e9 steps, cycler proofs | 382,516 | 787 | 1,461 | 236 | 380,268 | [5](reports/report_session5_direct2.md) |
-| 6 | L1 | learned-DFA FAR | 380,268 | 0 | 81,409 | 14 | 298,859 | [6](reports/report_session6_lfar.md) |
-| 7 | P1 | shape-invariant prover | 298,859 | 0 | 514 | 32 | 298,345 | [7](reports/report_session7_sip.md) |
-| 8 | R1 | inductive rule prover | 298,345 | 21 | 11,362 | 5 | 286,962 | [8](reports/report_session8_rulep.md) |
-| 9 | R2 | rule prover, wider budget | 286,962 | 22 | 1,027 | 37 | 285,913 | [9](reports/report_session9_rulep2.md) |
-| 10 | L2 | learned FAR, wide window | 285,913 | 0 | 1,060 | 9 | 284,853 | [10](reports/report_session10_lfar_wide.md) |
-| 11 | L3 | learned FAR, long history | 284,853 | 0 | 63 | 5 | 284,790 | [11](reports/report_session11_lfar_bigh.md) |
-| 12 | (pilots only) | two-sided FAR | 41,000 sampled | 0 | 0 | ~15 | 284,790 | [12](reports/report_session12_tfar.md) |
-| 13 | C1 | certificate-variation FAR | 284,790 | 0 | 938 | 119 | **283,852** | [13](reports/report_session13_cfar.md) |
-| audit | G3 (38 of 38 chunks) | macro k=6, 2.2e8 iterations | 187,505 | 235 | 0 | 68.3 | 283,617 | [audit](reports/report_audit_macro_coverage.md) |
+| 1-2 | S0 | direct, 1e6 steps (records tape extent) | 389,503 | 0 | 0 | 0.8 | 389,503 | [1](reports/report_session1.md) |
+| 1-3, redone | F1 | macro k=3, 2e7 iterations | 389,503 | 1,336 | 1 | 30.0 | 388,166 | [restatement](reports/report_restatement.md) |
+| 1-3, redone | F2 | macro k=4, 3e7 iterations | 388,166 | 1,536 | 3 | 38.1 | 386,627 | [restatement](reports/report_restatement.md) |
+| 1-3, redone | F5 | macro k=6, 5e7 iterations | 386,627 | 1,310 | 0 | 66.4 | 385,317 | [restatement](reports/report_restatement.md) |
+| 3b, redone | G | macro k=6, 2.2e8 iterations | 385,317 | 2,765 | 2 | 216.7 | 382,550 | [restatement](reports/report_restatement.md) |
+| 4 | H1 | hash-life, 1.3 s | 382,550 | 909 | 3 | 139 | 381,638 | [4](reports/report_H1_hashlife.md) |
+| 5 | D5 | direct, 2.2e9 steps, cycler proofs | 381,638 | 300 | 1,460 | 236 | 379,878 | [5](reports/report_session5_direct2.md) |
+| 6 | L1 | learned-DFA FAR | 379,878 | 0 | 81,409 | 14 | 298,469 | [6](reports/report_session6_lfar.md) |
+| 7 | P1 | shape-invariant prover | 298,469 | 0 | 514 | 32 | 297,955 | [7](reports/report_session7_sip.md) |
+| 8 | R1 | inductive rule prover | 297,955 | 21 | 11,362 | 5 | 286,572 | [8](reports/report_session8_rulep.md) |
+| 9 | R2 | rule prover, wider budget | 286,572 | 22 | 1,027 | 37 | 285,523 | [9](reports/report_session9_rulep2.md) |
+| 10 | L2 | learned FAR, wide window | 285,523 | 0 | 1,060 | 9 | 284,463 | [10](reports/report_session10_lfar_wide.md) |
+| 11 | L3 | learned FAR, long history | 284,463 | 0 | 63 | 5 | 284,400 | [11](reports/report_session11_lfar_bigh.md) |
+| 12 | (pilots only) | two-sided FAR | 41,000 sampled | 0 | 0 | ~15 | | [12](reports/report_session12_tfar.md) |
+| 13 | C1 | certificate-variation FAR | 284,400 | 0 | 938 | 119 | **283,462** | [13](reports/report_session13_cfar.md) |
+
+Core-hours for F1-G are those of the original runs they replace; the fixed-cap re-run behind the restatement took about 80 more. Original block-macro reports: [1-2](reports/report_pass1-2_F_S_sweeps.md), [3](reports/report_session3.md), [G1](reports/report_G1_sweep.md), [G2](reports/report_G2_F2b_S3b_final.md), [audit and G3](reports/report_audit_macro_coverage.md).
 
 ## Findings
 
@@ -42,12 +43,13 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 - **Inductive rules were the second big source.** R1 decided 3.8% of its input at about 2,300 decisions per core-hour, including halts up to 4.4e37 steps.
 - **A learner is limited by what it samples.** Widening the sampled tape from at most 36 to 48-64 cells (L2) found 1,060 more that the L1 settings had missed.
 - **Known certificates transfer between machines** (C1): 0.33% of leftovers accept a DFA learned for another machine, reused directly or combined with a tracker of the last or maximum symbol.
-- **Plain simulation still finds things, slowly.** Hash-life (H1) and direct simulation (D5) reached halts and cyclers that earlier macro sweeps had not.
+- **Plain simulation still finds things, slowly.** Hash-life (H1) and direct simulation (D5) reached 909 and 300 halts that the block-macro stages do not.
+- **Fixed iteration caps beat timers.** Re-run at its full cap, G also reaches 487 of the halts first found by D5 and 136 first found by H1, plus 155 that no sweep had found.
 
 ### Simulation
-- Macro block size matters little at a fixed time budget; iteration budget is the main lever, and yield flattens after about 2 s per machine.
-- Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (G1 1.62% against G2 0.15%). Low extent is not barren with more time: G3 halted another 0.125% of G2's leftovers.
-- Halting times are heavy-tailed. The F sweeps' halts have a median of 2.0e12 steps, and hash-life found halts up to 1e37 and four beyond 2^128.
+- Macro block size matters little at a fixed time budget; iteration budget is the main lever. A 4.4x larger cap at k=6 (F5 to G) more than doubled the k=6 halts.
+- Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (in the original runs, G1 1.62% against G2 0.15%). Low extent is not barren with more time: G3 halted another 0.125% of G2's leftovers.
+- Halting times are heavy-tailed. G's halts have a median of 1.1e12 steps and reach 8.0e15, and hash-life found halts up to 1e37 and four beyond 2^128.
 
 ### Diminishing or zero returns
 - Repeating a method on its own leftovers falls off quickly: R2 (0.37%) after R1, L3 (0.022%) after L2.
@@ -60,13 +62,12 @@ In order. H = proved halting, N = proved non-halting; each machine counts for th
 - Larger exponents and growing-shape lemmas in the rule prover.
 - Many leftovers look Collatz-like, where fixed-shape induction is unlikely to help.
 
-## Block-macro coverage (audited 2026-12-22)
-See `reports/report_audit_macro_coverage.md`.
-- The S, F and G sweeps ran piecemeal, but no leftover was skipped at k=3, k=4 or k=6 up to 600 ms (per the recorded id lists).
-- The original long k=6 run was **not** one setting: 96,347 leftovers had 2.5 s (G1), 187,505 only 1 s (G2).
-- All 5,939 block-macro decisions were re-run and reproduce.
-- **G3 closed that gap** (2026-12-23/24): all 187,505 G2-only leftovers run for 2.2e8 iterations, 235 new halts.
-- Caveat: the 96,347 G1 leftovers still rest on G1's 2.5 s timer, whose iteration reach was not recorded.
+## Block-macro coverage (complete since 2026-12-26)
+See `reports/report_restatement.md`.
+- F1, F2, F5 and G are now one fixed setting each (iteration cap, no timer), and every machine open at each stage was run to that cap.
+- The only machines not run are proven non-halters for which the setting can never output a proof (checked statically from the block table).
+- The earlier piecemeal runs (S1-S5, F, G1-G3) are kept in `sweeps/history/`.
+- Only grid offset 0 is part of the pipeline.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
@@ -88,7 +89,9 @@ Once a sweep has completed **and** every decision has been verified (certificate
 | `lists/decided_by_sweep/<sweep>.tsv` | decided machines by first deciding sweep |
 | `lists/multi_undefined_halts_NOT_enumerated.tsv` | halts of machines with 2+ undefined transitions |
 | `sweeps/TABLE.md` | one row per sweep: parameters, coverage, results, CPU |
-| `sweeps/<name>/` | `summary.json`, `decided.tsv`, `ids_covered.txt.gz`, and certificates where the method produces them |
+| `sweeps/<name>/` | `summary.json`, `decided.tsv`, `ids_covered.txt.gz`, and certificates where the method produces them; for H1 and D5, `decided_as_run.tsv` and `ids_covered` record the run as it happened |
+| `sweeps/history/` | the block-macro runs as they happened (S1-S5, F1, F2, F2b, F5, G1-G3) |
+| `restate/` | raw per-machine rows of the fixed-cap re-run |
 | `verification/` | configs and results of re-runs and certificate checks |
 | `reports/` | session and sweep reports |
 | `tools/bbx/` | engines (direct, macro, hash-life), deciders (`lfar`, `cfar`, `tfar`, `sip.py`, `rulep`, `rulep2`), checkers, `sweep.py` (see its README) |

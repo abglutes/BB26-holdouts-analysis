@@ -1,5 +1,7 @@
 # Audit of the block-macro sweeps (S, F, G; sessions 1-3b), 2026-12-22
 
+> Superseded on 2026-12-26: F1-G were restated as fixed-cap stages (`report_restatement.md`). The sweeps discussed below now live in `sweeps/history/`, and the G1 gap noted at the end is closed.
+
 Question: were these sweeps disjointed, out of order or only partly completed? The answer below is as of the audit; the gap it found was then filled by G3 (last section).
 
 ## Answer

@@ -11,15 +11,22 @@
   "workers": 2,
   "created": "Mon Dec  7 21:22:59 2026"
  },
- "covered": 382516,
- "halts": 787,
- "nonhalts": 1461,
- "undecided": 380268,
+ "covered": 381638,
+ "halts": 300,
+ "nonhalts": 1460,
+ "undecided": 379878,
  "core_hours": 236.29,
- "undecided_reasons": {
-  "steps": 380268
+ "as_run": {
+  "covered": 382516,
+  "halts": 787,
+  "nonhalts": 1461,
+  "undecided": 380268,
+  "verified_independently": 2248,
+  "verified_by_2_or_more": 0,
+  "unverified_ids": [],
+  "undecided_reasons": {
+   "steps": 380268
+  }
  },
- "verified_independently": 2248,
- "verified_by_2_or_more": 0,
- "unverified_ids": []
+ "restated": "covered/halts/nonhalts/undecided are in pipeline order; ids_covered.txt.gz and as_run are the run as it happened"
 }

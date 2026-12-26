@@ -3,10 +3,10 @@
  "role": "FULL SWEEP (recursive inductive rule prover, re-engineered + wider budget)",
  "kind": "full",
  "setting": "--front=1 --ks=4,2,12,6,8,3,1,5,7,9,10,11 --ops=100000 --work=1500000 --blocks=150 --maxrules=400 --tms=60000",
- "covered": 286962,
+ "covered": 286572,
  "halts": 22,
  "nonhalts": 1027,
- "undecided": 285913,
+ "undecided": 285523,
  "core_hours": 37.17,
  "wall_hours": 18.78,
  "workers": 2,
@@ -36,5 +36,12 @@
   "work": 451882,
   "blocks": 343155,
   "overflow": 130894
- }
+ },
+ "as_run": {
+  "covered": 286962,
+  "halts": 22,
+  "nonhalts": 1027,
+  "undecided": 285913
+ },
+ "restated": "covered/halts/nonhalts/undecided are in pipeline order; ids_covered.txt.gz and as_run are the run as it happened"
 }

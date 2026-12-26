@@ -10,10 +10,10 @@
   "workers": 2,
   "created": "Fri Dec 18 09:17:54 2026"
  },
- "covered": 285913,
+ "covered": 285523,
  "halts": 0,
  "nonhalts": 1060,
- "undecided": 284853,
+ "undecided": 284463,
  "core_hours": 9.2,
  "verified_independently": 1060,
  "unverified_ids": [],
@@ -28,5 +28,12 @@
   68,
   169,
   297
- ]
+ ],
+ "as_run": {
+  "covered": 285913,
+  "halts": 0,
+  "nonhalts": 1060,
+  "undecided": 284853
+ },
+ "restated": "covered/halts/nonhalts/undecided are in pipeline order; ids_covered.txt.gz and as_run are the run as it happened"
 }

@@ -1,0 +1,18 @@
+{
+ "name": "F1_k3_2e7",
+ "role": "block-macro stage (restated)",
+ "engine": "macro",
+ "args": "--k=3 --off=0 --ms=20000000",
+ "note": "k=3, 2e7 macro iterations; absorbs S1 and F1",
+ "covered": 389503,
+ "run": 317136,
+ "proven_unreachable_nonhalters": 72367,
+ "halts": 1336,
+ "nonhalts": 1,
+ "undecided": 388166,
+ "core_hours_original_sweeps": 30.0,
+ "original_sweeps": [
+  "S1_macro3",
+  "F1_k3_400"
+ ]
+}

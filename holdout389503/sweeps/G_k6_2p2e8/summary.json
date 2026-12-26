@@ -1,0 +1,19 @@
+{
+ "name": "G_k6_2p2e8",
+ "role": "block-macro stage (restated)",
+ "engine": "macro",
+ "args": "--k=6 --off=0 --ms=220000000",
+ "note": "k=6, 2.2e8 macro iterations; replaces G1, G2 and G3",
+ "covered": 385317,
+ "run": 314269,
+ "proven_unreachable_nonhalters": 71048,
+ "halts": 2765,
+ "nonhalts": 2,
+ "undecided": 382550,
+ "core_hours_original_sweeps": 216.7,
+ "original_sweeps": [
+  "G1_k6_2500",
+  "G2_k6_1000",
+  "G3_k6_2p2e8"
+ ]
+}

@@ -3,10 +3,10 @@
  "role": "FULL SWEEP (certificate variation FAR: transfer + tracker products of all known L1/L2/L3 certificates)",
  "kind": "full",
  "config": "FROZEN SINGLE SETTING (decided 2026-12-19 ~20:45 GMT; same for every machine in the list; sweep must run to completion)\nbinary:   cfar (tools/bbx/cfar.cpp + cfarlib.h)\npool:     pool.txt = 55,480 distinct canonical certificates from L1_lfar + L2_lfar_wide + L3_lfar_bigh (mirror flag dropped), ALL used\nids:      order.ids = all 284,790 undecided ids, shuffled (seed 20261219)\nvariants: base:0.5,last:0.5,max:0.5   (each family uses an independent hash-selected 50% of the pool, identical for every machine)\nframes:   both tape frames (mirror 0/1) per variant;  seed=1;  maxn=500 (product cap in DFA states)\norder:    base, then last, then max; first valid certificate decides the machine (status N), else U\nparts:    2 processes (part 0/2, 1/2), restartable\nRESTART Sun Dec 20 05:57:09 GMT 2026 after session shutdown at 47238 done (same setting)\nRESTART Tue Dec 22 03:40:36 GMT 2026 after 2nd session shutdown at 274189 done (same setting)\n",
- "covered": 284790,
+ "covered": 284400,
  "halts": 0,
  "nonhalts": 938,
- "undecided": 283852,
+ "undecided": 283462,
  "core_hours": 118.5,
  "verified_independently": 938,
  "unverified_ids": [],
@@ -20,5 +20,12 @@
   23,
   64,
   277
- ]
+ ],
+ "as_run": {
+  "covered": 284790,
+  "halts": 0,
+  "nonhalts": 938,
+  "undecided": 283852
+ },
+ "restated": "covered/halts/nonhalts/undecided are in pipeline order; ids_covered.txt.gz and as_run are the run as it happened"
 }

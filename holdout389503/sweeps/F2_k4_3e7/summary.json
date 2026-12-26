@@ -1,0 +1,22 @@
+{
+ "name": "F2_k4_3e7",
+ "role": "block-macro stage (restated)",
+ "engine": "macro",
+ "args": "--k=4 --off=0 --ms=30000000",
+ "note": "k=4, 3e7 macro iterations; absorbs S2, S3, S3b, S4, F2, F2b",
+ "covered": 388166,
+ "run": 316995,
+ "proven_unreachable_nonhalters": 71171,
+ "halts": 1536,
+ "nonhalts": 3,
+ "undecided": 386627,
+ "core_hours_original_sweeps": 38.1,
+ "original_sweeps": [
+  "S2_bandA_k4",
+  "S3_bandC_k4",
+  "S3b_bandC_k4",
+  "S4_ext1131_k4",
+  "F2_k4_300",
+  "F2b_k4_300"
+ ]
+}
