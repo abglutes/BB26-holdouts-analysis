@@ -4,3 +4,8 @@ args:    --k=8 --off=0 --cap=3.5e8 --det=0.75 --win=4096   (cap = block-macro mo
 input:   order.ids.gz = all 283,462 undecided ids shuffled (python random.Random(20261227))
 checks:  every N certificate by tools/bbx/verify_tcyc.cpp; every halt re-run by the reference engine (tools/bbx/verify_halts.py)
 run:     tools/bbx/drive_M1.sh WORKDIR holdout389503   (chunks of 4,000, resumable)
+
+BUG FIX 2026-12-27 (same parameters): chunk 009 stopped on one certificate that failed verify_tcyc (machine 362203; a brute-force
+step-by-step simulation confirmed it was false). fmc.cpp accepted a match when the blank edge had retreated towards the data, where
+comparing only the revisited blocks proves nothing; such matches are now rejected. Chunks 000-008 were not re-run: all 108 of their
+certificates had passed verify_tcyc, and the fixed binary reproduces all 108 identically. 362203 was re-run with the fixed binary.

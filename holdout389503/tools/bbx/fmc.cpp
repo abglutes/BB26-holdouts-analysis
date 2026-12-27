@@ -216,6 +216,9 @@ int main(int argc, char** argv) {
     const E* b = l.tape[beh] + 1; const size_t nb = l.top[beh] - l.tape[beh];
     for (auto& q : S.q) {
       if (!q.valid || q.s != l.s) continue;
+      // The blank edge must not have retreated towards the data: if it did, the machine goes on to read ever further
+      // into the other half-tape, and comparing only the revisited blocks proves nothing.
+      if (d ? l.pos < q.pos : l.pos > q.pos) continue;
       u64 w = (u64)(d ? q.pos - q.far_ : q.far_ - q.pos);   // blocks behind the snapshot position that were revisited
       if (q.cut && w > q.have) continue;
       if (sameTop(q.behind.data(), q.behind.size(), b, nb, w)) {
