@@ -3,6 +3,7 @@
 # Chunk by chunk: run (2 processes, resumable), check every N certificate (verify_tcyc) and re-run every halt
 # (verify_halts.py), then commit and push a checkpoint.  Safe to start again after any shutdown.
 W=$1; S=$2
+NP=${NP:-2}; BBX=${BBX:-/home/claude/bbx/bbx}
 . "$W/setting.env"          # ARGS="--k=.. --cap=.. --det=.."  TRAILER=...
 cd "$W" || exit 1
 say(){ echo "$(date '+%F %T') $*"; }
@@ -25,22 +26,22 @@ for i in $(seq 0 $last); do
   # a chunk already pushed but not yet verified is restored, not re-run
   if [ -s "$C/chunk$c.tsv.gz" ] && [ ! -s chunks/$c.p0 ]; then zcat "$C/chunk$c.tsv.gz" > chunks/$c.p0; fi
   while :; do
-    trim chunks/$c.p0 chunks/$c.p1
-    have=$(cat chunks/$c.p0 chunks/$c.p1 2>/dev/null | cut -f1 | sort -u | wc -l)
+    trim chunks/$c.p[0-9]*
+    have=$(cat chunks/$c.p[0-9]* 2>/dev/null | cut -f1 | sort -u | wc -l)
     [ "$have" -ge "$want" ] && break
     tries=$((tries+1)); [ $tries -gt 6 ] && { say "STOP chunk $c short $have/$want"; exit 1; }
-    cat chunks/$c.p0 chunks/$c.p1 2>/dev/null | cut -f1 > chunks/$c.done
+    cat chunks/$c.p[0-9]* 2>/dev/null | cut -f1 > chunks/$c.done
     grep -vxFf chunks/$c.done chunks/$c.ids > chunks/$c.todo
-    for p in 0 1; do ./fmc_M1 $ARGS --list=list.txt --ids=chunks/$c.todo --out=chunks/$c.p$p --part=$p --nparts=2 2>>fmc.err & done; wait
+    for p in $(seq 0 $((NP-1))); do ./fmc_M1 $ARGS --list=list.txt --ids=chunks/$c.todo --out=chunks/$c.p$p --part=$p --nparts=$NP 2>>fmc.err & done; wait
   done
-  cat chunks/$c.p0 chunks/$c.p1 > chunks/$c.tsv
+  cat chunks/$c.p[0-9]* > chunks/$c.tsv
   gzip -9nc chunks/$c.tsv > "$C/chunk$c.tsv.gz"
   awk -F'\t' '$2=="N"' chunks/$c.tsv > chunks/$c.N
   : > chunks/$c.ver
-  for p in 0 1; do ./verify_tcyc list.txt chunks/$c.N --part=$p --nparts=2 > chunks/$c.ver$p 2>>verify.err & done; wait
-  cat chunks/$c.ver0 chunks/$c.ver1 > chunks/$c.ver
+  for p in $(seq 0 $((NP-1))); do ./verify_tcyc list.txt chunks/$c.N --part=$p --nparts=$NP > chunks/$c.ver$p 2>>verify.err & done; wait
+  cat chunks/$c.ver[0-9]* > chunks/$c.ver
   : > chunks/$c.hver
-  python3 verify_halts.py /home/claude/bbx/bbx list.txt chunks/$c.tsv chunks/$c.hver >> verify.log 2>&1 || { say "STOP chunk $c: halt check failed (see verify.log)"; exit 1; }
+  python3 verify_halts.py "$BBX" list.txt chunks/$c.tsv chunks/$c.hver >> verify.log 2>&1 || { say "STOP chunk $c: halt check failed (see verify.log)"; exit 1; }
   nn=$(wc -l < chunks/$c.N); ok=$(grep -c $'\tOK\t' chunks/$c.ver); bad=$(grep -c $'\tFAIL\t' chunks/$c.ver)
   nh=$(wc -l < chunks/$c.hver); un=$(grep -c UNVERIFIED chunks/$c.hver)
   [ "$((ok+bad))" -eq "$nn" ] || { say "STOP chunk $c: checker covered $((ok+bad))/$nn"; exit 1; }
