@@ -1,5 +1,5 @@
 // verify_tcyc -- independent checker for (translated) cycle certificates:  t1  t2  D.
-// usage: verify_tcyc LIST RESULTS.tsv [--b=5] [--part=p --nparts=n]   (reads N rows: id N steps it "type=.. t1= t2= D= ..")
+// usage: verify_tcyc LIST RESULTS.tsv [--b=8] [--part=p --nparts=n]   (reads N rows: id N steps it "type=.. t1= t2= D= ..")
 // output: id  OK|FAIL  detail
 // Claim checked: with h(t) the head cell at step t, the state at t2 equals the state at t1, h(t2)-h(t1)=D, and the tape
 // relative to the head agrees at t1 and t2 on every cell the machine can reach again from then on:
@@ -22,7 +22,7 @@
 #include <vector>
 typedef __int128 I; typedef unsigned __int128 U;
 
-static int B = 5;
+static int B = 8;
 struct Rule { int write, move, next; bool def; };
 struct Machine { Rule r[2][6]; };
 static bool load(const std::string& s, Machine& m) {
@@ -166,7 +166,7 @@ static bool agree(const View& a, const View& b, U cells) {
 static U num(const std::string& s) { U v = 0; for (char c : s) if (c >= '0' && c <= '9') v = v * 10 + (c - '0'); return v; }
 
 int main(int argc, char** argv) {
-  if (argc < 3) { fprintf(stderr, "usage: verify_tcyc LIST RESULTS [--b=5] [--part=p --nparts=n]\n"); return 2; }
+  if (argc < 3) { fprintf(stderr, "usage: verify_tcyc LIST RESULTS [--b=8] [--part=p --nparts=n]\n"); return 2; }
   int part = 0, nparts = 1;
   for (int i = 3; i < argc; ++i) {
     if (!strncmp(argv[i], "--b=", 4)) B = atoi(argv[i] + 4);
