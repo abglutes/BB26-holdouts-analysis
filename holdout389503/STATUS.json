@@ -1,10 +1,10 @@
 {
  "total": 389503,
- "decided": 106041,
- "halts": 8199,
- "nonhalts": 97842,
- "remaining": 283462,
- "multi_undefined_halts": 84,
+ "decided": 107618,
+ "halts": 8924,
+ "nonhalts": 98694,
+ "remaining": 281885,
+ "multi_undefined_halts": 93,
  "by_sweep": {
   "F1_k3_2e7": 1337,
   "F2_k4_3e7": 1539,
@@ -18,7 +18,8 @@
   "R2_rulep2": 1049,
   "L2_lfar_wide": 1060,
   "L3_lfar_bigh": 63,
-  "C1_cfar": 938
+  "C1_cfar": 938,
+  "M1_fmc_tcyc": 1577
  },
  "uniform_floor_steps_all_remaining": 2200000512,
  "uniform_floor_note": "every one of the remaining holdouts has been simulated directly, exactly, for >= 2,200,000,512 steps (D5 sweep); none ended on a tape cap",
@@ -38,7 +39,9 @@
   "R2_rulep2",
   "L2_lfar_wide",
   "L3_lfar_bigh",
-  "C1_cfar"
+  "C1_cfar",
+  "M1_fmc_tcyc"
  ],
- "block_macro_note": "every machine open at each of F1, F2, F5, G was run to that stage's iteration cap, or (proven non-halters only) shown unable to be decided by it; see reports/report_restatement.md"
+ "block_macro_note": "every machine open at each of F1, F2, F5, G was run to that stage's iteration cap, or (proven non-halters only) shown unable to be decided by it; see reports/report_restatement.md",
+ "session14_note": "M1_fmc_tcyc: block macro with translated-cycler detection over all open machines; see reports/report_session14_fmc_tcyc.md"
 }

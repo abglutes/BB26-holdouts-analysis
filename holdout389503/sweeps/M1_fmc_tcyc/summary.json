@@ -1,0 +1,27 @@
+{
+ "name": "M1_fmc_tcyc",
+ "role": "FULL SWEEP (block macro with generalised translated-cycler detection)",
+ "engine": "fmc",
+ "args": "--k=8 --off=0 --cap=3.5e8 --det=0.75 --win=4096",
+ "covered": 283462,
+ "halts": 725,
+ "nonhalts": 852,
+ "undecided": 281885,
+ "nonhalts_by_type": {
+  "tcyc_L": 410,
+  "tcyc_R": 440,
+  "cycler": 1,
+  "runaway": 1
+ },
+ "undecided_reasons": {
+  "reason=iters": 281855,
+  "reason=runs": 30
+ },
+ "halts_without_second_run": [],
+ "multi_undefined_halts": 9,
+ "halt_steps_min_median_max": [
+  2214155276,
+  169649048737216,
+  22236240974821166
+ ]
+}
