@@ -8,10 +8,10 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **106,041** (8,199 halting, 97,842 proved non-halting) = 27.22% |
-| **remaining holdouts** | **283,462** (`lists/current_holdout_list.txt.gz`) |
+| decided | **107,618** (8,924 halting, 98,694 proved non-halting) = 27.63% |
+| **remaining holdouts** | **281,885** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (sweep D5) |
-| halts of machines with 2+ undefined transitions | 84, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
+| halts of machines with 2+ undefined transitions | 93, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
 
 ## Sweep history
 Restated in pipeline order (2026-12-26). H = proved halting, N = proved non-halting; each machine counts for the first sweep in this order that reaches it. "Input" is the number of machines still open when the sweep is reached, and every sweep has been run over all of them. This is not strictly the order of work: F1, F2, F5 and G were completed last. Parameters are in `sweeps/TABLE.md`.
@@ -32,7 +32,8 @@ Restated in pipeline order (2026-12-26). H = proved halting, N = proved non-halt
 | 10 | L2 | learned FAR, wide window | 285,523 | 0 | 1,060 | 9 | 284,463 | [10](reports/report_session10_lfar_wide.md) |
 | 11 | L3 | learned FAR, long history | 284,463 | 0 | 63 | 5 | 284,400 | [11](reports/report_session11_lfar_bigh.md) |
 | 12 | (pilots only) | two-sided FAR | 41,000 sampled | 0 | 0 | ~15 | | [12](reports/report_session12_tfar.md) |
-| 13 | C1 | certificate-variation FAR | 284,400 | 0 | 938 | 119 | **283,462** | [13](reports/report_session13_cfar.md) |
+| 13 | C1 | certificate-variation FAR | 284,400 | 0 | 938 | 119 | 283,462 | [13](reports/report_session13_cfar.md) |
+| 14 | M1 | block macro k=8 with translated-cycler detection, 3.5e8 moves | 283,462 | 725 | 852 | ~208 | **281,885** | [14](reports/report_session14_fmc_tcyc.md) |
 
 Core-hours for F1-G are those of the original runs they replace; the fixed-cap re-run behind the restatement took about 80 more. Original block-macro reports: [1-2](reports/report_pass1-2_F_S_sweeps.md), [3](reports/report_session3.md), [G1](reports/report_G1_sweep.md), [G2](reports/report_G2_F2b_S3b_final.md), [audit and G3](reports/report_audit_macro_coverage.md).
 
@@ -45,6 +46,8 @@ Core-hours for F1-G are those of the original runs they replace; the fixed-cap r
 - **Known certificates transfer between machines** (C1): 0.33% of leftovers accept a DFA learned for another machine, reused directly or combined with a tracker of the last or maximum symbol.
 - **Plain simulation still finds things, slowly.** Hash-life (H1) and direct simulation (D5) reached 909 and 300 halts that the block-macro stages do not.
 - **Fixed iteration caps beat timers.** Re-run at its full cap, G also reaches 487 of the halts first found by D5 and 136 first found by H1, plus 155 that no sweep had found.
+
+- **Cycle detection inside the block machine is a new proof source** (M1): 852 translated cyclers and similar that every earlier decider had left, plus 725 halts up to 2.2e16 from the longer k=8 run.
 
 ### Simulation
 - Macro block size matters little at a fixed time budget; iteration budget is the main lever. A 4.4x larger cap at k=6 (F5 to G) more than doubled the k=6 halts.
@@ -68,6 +71,7 @@ See `reports/report_restatement.md`.
 - The only machines not run are proven non-halters for which the setting can never output a proof (checked statically from the block table).
 - The earlier piecemeal runs (S1-S5, F, G1-G3) are kept in `sweeps/history/`.
 - Only grid offset 0 is part of the pipeline.
+- M1 (session 14) ran k=8, offset 0, 3.5e8 moves over all machines then open.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
@@ -103,5 +107,5 @@ Once a sweep has completed **and** every decision has been verified (certificate
 ```
 bash tools/bbx/setup.sh /home/claude   # from this folder: builds engines, list, ledger, runs/undecided.ids
 ```
-- Latest sweep driver: `tools/bbx/run_C1.sh` (resumable; its header lists the inputs it needs).
+- Latest sweep driver: `tools/bbx/run_M1.sh` (frozen setting of `M1_fmc_tcyc`, resumable).
 - General driver: `python3 tools/bbx/sweep.py run --name NAME --engine macro --args "--k=6 --off=0 --ms=2e10 --tms=1000" --input ids:FILE`
