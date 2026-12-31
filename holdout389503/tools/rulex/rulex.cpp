@@ -20,7 +20,7 @@
 using std::vector; using std::string;
 typedef long long ll;
 
-static const int NV = 10;
+static const int NV = 14;
 struct Lin {
     ll c; ll a[NV];
     static Lin K(ll v) { Lin l; l.c = v; memset(l.a, 0, sizeof l.a); return l; }
@@ -45,6 +45,12 @@ struct Opt {
     int resmax = 64;
     double tms = 30000;
     int maxshapes = 100000;
+    int nest = 0;          // groups may contain groups, up to this depth
+    int modes = 3;         // closure parameterisations tried
+    int cps = 0;           // closed-set prover: 0 off, else the op number at which it is first tried (and every x4)
+    int cpsm = 32;         // max members
+    int cpsn = 1500;       // max proof-tree nodes per attempt
+    int cpsa = 2;          // anchors passed before a new member is created
 } opt;
 
 // ---------------- machine -----------------
@@ -55,7 +61,7 @@ struct Machine {
     int k; uint32_t nsym; uint32_t pw[13]; std::unordered_map<uint64_t, Tr> big_;
     vector<Tr> tab;
     typedef vector<std::pair<uint32_t, ll>> Word;          // base runs, left to right
-    vector<Word> grp; std::map<Word, uint32_t> gidx; std::unordered_map<uint64_t, GTr> gtab;
+    vector<Word> grp; vector<int> gdepth; std::map<Word, uint32_t> gidx; std::unordered_map<uint64_t, GTr> gtab;
     bool parse(const char* s) {
         for (int i = 0; i < 12; i++) {
             const char* p = s + 3 * i + (i >= 6);
@@ -68,7 +74,7 @@ struct Machine {
     void setk(int k_) {
         k = k_; pw[0] = 1; for (int i = 1; i <= k; i++) pw[i] = pw[i - 1] * 6;
         nsym = pw[k]; if (k <= 6) tab.assign((size_t)nsym * 4, Tr{0, 0, 0, 0}); else { tab.clear(); big_.clear(); }
-        grp.clear(); gidx.clear(); gtab.clear();
+        grp.clear(); gdepth.clear(); gidx.clear(); gtab.clear();
     }
     const Tr& get(int q, int d, uint32_t s) {
         Tr& t = k <= 6 ? tab[(size_t)s * 4 + q * 2 + d] : big_[(uint64_t)s * 4 + q * 2 + d];
@@ -87,9 +93,20 @@ struct Machine {
     }
     uint32_t intern(const Word& w) {
         auto it = gidx.find(w); if (it != gidx.end()) return it->second;
-        uint32_t id = GBASE + grp.size(); grp.push_back(w); gidx.emplace(w, id); return id;
+        uint32_t id = GBASE + grp.size(); int dp = 1; for (auto& r : w) if (r.first >= GBASE) dp = std::max(dp, gdepth[r.first - GBASE] + 1);
+        grp.push_back(w); gdepth.push_back(dp); gidx.emplace(w, id); return id;
     }
     // does one copy of group s, entered in state q facing d, get crossed (leave the far side in state q)?
+    // append a run to a mini stack (a single copy of a group is written out as its runs)
+    bool mput(Word& st, int y, uint32_t w, ll cnt) {
+        if (w >= GBASE && cnt == 1) {
+            const Word g = grp[w - GBASE]; int n = g.size();
+            for (int i = 0; i < n; i++) { const auto& r = y == 0 ? g[i] : g[n - 1 - i]; if (!mput(st, y, r.first, r.second)) return false; }
+            return true;
+        }
+        if (!st.empty() && st.back().first == w) st.back().second += cnt; else st.push_back({w, cnt});
+        return st.back().second <= (1LL << 30) && st.size() <= 200;
+    }
     GTr gget(int q, int d, uint32_t s) {
         uint64_t key = (uint64_t)s * 4 + q * 2 + d;
         auto it = gtab.find(key); if (it != gtab.end()) return it->second;
@@ -107,19 +124,30 @@ struct Machine {
                 }
                 break;
             }
-            uint32_t sym = st[cd].back().first; const Tr tr = get(cq, cd, sym);
-            if (tr.kind != 1) break;
+            uint32_t sym = st[cd].back().first; int nq, nd; uint32_t w; ll we = 1; bool sweep;
+            if (sym >= GBASE) {
+                GTr in = gget(cq, cd, sym);
+                if (in.kind != 1) {                          // take one copy of the inner group apart
+                    if (--st[cd].back().second == 0) st[cd].pop_back();
+                    const Word g2 = grp[sym - GBASE]; int m = g2.size(); bool ok = true;
+                    for (int i = 0; i < m && ok; i++) { const auto& rr = cd == 0 ? g2[i] : g2[m - 1 - i]; ok = mput(st[cd], cd, rr.first, rr.second); }
+                    if (!ok) break; else continue;
+                }
+                nq = cq; nd = cd; w = in.w; we = in.e; sweep = true;
+            } else {
+                const Tr tr = get(cq, cd, sym);
+                if (tr.kind != 1) break;
+                nq = tr.q; nd = tr.d; w = tr.w; sweep = nq == cq && nd == cd;
+            }
             ll cnt = 1;
-            if (tr.q == cq && tr.d == cd) { cnt = st[cd].back().second; st[cd].pop_back(); }
+            if (sweep) { __int128 v = (__int128)st[cd].back().second * we; if (v > (1LL << 30)) break; cnt = (ll)v; st[cd].pop_back(); }
             else {
                 if (--st[cd].back().second == 0) st[cd].pop_back();
-                cq = tr.q; cd = tr.d;
+                cq = nq; cd = nd;
             }
-            int y = 1 - tr.d;
-            if (!st[y].empty() && st[y].back().first == tr.w) st[y].back().second += cnt; else st[y].push_back({tr.w, cnt});
-            if (st[y].back().second > (1LL << 30)) break;
+            if (!mput(st[1 - nd], 1 - nd, w, cnt)) break;
         }
-        gtab.emplace(key, r); return r;
+        gtab[key] = r; return r;
     }
 };
 
@@ -235,7 +263,7 @@ template <class E> static void fold(Machine& M, Cfg<E>& c, int y, Trace* tr) {
     for (;;) {
         vector<Blk<E>>& t = c.t[y]; int n = t.size(); if (n < 2) return;
         uint32_t top = t[n - 1].s; bool done = false;
-        if (top >= GBASE) return;
+        if (top >= GBASE && !opt.nest) return;
         // (a) the top p runs are one more copy of the group below them
         for (int p = 2; p <= opt.fold && p < n && !done; p++) {
             const Blk<E>& b = t[n - p - 1]; if (b.s < GBASE) continue;
@@ -252,13 +280,14 @@ template <class E> static void fold(Machine& M, Cfg<E>& c, int y, Trace* tr) {
         // (b) a new repetition: foldmin copies of p runs
         for (int p = 2; p <= opt.fold && opt.foldmin * p <= n && !done; p++) {
             if (t[n - 1 - p].s != top) continue;
+            int depth = 0;
             bool same = true;
             for (int i = 0; i < p && same; i++) {
-                const Blk<E>& a = t[n - 1 - i]; if (a.s >= GBASE) { same = false; break; }
+                const Blk<E>& a = t[n - 1 - i]; if (a.s >= GBASE) { if (!opt.nest) { same = false; break; } depth = std::max(depth, M.gdepth[a.s - GBASE]); }
                 ll e = cst(a.e); if (e < 1 || e > (1 << 20)) { same = false; break; }
                 for (int r = 1; r < opt.foldmin; r++) { const Blk<E>& o = t[n - 1 - i - r * p]; if (o.s != a.s || cst(o.e) != e) { same = false; break; } }
             }
-            if (!same) continue;
+            if (!same || depth > opt.nest) continue;
             Machine::Word g(p);
             for (int i = 0; i < p; i++) g[i] = y == 0 ? std::make_pair(t[n - p + i].s, cst(t[n - p + i].e)) : std::make_pair(t[n - 1 - i].s, cst(t[n - 1 - i].e));
             if (M.grp.size() >= 4000) return;
@@ -558,12 +587,13 @@ static const ll BIGBASE = 1 << 20;
 static bool try_closure(Ctx& C, const Cfg<Num>& now, const vector<ll>& d, ll period, int mode, Closure& out) {
     vector<Num> cur; flat(now, cur); size_t n = cur.size();
     vector<ll> g(n, 0), base(n, 0); vector<int> var(n, -1); int nv = 0;
-    for (size_t i = 0; i < n; i++) if (d[i] > 0) {
+    if (mode == 3) { for (size_t i = 0; i < n; i++) if (d[i] > 0 || ncmp(cur[i], Num(opt.gen)) >= 0) { if (nv >= NV) return false; var[i] = nv++; g[i] = d[i] > 0 ? d[i] : 1; } }
+    else for (size_t i = 0; i < n; i++) if (d[i] > 0) {
         if (mode == 0) { var[i] = 0; g[i] = d[i]; nv = 1; }                 // tied:  base + d*n
         else { if (nv >= NV) return false; var[i] = nv++; g[i] = mode == 1 ? d[i] : 1; }
     }
     bool huge = false;
-    for (size_t i = 0; i < n; i++) { if (cur[i].small() && cur[i].v < (1LL << 40)) base[i] = cur[i].v; else { huge = true; if (var[i] < 0) return false; } }
+    for (size_t i = 0; i < n; i++) { if (cur[i].small() && cur[i].v < (1LL << 40)) base[i] = (mode == 3 && var[i] >= 0 && d[i] == 0) ? std::max<ll>(1, std::min<ll>(cur[i].v, opt.gen)) : cur[i].v; else { huge = true; if (var[i] < 0) return false; } }
     if (huge) {          // the set may start anywhere below the current member of the same residue class
         if (mode == 0) return false;
         for (size_t i = 0; i < n; i++) if (var[i] >= 0 && !(cur[i].small() && cur[i].v < BIGBASE)) { ll r = nmod(nsub(cur[i], Num(BIGBASE)), g[i]); base[i] = BIGBASE + r; }
@@ -607,7 +637,138 @@ static bool try_closure(Ctx& C, const Cfg<Num>& now, const vector<ll>& d, ll per
     return false;
 }
 
-struct Result { int status; string reason; int k; Trace top; ll pre = 0; bool has_closure = false; Closure cl; ll ops = 0; string info; };
+// ---------------- closed set of parameterised configurations -----------------
+// Members P_j(x) = a block list whose exponents are constants (g==0) or base + g*x_v (independent x_v >= 0).
+// Claim proved: every member runs in >= 1 moves into some member (case splits x=0 | x=1+y and x=g*y+r).
+struct Member { int q, d, nl; vector<uint32_t> sym; vector<ll> base, g; string proof; bool dirty = true; };
+struct Cps {
+    Ctx& C; vector<Member> mem; std::unordered_map<uint64_t, int> at; int nodes = 0; int self = -1; ll spent = 0;
+    Cps(Ctx& c) : C(c) {}
+    static bool anchor(const Cfg<Lin>& c) { return c.t[c.d].empty(); }
+    static uint64_t key(const Cfg<Lin>& c) { return c.shape() ^ ((uint64_t)c.t[0].size() * 0x9e3779b97f4a7c15ULL); }
+    bool same_shape(const Member& m, const Cfg<Lin>& c) const {
+        if (m.q != c.q || m.d != c.d || m.nl != (int)c.t[0].size() || m.sym.size() != (size_t)c.nb()) return false;
+        size_t i = 0; for (int x = 0; x < 2; x++) for (auto& b : c.t[x]) if (b.s != m.sym[i++]) return false;
+        return true;
+    }
+    bool contains(const Member& m, const Cfg<Lin>& c) const {
+        size_t i = 0;
+        for (int x = 0; x < 2; x++) for (auto& b : c.t[x]) {
+            const Lin& e = b.e; ll g = m.g[i], base = m.base[i]; i++;
+            if (!g) { if (e.c != base || !is_const(e)) return false; continue; }
+            if (e.c < base || (e.c - base) % g) return false;
+            for (int v = 0; v < NV; v++) if (e.a[v] % g) return false;
+        }
+        return true;
+    }
+    bool join(Member& m, const Cfg<Lin>& c) {
+        size_t i = 0; int nv = 0;
+        for (int x = 0; x < 2; x++) for (auto& b : c.t[x]) {
+            const Lin& e = b.e; ll g = m.g[i], base = m.base[i];
+            ll nb = std::min(base, e.c), ng = gcdl(gcdl(g, base - nb), e.c - nb);
+            for (int v = 0; v < NV; v++) ng = gcdl(ng, e.a[v]);
+            if (ng) nv++;
+            m.base[i] = nb; m.g[i] = ng; i++;
+        }
+        return nv <= NV;
+    }
+    int create(const Cfg<Lin>& c) {
+        if ((int)mem.size() >= opt.cpsm) return -1;
+        Member m; m.q = c.q; m.d = c.d; m.nl = c.t[0].size(); int nv = 0;
+        for (int x = 0; x < 2; x++) for (auto& b : c.t[x]) {
+            ll g = 0; for (int v = 0; v < NV; v++) g = gcdl(g, b.e.a[v]);
+            if (g) nv++;
+            m.sym.push_back(b.s); m.base.push_back(b.e.c); m.g.push_back(g);
+        }
+        if (nv > NV) return -1;
+        mem.push_back(m); at[key(c)] = mem.size() - 1; return mem.size() - 1;
+    }
+    static bool subst(Cfg<Lin>& c, int v, ll mul, ll add) {         // x_v := mul*x_v + add
+        for (int x = 0; x < 2; x++) for (auto& b : c.t[x]) {
+            __int128 k = (__int128)b.e.c + (__int128)b.e.a[v] * add, a = (__int128)b.e.a[v] * mul;
+            if (k > CAP || a > CAP) return false; b.e.c = (ll)k; b.e.a[v] = (ll)a;
+        }
+        return true;
+    }
+    static void ops_str(string& o, const vector<ll>& v) { o += "\"ops\":["; for (size_t i = 0; i < v.size(); i++) { if (i) o += ','; o += std::to_string(v[i]); } o += ']'; }
+    // run one branch; appends its proof-tree node to o
+    bool explore(Cfg<Lin> c, bool moved, int passed, int depth, int len, string& o) {
+        if (++nodes > opt.cpsn) return false;
+        Trace tr;
+        for (; len < 1500; len++) {
+            C.work++; if (C.over()) return false;
+            if (moved && anchor(c)) {
+                uint64_t k = key(c); auto it = at.find(k); int j = -1;
+                if (it != at.end()) {
+                    if (!same_shape(mem[it->second], c)) return false;
+                    j = it->second;
+                    if (!contains(mem[j], c)) { if (!join(mem[j], c)) return false; mem[j].dirty = true; }
+                } else if (passed >= opt.cpsa) { j = create(c); if (j < 0) return false; }
+                else passed++;
+                if (j >= 0) { o += '{'; ops_str(o, tr.v); o += ",\"to\":" + std::to_string(j) + "}"; return true; }
+                moved = false;           // count each arrival once
+            }
+            C.divv = -1; C.divf = 1;
+            int used = -1; int rc = apply(C, c, used);
+            if (rc == OK) { tr.add(used); moved = true; continue; }
+            if (rc == NONHALT) { tr.add(used); o += '{'; ops_str(o, tr.v); o += ",\"to\":-1}"; return true; }
+            if (rc == AMBIG) return false;
+            if (C.divv >= 0 && C.divf > 1 && C.divf <= 6 && depth < 10) {          // residue split so that a rule can apply
+                int v = C.divv; ll g = C.divf;
+                o += '{'; ops_str(o, tr.v); o += ",\"s\":" + std::to_string(v) + ",\"g\":" + std::to_string(g) + ",\"c\":[";
+                for (ll r = 0; r < g; r++) { Cfg<Lin> b = c; if (!subst(b, v, g, r)) return false; if (r) o += ','; if (!explore(b, moved, passed, depth + 1, len, o)) return false; }
+                o += "]}"; return true;
+            }
+            Cfg<Lin> before = c; size_t mark = tr.v.size(); ll last = mark ? tr.v.back() : 0;
+            int badvar = -1; int st = step(C, c, badvar, &tr);
+            if (st == NONHALT) { return false; }
+            if (st == AMBIG && badvar >= 0 && depth < 12) {                           // x = 0  |  x = 1 + y
+                tr.v.resize(mark); if (mark) tr.v.back() = last;
+                o += '{'; ops_str(o, tr.v); o += ",\"z\":" + std::to_string(badvar) + ",\"c\":[";
+                Cfg<Lin> z = before, p = before; if (!subst(z, badvar, 0, 0) || !subst(p, badvar, 1, 1)) return false;
+                if (!explore(z, moved, passed, depth + 1, len, o)) return false; o += ',';
+                if (!explore(p, moved, passed, depth + 1, len, o)) return false;
+                o += "]}"; return true;
+            }
+            if (st != OK) return false;
+            if (tr.v.size() > mark || (mark && tr.v.back() != last)) moved = true;
+            if (c.nb() > opt.maxblocks) return false;
+        }
+        return false;
+    }
+    bool run(const Cfg<Num>& now, const vector<ll>* seed = 0) {
+        Cfg<Lin> s; s.q = now.q; s.d = now.d;
+        size_t i = 0; int nv = 0;
+        for (int x = 0; x < 2; x++) for (auto& b : now.t[x]) { if (!(b.e.small() && b.e.v < (1LL << 30))) return false; Lin e = Lin::K(b.e.v); if (seed && (*seed)[i] > 0) { if (nv >= NV) return false; e.a[nv++] = (*seed)[i]; } i++; s.push_raw(x, b.s, e); }
+        if (!anchor(s) || create(s) < 0) return false;
+        for (int it = 0; it < 6 * opt.cpsm; it++) {
+            int j = -1; for (size_t i = 0; i < mem.size(); i++) if (mem[i].dirty) { j = i; break; }
+            if (j < 0) return true;
+            mem[j].dirty = false;
+            const Member m = mem[j]; Cfg<Lin> c; c.q = m.q; c.d = m.d; int nv = 0;
+            for (size_t i = 0; i < m.sym.size(); i++) { Lin e = Lin::K(m.base[i]); if (m.g[i]) e.a[nv++] = m.g[i]; c.push_raw((int)i < m.nl ? 0 : 1, m.sym[i], e); }
+            string o; nodes = 0; self = j;
+            bool ok = explore(c, false, 0, 0, 0, o);
+            if (!ok) { if (mem[j].dirty) continue; return false; }
+            mem[j].proof = o;
+        }
+        return false;
+    }
+    string json() const {
+        string s = "{\"members\":[";
+        for (size_t j = 0; j < mem.size(); j++) {
+            const Member& m = mem[j]; if (j) s += ',';
+            s += "{\"q\":" + std::to_string(m.q) + ",\"d\":" + std::to_string(m.d) + ",\"nl\":" + std::to_string(m.nl) + ",\"sym\":[";
+            for (size_t i = 0; i < m.sym.size(); i++) { if (i) s += ','; s += std::to_string(m.sym[i]); }
+            s += "],\"base\":["; for (size_t i = 0; i < m.base.size(); i++) { if (i) s += ','; s += std::to_string(m.base[i]); }
+            s += "],\"g\":["; for (size_t i = 0; i < m.g.size(); i++) { if (i) s += ','; s += std::to_string(m.g[i]); }
+            s += "],\"proof\":" + m.proof + "}";
+        }
+        return s + "]}";
+    }
+};
+
+struct Result { int status; string reason; int k; Trace top; ll pre = 0; bool has_closure = false; Closure cl; ll ops = 0; string info; string cps; };
 
 // micro-simulate until the head crosses a block boundary congruent to off (mod k); load the tape as blocks
 static bool preload(Ctx& C, Cfg<Num>& c, int k, int off, ll& pre) {
@@ -670,6 +831,15 @@ static inline bool smalldiff(const Num& a, const Num& b, ll& d) {
     Num u = nsub(a, b); if (!u.small() || u.v <= -(1LL << 40) || u.v >= (1LL << 40)) return false; d = u.v; return true;
 }
 
+static bool try_cps(Ctx& C, const Cfg<Num>& c, Result& R, const vector<ll>* seed = 0) {
+    if (!c.t[c.d].empty()) return false;
+    ll w0 = C.work, lim = opt.work; bool ok = false;
+    opt.work = w0 + lim / 3;                         // an attempt gets at most a third of the per-k work budget
+    { Cps P(C); ok = P.run(c, seed); if (ok) R.cps = P.json(); }
+    opt.work = lim;
+    return ok;
+}
+
 static void run_k(Ctx& C, int k, int off, Result& R) {
     R.status = 'U'; R.k = k; R.reason = "ops";
     C.M.setk(k); C.dups = 0; C.rules.clear(); C.idx.clear(); C.work = 0;
@@ -677,6 +847,8 @@ static void run_k(Ctx& C, int k, int off, Result& R) {
     if (off && !preload(C, c, k, off, R.pre)) { R.reason = "nopre"; return; }
     g_shapes.clear(std::max({3, opt.hist, 2 * opt.lags}));
     vector<Num> ex; vector<ll> d; int badvar;
+    ll nextcps = opt.cps ? opt.cps : (1LL << 60);
+    int seeded = 0;
     for (ll op = 0; op < opt.ops; op++) {
         C.work++;
         if (C.over()) { R.reason = "work"; break; }
@@ -692,6 +864,10 @@ static void run_k(Ctx& C, int k, int off, Result& R) {
             if (st != OK) { R.reason = "giveup"; break; }
         }
         if (c.nb() > opt.maxblocks) { R.reason = "blocks"; break; }
+        if (op >= nextcps && c.t[c.d].empty()) {
+            if (try_cps(C, c, R)) { R.status = 'N'; R.reason = "cps"; return; }
+            nextcps = op * 4 + 1;
+        }
         if ((int)g_shapes.used >= opt.maxshapes) g_shapes.clear(g_shapes.hcap);
         uint64_t sh = c.shape();
         ShapeInfo& S = g_shapes.get(sh);
@@ -760,9 +936,13 @@ static void run_k(Ctx& C, int k, int off, Result& R) {
                         // folds recorded after the final step belong to it; folds preceding the segment do not
                         std::reverse(rev.begin(), rev.end()); R.cl.ops = rev; return;
                     }
-                    for (int mode = 0; mode < 3 && !got; mode++) got = try_closure(C, c, dd, op - P.op, mode, R.cl);
+                    for (int mode = 0; mode < opt.modes && !got; mode++) got = try_closure(C, c, dd, op - P.op, mode, R.cl);
                 }
                 if (got) { R.status = 'N'; R.reason = "closure"; R.has_closure = true; return; }
+                if (opt.cps && seeded < 12 && c.t[c.d].empty() && nh && S.hist.back().ex.size() == n) {        // closure with case splits
+                    vector<ll> dd(n); bool ok = true, any = false; for (size_t i = 0; i < n; i++) { if (!smalldiff(ex[i], S.hist.back().ex[i], dd[i]) || dd[i] < 0) { ok = false; break; } if (dd[i]) any = true; }
+                    if (ok && any) { seeded++; if (try_cps(C, c, R, &dd)) { R.status = 'N'; R.reason = "cps"; return; } }
+                }
                 S.ctries++; S.nextc = op + (ll)(4 << std::min(S.ctries, 20));
             }
         }
@@ -777,12 +957,16 @@ static string certificate(Ctx& C, Result& R, ll id, const string& code) {
     vector<char> need(C.rules.size(), 0);
     for (ll v : R.top.v) if (v >= 0 && v < F_FOLD) need[v] = 1;
     if (R.has_closure) for (ll v : R.cl.ops) if (v >= 0 && v < F_FOLD) need[v] = 1;
+    bool all = !R.cps.empty();            // closed-set proof trees refer to rules by their number
+    if (all) for (auto& v : need) v = 1;
     for (int i = (int)C.rules.size() - 1; i >= 0; i--) if (need[i]) for (ll v : C.rules[i].ops) if (v >= 0 && v < F_FOLD) need[v] = 1;
     vector<int> map(C.rules.size(), -1); int m = 0; for (size_t i = 0; i < need.size(); i++) if (need[i]) map[i] = m++;
     auto remap = [&](const vector<ll>& v) { vector<ll> w = v; for (ll& x : w) if (x >= 0 && x < F_FOLD) x = map[x]; return w; };
     string s = "{\"id\":" + std::to_string(id) + ",\"code\":\"" + code + "\",\"status\":\"" + (char)R.status + "\",\"k\":" + std::to_string(R.k) + ",\"reason\":\"" + R.reason + "\",\"pre\":" + std::to_string(R.pre) + ",\"foldmin\":" + std::to_string(opt.foldmin);
     s += ",\"groups\":[";
     for (size_t i = 0; i < C.M.grp.size(); i++) { if (i) s += ','; s += '['; for (size_t j = 0; j < C.M.grp[i].size(); j++) { if (j) s += ','; s += "[" + std::to_string(C.M.grp[i][j].first) + "," + std::to_string(C.M.grp[i][j].second) + "]"; } s += ']'; }
+    s += "],\"sweeps\":[";
+    { bool f1 = true; for (auto& kv : C.M.gtab) if (kv.second.kind == 1) { if (!f1) s += ','; f1 = false; uint64_t key = kv.first; s += "[" + std::to_string((key >> 1) & 1) + "," + std::to_string(key & 1) + "," + std::to_string(key / 4 - GBASE) + "," + std::to_string(kv.second.w) + "," + std::to_string(kv.second.e) + "]"; } }
     s += "],\"rules\":[";
     bool first = true;
     for (size_t i = 0; i < C.rules.size(); i++) if (need[i]) {
@@ -802,6 +986,7 @@ static string certificate(Ctx& C, Result& R, ll id, const string& code) {
         s += "],\"g\":["; for (size_t i = 0; i < R.cl.g.size(); i++) { if (i) s += ','; s += std::to_string(R.cl.g[i]); }
         s += "],\"ops\":"; jops(s, remap(R.cl.ops)); s += '}';
     }
+    if (!R.cps.empty()) s += ",\"cps\":" + R.cps;
     s += "}\n"; return s;
 }
 
@@ -821,6 +1006,10 @@ int main(int argc, char** argv) {
         else if (k == "--geo") opt.geo = atoi(v.c_str()); else if (k == "--res") opt.res = atoi(v.c_str());
         else if (k == "--resmax") opt.resmax = atoi(v.c_str()); else if (k == "--maxbits") MAXBITS = atol(v.c_str());
         else if (k == "--maxshapes") opt.maxshapes = atoi(v.c_str());
+        else if (k == "--nest") opt.nest = atoi(v.c_str());
+        else if (k == "--modes") opt.modes = atoi(v.c_str());
+        else if (k == "--cps") opt.cps = atoi(v.c_str()); else if (k == "--cpsm") opt.cpsm = atoi(v.c_str());
+        else if (k == "--cpsn") opt.cpsn = atoi(v.c_str()); else if (k == "--cpsa") opt.cpsa = atoi(v.c_str());
         else { fprintf(stderr, "unknown option %s\n", a.c_str()); return 2; }
     }
     if (certf.empty()) certf = out + ".cert.jsonl";

@@ -14,12 +14,13 @@ A certificate is (block size k, group table, rules, top trace, optional closure)
    reached configuration.      H: the next macro step from the reached configuration hits the undefined cell.
 Usage: verify_rulex.py CERTS.jsonl[.gz] [--jobs N] [--out results.tsv]"""
 import sys, json, gzip, argparse
+from math import gcd
 
 sys.set_int_max_str_digits(0) if hasattr(sys, 'set_int_max_str_digits') else None
 GBASE = 3000000000
 F_FOLD, F_UNFOLD = 1 << 40, 1 << 41
-W = 11
-MAXBITS = 4_000_000
+W = 15
+MAXBITS = 200_000
 
 
 class Bad(Exception):
@@ -65,6 +66,167 @@ def const_value(a):
     if type(a) is tuple:
         return a[0] if not any(a[1:]) else None
     return a
+
+
+def mbits(v):
+    need(type(v) is int, 'formula coefficient')
+    return abs(v).bit_length()
+
+
+class F:
+    """exact value (c0 + sum c * m**E) / den with E a positive int or F.  Own implementation (not num.h)."""
+    __slots__ = ('c0', 't', 'den')
+
+    def __init__(self, c0, terms, den):
+        self.c0, self.t, self.den = c0, terms, den          # terms: {(m, E): c}
+
+    def key(self):
+        return (self.c0, self.den, frozenset(self.t.items()))
+
+    def __hash__(self):
+        return hash(self.key())
+
+    def __eq__(self, o):
+        if type(o) is F:
+            if self.key() == o.key():
+                return True
+        d = self - o
+        return type(d) is int and d == 0
+
+    @staticmethod
+    def make(c0, terms, den):
+        terms = {k: c for k, c in terms.items() if c != 0}
+        if not terms:
+            need(c0 % den == 0, 'formula not integral')
+            return c0 // den
+        need(len(terms) <= 24, 'formula too long')
+        return F(c0, terms, den)
+
+    @staticmethod
+    def parts(x):
+        return (x.c0, x.t, x.den) if type(x) is F else (x, {}, 1)
+
+    def __add__(self, o):
+        a0, at, ad = F.parts(self)
+        b0, bt, bd = F.parts(o)
+        den = ad * bd // gcd(ad, bd)
+        x, y = den // ad, den // bd
+        t = {k: c * x for k, c in at.items()}
+        for k, c in bt.items():
+            t[k] = t.get(k, 0) + c * y
+        return F.make(a0 * x + b0 * y, t, den)
+    __radd__ = __add__
+
+    def __neg__(self):
+        return F(-self.c0, {k: -c for k, c in self.t.items()}, self.den)
+
+    def __sub__(self, o):
+        return self + (-o)
+
+    def __rsub__(self, o):
+        return (-self) + o
+
+    def __mul__(self, o):
+        a0, at, ad = F.parts(self)
+        b0, bt, bd = F.parts(o)
+        t = {}
+        for k, c in at.items():
+            t[k] = t.get(k, 0) + c * b0
+        for k, c in bt.items():
+            t[k] = t.get(k, 0) + c * a0
+        for (m, e), c in at.items():
+            for (m2, e2), c2 in bt.items():
+                need(m == m2, 'product of different bases')
+                k = (m, e + e2)
+                t[k] = t.get(k, 0) + c * c2
+        return F.make(a0 * b0, t, ad * bd)
+    __rmul__ = __mul__
+
+    def __mod__(self, M):
+        need(type(M) is int and M > 0, 'modulus')
+        mm = M * self.den
+        need(mm <= 1 << 44, 'modulus too large')
+        s = self.c0 % mm
+        for (m, e), c in self.t.items():
+            s = (s + c * powmod(m, e, mm)) % mm
+        need(s % self.den == 0, 'formula not integral')
+        return s // self.den
+
+    def __floordiv__(self, g):
+        need(type(g) is int and g > 0, 'divisor')
+        y = self - (self % g)
+        if type(y) is int:
+            return y // g
+        return F.make(y.c0, y.t, y.den * g)
+
+    def sign(self):
+        """sign of the value: needs one power that provably exceeds all the rest together"""
+        bound = 16 + max([mbits(self.c0)] + [mbits(c) for c in self.t.values()])
+        for (m, e), c in self.t.items():
+            if less(e, bound):
+                continue
+            for (m2, e2), _ in self.t.items():
+                if (m2, e2) == (m, e):
+                    continue
+                r, p = 1, m
+                while p < m2:
+                    p, r = p * m, r + 1
+                if less(e, e2 * r + bound):
+                    break
+            else:
+                return 1 if c > 0 else -1
+        raise Bad('formula order undecidable')
+
+    def __lt__(self, o):
+        d = self - o
+        return d < 0 if type(d) is int else d.sign() < 0
+
+    def __gt__(self, o):
+        d = self - o
+        return d > 0 if type(d) is int else d.sign() > 0
+
+    def __le__(self, o):
+        return not self > o
+
+    def __ge__(self, o):
+        return not self < o
+
+
+def less(a, b):
+    return a < b
+
+
+def powmod(m, e, M):
+    if type(e) is int:
+        need(e >= 0, 'negative exponent')
+        return pow(m, e, M)
+    need(M <= 1 << 22 and e > 64, 'formula modulus')
+    if M == 1:
+        return 0
+    seen, seq, cur = {}, [], 1
+    while cur not in seen:
+        seen[cur] = len(seq)
+        seq.append(cur)
+        cur = cur * m % M
+    pre = seen[cur]
+    per = len(seq) - pre
+    return seq[pre + ((e % per) - pre) % per]
+
+
+def power(m, k):
+    """m**k, kept as a formula when the integer would be too large"""
+    if type(k) is int and k * m.bit_length() <= MAXBITS:
+        return m ** k
+    base, p = m, 1
+    for b in range(2, m):
+        t, n = m, 0
+        while t % b == 0:
+            t //= b
+            n += 1
+        if t == 1 and n > 1:
+            base, p = b, n
+            break
+    return F(0, {(base, k * p): 1}, 1)
 
 
 class Machine:
@@ -122,28 +284,6 @@ class Machine:
             self.memo[key] = r
         return r
 
-    def group(self, q, d, g, runs):
-        """is one copy of the group crossed (left on the far side in the entry state)? -> output runs or None"""
-        key = (q, d, g)
-        if key not in self.gmemo:
-            total = sum(n for _, n in runs)
-            need(total * self.k <= 2_000_000, 'group too long')
-            cells = bytearray()
-            for s, n in runs:
-                cells.extend(self.cells_of(s) * n)
-            r = self.run_cells(cells, q, d)
-            out = None
-            if r == ('ok', d, q):
-                out = []
-                for i in range(0, len(cells), self.k):
-                    v = sum(c * 6 ** j for j, c in enumerate(cells[i:i + self.k]))
-                    if out and out[-1][0] == v:
-                        out[-1] = (v, out[-1][1] + 1)
-                    else:
-                        out.append((v, 1))
-                out = tuple(out)
-            self.gmemo[key] = out
-        return self.gmemo[key]
 
 
 class Conf:
@@ -156,15 +296,37 @@ class Ctx:
     def __init__(self, cert):
         self.M = Machine(cert['code'], cert['k'])
         self.groups = []
-        for g in cert['groups']:
+        self.cells = []
+        for gi, g in enumerate(cert['groups']):
             runs = tuple((int(s), int(n)) for s, n in g)
-            need(runs and all(0 <= s < 6 ** self.M.k and n >= 1 for s, n in runs), 'bad group')
+            need(runs and all((0 <= s < 6 ** self.M.k or GBASE <= s < GBASE + gi) and n >= 1 for s, n in runs), 'bad group')
             self.groups.append(runs)
-        self.gid = {g: i for i, g in enumerate(self.groups)}
-        need(len(self.gid) == len(self.groups), 'duplicate group')
+            cells = bytearray()
+            for s, n in runs:
+                cells.extend(self.word(s, n))
+            self.cells.append(bytes(cells))
+        # sweep table: [state, dir, group, output symbol, count] -- each entry is simulated at cell level
+        self.sweeps = {}
+        for q, d, g, w, e in cert['sweeps']:
+            need(q in (0, 1) and d in (0, 1) and 0 <= g < len(self.groups) and e >= 1, 'sweep entry')
+            cells = bytearray(self.cells[g])
+            need(self.M.run_cells(cells, q, d) == ('ok', d, q), 'group does not sweep')
+            need(cells == self.word(w, e), 'sweep output differs')
+            self.sweeps[q, d, g] = (w, e)
         self.rules = []
         self.foldmin = cert.get('foldmin', 2)
         need(self.foldmin >= 2, 'foldmin')
+
+    def word(self, s, n):
+        """cells of s repeated n times (s: a block or an already listed group)"""
+        if s >= GBASE:
+            need(s - GBASE < len(self.cells), 'unknown group')
+            one = self.cells[s - GBASE]
+        else:
+            need(0 <= s < 6 ** self.M.k, 'symbol')
+            one = bytes(self.M.cells_of(s))
+        need(len(one) * n <= 2_000_000, 'group too long')
+        return one * n
 
     def runs(self, sym):
         g = sym - GBASE
@@ -202,14 +364,9 @@ class Ctx:
         sym = st[-1][0] if st else 0
         times_each = 1
         if sym >= GBASE:
-            out = self.M.group(c.q, c.d, sym - GBASE, self.runs(sym))
-            need(out is not None, 'group does not sweep')
+            need((c.q, c.d, sym - GBASE) in self.sweeps, 'group step without a sweep entry')
+            w, times_each = self.sweeps[c.q, c.d, sym - GBASE]
             nd, nq, sweep = c.d, c.q, True
-            if len(out) == 1:
-                w, times_each = out[0]
-            else:
-                need(out in self.gid, 'output group missing')
-                w = GBASE + self.gid[out]
         else:
             r = self.M.block(c.q, c.d, sym)
             if r[0] == 'halt':
@@ -311,9 +468,8 @@ class Ctx:
             sym, e = c.side[x][idx]
             if mult != 1:
                 need(not symbolic, 'geometric rule inside a proof')
-                need(k * mult.bit_length() <= MAXBITS, 'TOOBIG')
-                pw = mult ** k
-                e = pw * e + dl * (pw - 1) // (mult - 1)
+                pw = power(mult, k)
+                e = pw * e + (pw - 1) * dl // (mult - 1)
             else:
                 e = add(e, times(k, dl))
             need(positive(e), 'exponent left positive range')
@@ -454,6 +610,87 @@ def check_closure(ctx, c, cl):
             need(images.setdefault(v, y) == y, 'closure tie broken')
 
 
+def check_cps(ctx, c, cps):
+    """closed set: every member P(x), all x >= 0, runs in >= 1 moves into some member; c is in member 0"""
+    mem = cps['members']
+    need(mem, 'no members')
+
+    def generic(m):
+        q, d, nl = m['q'], m['d'], m['nl']
+        sym, base, g = m['sym'], m['base'], m['g']
+        need(q in (0, 1) and d in (0, 1) and len(sym) == len(base) == len(g) and 0 <= nl <= len(sym), 'member')
+        ex, nv = [], 0
+        for b, s in zip(base, g):
+            need(type(b) is int and type(s) is int and b >= 1 and s >= 0, 'member exponent')
+            e = [b] + [0] * (W - 1)
+            if s:
+                nv += 1
+                need(nv < W, 'member variables')
+                e[nv] = s
+            ex.append(tuple(e))
+        pairs = list(zip(sym, ex))
+        return Conf(q, d, [pairs[:nl], pairs[nl:]], [True, True])
+
+    def inside(conf, m):
+        if conf.q != m['q'] or conf.d != m['d'] or len(conf.side[0]) != m['nl']:
+            return False
+        flat = conf.side[0] + conf.side[1]
+        if [s for s, _ in flat] != m['sym']:
+            return False
+        for (_, e), b, g in zip(flat, m['base'], m['g']):
+            if type(e) is int:
+                e = K(e)
+            if not g:
+                if e != K(b):
+                    return False
+            else:
+                y = shift(e, -b)
+                if min(y) < 0 or any(a % g for a in y):
+                    return False
+        return True
+
+    def subst(conf, v, mul, add_):
+        side = []
+        for x in (0, 1):
+            out = []
+            for s, e in conf.side[x]:
+                e = list(e)
+                e[0] += e[v + 1] * add_
+                e[v + 1] *= mul
+                out.append((s, tuple(e)))
+            side.append(out)
+        return Conf(conf.q, conf.d, side, [True, True])
+
+    need(inside(c, mem[0]), 'reached configuration not in the set')
+    count = [0]
+    for m in mem:
+        stack = [(generic(m), m['proof'], 0)]
+        while stack:
+            conf, node, real = stack.pop()
+            count[0] += 1
+            need(count[0] < 200000, 'proof tree too large')
+            r, forever = ctx.replay(conf, node['ops'], K(1))
+            real += r
+            if forever:
+                need(node.get('to') == -1, 'infinite rule inside a case split')
+                continue
+            if 'to' in node:
+                j = node['to']
+                need(0 <= j < len(mem) and real >= 1, 'no progress')
+                need(inside(conf, mem[j]), 'leaf not inside its member')
+                continue
+            if 'z' in node:
+                v = node['z']
+                need(0 <= v < W - 1 and len(node['c']) == 2, 'split')
+                stack.append((subst(conf, v, 0, 0), node['c'][0], real))
+                stack.append((subst(conf, v, 1, 1), node['c'][1], real))
+            else:
+                v, g = node['s'], node['g']
+                need(0 <= v < W - 1 and g >= 2 and len(node['c']) == g, 'residue split')
+                for r_ in range(g):
+                    stack.append((subst(conf, v, g, r_), node['c'][r_], real))
+
+
 def check(cert):
     ctx = Ctx(cert)
     for r in cert['rules']:
@@ -469,6 +706,9 @@ def check(cert):
         need(ctx.macro(c, 1) == 'halt', 'does not halt')
     elif reason == 'runaway':
         need(ctx.macro(c, 1) == 'forever', 'no runaway')
+    elif reason == 'cps':
+        need(status == 'N', 'unknown claim')
+        check_cps(ctx, c, cert['cps'])
     else:
         need(status == 'N' and reason in ('closure', 'cycle'), 'unknown claim')
         check_closure(ctx, c, cert['closure'])
@@ -481,7 +721,7 @@ def one(line):
         check(cert)
         return (cert['id'], cert['status'], 'OK', '')
     except Bad as e:
-        return (cert['id'], cert['status'], 'TOOBIG' if str(e) == 'TOOBIG' else 'BAD', str(e))
+        return (cert['id'], cert['status'], 'BAD', str(e))
     except Exception as e:
         return (cert['id'], cert['status'], 'BAD', repr(e))
 
