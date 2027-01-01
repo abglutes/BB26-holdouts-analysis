@@ -325,7 +325,7 @@ class Ctx:
         else:
             need(0 <= s < 6 ** self.M.k, 'symbol')
             one = bytes(self.M.cells_of(s))
-        need(len(one) * n <= 2_000_000, 'group too long')
+        need(len(one) * n <= 40_000_000, "group too long")
         return one * n
 
     def runs(self, sym):

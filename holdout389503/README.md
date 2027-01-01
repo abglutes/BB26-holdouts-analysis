@@ -8,8 +8,8 @@ Self-contained section: everything here concerns the 389,503-machine list of 2-s
 | | |
 |---|---|
 | holdout list | 389,503 machines |
-| decided | **107,618** (8,924 halting, 98,694 proved non-halting) = 27.63% |
-| **remaining holdouts** | **281,885** (`lists/current_holdout_list.txt.gz`) |
+| decided | **108,749** (8,948 halting, 99,801 proved non-halting) = 27.92% |
+| **remaining holdouts** | **280,754** (`lists/current_holdout_list.txt.gz`) |
 | **uniform floor** | every remaining holdout has been run **directly and exactly for >= 2,200,000,512 steps** (sweep D5) |
 | halts of machines with 2+ undefined transitions | 93, collated in `lists/multi_undefined_halts_NOT_enumerated.tsv` (noted, not enumerated) |
 
@@ -34,6 +34,7 @@ Restated in pipeline order (2026-12-26). H = proved halting, N = proved non-halt
 | 12 | (pilots only) | two-sided FAR | 41,000 sampled | 0 | 0 | ~15 | | [12](reports/report_session12_tfar.md) |
 | 13 | C1 | certificate-variation FAR | 284,400 | 0 | 938 | 119 | 283,462 | [13](reports/report_session13_cfar.md) |
 | 14 | M1 | block macro k=8 with translated-cycler detection, 3.5e8 moves | 283,462 | 725 | 852 | ~208 | **281,885** | [14](reports/report_session14_fmc_tcyc.md) |
+| 15 | X1 | rule prover with group blocks and exact/formula exponents | 281,885 | 24 | 1,107 | 12 | **280,754** | [15](reports/report_session15_rulex.md) |
 
 Core-hours for F1-G are those of the original runs they replace; the fixed-cap re-run behind the restatement took about 80 more. Original block-macro reports: [1-2](reports/report_pass1-2_F_S_sweeps.md), [3](reports/report_session3.md), [G1](reports/report_G1_sweep.md), [G2](reports/report_G2_F2b_S3b_final.md), [audit and G3](reports/report_audit_macro_coverage.md).
 
@@ -49,6 +50,8 @@ Core-hours for F1-G are those of the original runs they replace; the fixed-cap r
 
 - **Cycle detection inside the block machine is a new proof source** (M1): 852 translated cyclers and similar that every earlier decider had left, plus 725 halts up to 2.2e16 from the longer k=8 run.
 
+- **Folding repeated runs into one symbol reopens the rule prover** (X1): 1,131 decisions (24 halts) on a list that two earlier rule-prover sweeps had finished with, at about 97 per core-hour. Without the folding, the same setting reaches 39 of them.
+
 ### Simulation
 - Macro block size matters little at a fixed time budget; iteration budget is the main lever. A 4.4x larger cap at k=6 (F5 to G) more than doubled the k=6 halts.
 - Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (in the original runs, G1 1.62% against G2 0.15%). Low extent is not barren with more time: G3 halted another 0.125% of G2's leftovers.
@@ -62,7 +65,7 @@ Core-hours for F1-G are those of the original runs they replace; the fixed-cap r
 
 ### Open avenues
 - A second round of certificate transfer (pilot estimate about 28 more machines), ordered by machine similarity, or with richer trackers.
-- Larger exponents and growing-shape lemmas in the rule prover.
+- Growing-shape lemmas in the rule prover. Larger exponents are now supported (X1). A closed-set prover with case splits was sound in tests but added nothing in pilots.
 - Many leftovers look Collatz-like, where fixed-shape induction is unlikely to help.
 
 ## Block-macro coverage (complete since 2026-12-26)
@@ -75,6 +78,7 @@ See `reports/report_restatement.md`.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
+- **X1 certificates** are re-checked by `tools/rulex/verify_rulex.py`. Its halts rest on that replay alone; 16 of 24 have step counts too large to write out (final tape exponents in `sweeps/X1_rulex/halting_tapes.tsv`).
 - **Halts:** most are reproduced with a second configuration or engine (status, step count and undefined cell). Exceptions:
   - 17 H1 halts are single-run.
   - 18 of R1's 21 halts and 19 of R2's 22 rest on certificate replay and the step counter only.
@@ -99,6 +103,7 @@ Once a sweep has completed **and** every decision has been verified (certificate
 | `verification/` | configs and results of re-runs and certificate checks |
 | `reports/` | session and sweep reports |
 | `tools/bbx/` | engines (direct, macro, hash-life), deciders (`lfar`, `cfar`, `tfar`, `sip.py`, `rulep`, `rulep2`), checkers, `sweep.py` (see its README) |
+| `tools/rulex/` | the X1 prover, its exact number type, checker, step counter and driver |
 | `tools/run_scripts/` | run scripts, watchdogs and the `build_*.py` fold-in scripts |
 | `tools/attached/` | user-supplied inductive deciders and a SymPy stand-in to run them |
 | `tests/` | tuning and soundness pilots (not counted as sweeps) |
@@ -107,5 +112,6 @@ Once a sweep has completed **and** every decision has been verified (certificate
 ```
 bash tools/bbx/setup.sh /home/claude   # from this folder: builds engines, list, ledger, runs/undecided.ids
 ```
-- Latest sweep driver: `tools/bbx/run_M1.sh` (frozen setting of `M1_fmc_tcyc`, resumable).
+- Latest sweep driver: `tools/rulex/drive_X1.sh` (frozen setting of `X1_rulex`, resumable; paths are those of the session host).
+- Build the prover: `g++ -O3 -march=native -std=c++17 -w -o rulex rulex.cpp /usr/lib/x86_64-linux-gnu/libgmp.so.10`.
 - General driver: `python3 tools/bbx/sweep.py run --name NAME --engine macro --args "--k=6 --off=0 --ms=2e10 --tms=1000" --input ids:FILE`

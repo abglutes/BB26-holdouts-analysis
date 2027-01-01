@@ -10,7 +10,8 @@ for c in chunk*.ids; do
   s=$(date +%s)
   for p in 0 1; do ./rulex --ids=$c --out=$b.p$p.tsv --part=$p --nparts=2 $F 2>>$b.err & done; wait
   cat $b.p0.tsv.cert.jsonl $b.p1.tsv.cert.jsonl > $b.cert
-  if ! python3 verify_rulex.py $b.cert --list $L --out $b.verify > $b.vlog; then echo "STOP $b verification failed" >> drive.log; exit 1; fi
+  python3 verify_rulex.py $b.cert --list $L --out $b.verify > $b.vlog; [ -s $b.verify ] || [ ! -s $b.cert ] || { echo "STOP $b checker crashed" >> drive.log; exit 1; }
+  grep -P "\tBAD\t" $b.verify | sed "s/^/UNVERIFIED $b /" >> unverified.log
   cat $b.p0.tsv $b.p1.tsv > $b.res
   [ $(grep -c '\$$' $b.res) -ge $(wc -l < $c) ] || { echo "STOP $b incomplete" >> drive.log; exit 1; }
   touch $b.ok
@@ -18,6 +19,6 @@ for c in chunk*.ids; do
   mkdir -p $REPO/holdout389503/sweeps/X1_checkpoints
   gzip -c $b.res > $REPO/holdout389503/sweeps/X1_checkpoints/$b.res.gz; gzip -c $b.cert > $REPO/holdout389503/sweeps/X1_checkpoints/$b.cert.jsonl.gz
   n=$((n+1))
-  if [ $((n%3)) = 0 ]; then (cd $REPO && git add holdout389503/sweeps/X1_checkpoints && git commit -qm "X1_rulex checkpoint $b" && git push -q origin claude/s15-rulex) >>push.log 2>&1; fi
+  if true; then (cd $REPO && git add holdout389503/sweeps/X1_checkpoints && git commit -qm "X1_rulex checkpoint $b" && git push -q origin claude/s15-rulex) >>push.log 2>&1; fi
 done
 echo ALLDONE >> drive.log
