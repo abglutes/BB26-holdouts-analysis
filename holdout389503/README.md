@@ -2,7 +2,8 @@
 
 Self-contained section: everything here concerns the 389,503-machine list of 2-state, 6-symbol holdouts
 (undefined transition `---` = halt). Step counts = transitions executed before the undefined cell
-(add 1 for the "halt transition counted" convention).
+(add 1 for the "halt transition counted" convention). Runtimes too large to write out are given as `~10^^h`, decimal tetration with the
+linear extension to real `h` ([definition](https://www.sligocki.com/2022/06/25/ext-up-notation.html)).
 
 ## Current status
 | | |
@@ -55,7 +56,7 @@ Core-hours for F1-G are those of the original runs they replace; the fixed-cap r
 ### Simulation
 - Macro block size matters little at a fixed time budget; iteration budget is the main lever. A 4.4x larger cap at k=6 (F5 to G) more than doubled the k=6 halts.
 - Tape extent after 1e6 steps predicts halting: extent >= 1000 is far more likely to halt than extent below it (in the original runs, G1 1.62% against G2 0.15%). Low extent is not barren with more time: G3 halted another 0.125% of G2's leftovers.
-- Halting times are heavy-tailed. G's halts have a median of 1.1e12 steps and reach 8.0e15, and hash-life found halts up to 1e37 and four beyond 2^128.
+- Halting times are heavy-tailed. G's halts have a median of 1.1e12 steps and reach 8.0e15, and hash-life found halts up to 1e37 and four beyond 2^128. The rule prover with formula exponents (X1) reaches halts up to `10^^6.76253` (id 52467).
 
 ### Diminishing or zero returns
 - Repeating a method on its own leftovers falls off quickly: R2 (0.37%) after R1, L3 (0.022%) after L2.
@@ -78,7 +79,7 @@ See `reports/report_restatement.md`.
 
 ## Verification
 - **Non-halting proofs:** FAR, shape-invariant and rule-prover certificates are each re-checked by a separately written Python checker with no search. D5 cyclers are replayed by an independent C++ checker. Runaway proofs from the macro and hash-life sweeps are few (see the reports).
-- **X1 certificates** are re-checked by `tools/rulex/verify_rulex.py`. Its halts rest on that replay alone; 16 of 24 have step counts too large to write out (final tape exponents in `sweeps/X1_rulex/halting_tapes.tsv`).
+- **X1 certificates** are re-checked by `tools/rulex/verify_rulex.py`. Its halts rest on that replay alone; runtimes are in `sweeps/X1_rulex/halting_runtimes.tsv`, from `10^^2.19` to `10^^6.76253`; 16 of the 24 are too large to write out (final tape exponents in `halting_tapes.tsv`).
 - **Halts:** most are reproduced with a second configuration or engine (status, step count and undefined cell). Exceptions:
   - 17 H1 halts are single-run.
   - 18 of R1's 21 halts and 19 of R2's 22 rest on certificate replay and the step counter only.
@@ -103,7 +104,7 @@ Once a sweep has completed **and** every decision has been verified (certificate
 | `verification/` | configs and results of re-runs and certificate checks |
 | `reports/` | session and sweep reports |
 | `tools/bbx/` | engines (direct, macro, hash-life), deciders (`lfar`, `cfar`, `tfar`, `sip.py`, `rulep`, `rulep2`), checkers, `sweep.py` (see its README) |
-| `tools/rulex/` | the X1 prover, its exact number type, checker, step counter and driver |
+| `tools/rulex/` | the X1 prover, its exact number type, checker, step counters (`steps_rulex.py` exact, `steps_tetr.py` tetration) and driver |
 | `tools/run_scripts/` | run scripts, watchdogs and the `build_*.py` fold-in scripts |
 | `tools/attached/` | user-supplied inductive deciders and a SymPy stand-in to run them |
 | `tests/` | tuning and soundness pilots (not counted as sweeps) |

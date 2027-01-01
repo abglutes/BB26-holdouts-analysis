@@ -1,7 +1,7 @@
 id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	independent_verification
 202	N	1RB3LB5LA2RA1LA1LB_2LA3RB4RA1LA1LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 369	N	1RB3LA3RA4LA3RA4LB_2LB1LA5LB0RA2RB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-386	H	1RB2RA2LB4LB4RA4LA_2LA5RB3LA3RB1RB---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+386	H	1RB2RA2LB4LB4RA4LA_2LA5RB3LA3RB1RB---	~10^^3.52771			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 518	N	1RB3LA1RA4LA2RA1RB_2LB1LA1RA4RB5LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 615	N	1RB3RA4LA2RA1LA0LA_2LA5RB2LB---1RB3LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 690	N	1RB3RB0RA2LA3LB---_2LA4LA4LB5LB2RB3RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -77,7 +77,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 23612	N	1RB3RB---1RA5LA0RB_2LA2LB4RB5LA5RB1LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 24099	N	1RB4LA1RA2RA5LA2RA_2LB3LA---3RA5RB0LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 24105	N	1RB2LA1RA4LB5RA4LA_2LA3RA3RB0LB1RB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-24487	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+24487	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3LA---1RA	~10^^3.45339			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 24676	N	1RB4LA5LA2LA1RA2RA_1LB2LA3RA---0RA3RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 24679	N	1RB3RA4LA4LB---2LA_2LA5RB3LB1LB0RB2RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 25357	N	1RB2RA1LA0RB5LA4RA_2LA3LB4RA0RB---1RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -158,7 +158,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 52276	N	1RB3LA5LB5LA---0RA_2LA3RB4LB2LB1RB0RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 52405	N	1RB3LB0RB---1LB0RA_2LA4RA0LB5RB0LA5LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 52466	N	1RB2LA1LB4RB5LA---_2LB1LA3RA2LB0RB4LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-52467	H	1RB3RA3LB4RB5RA3LB_2LA---3LA2RB3RA5LB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+52467	H	1RB3RA3LB4RB5RA3LB_2LA---3LA2RB3RA5LB	~10^^6.76253			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 53383	N	1RB2LA1RA4LB5RA4LA_1LA1RA3RB5LA1RB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 54019	N	1RB2LB---4LA0RB3LB_2LA3RA3RB4RB5LB2LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 54054	N	1RB2RB2LA4LB0LB---_0LA4RB3RA5LA1LB1RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -235,7 +235,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 78006	N	1RB3RA2RB0LB5LA---_2LA4RB3RB2LB1LB1RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 78620	N	1RB3LA5LB---0RA0LA_2LA2LB4RB0RB5RB1LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 78830	N	1RB2LB3LA5RB1LB---_2LA2RB1LB4RA0LB1RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-79392	H	1RB0RB4LB1RA2RA---_2LB3LA5RA4RA0LB4RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+79392	H	1RB0RB4LB1RA2RA---_2LB3LA5RA4RA0LB4RA	~10^^6.75102			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 79597	N	1RB4LA1RA2RA3LA1LB_2LB3LA---0LA5RB3RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 80222	N	1RB3LA5LA---0LA2LB_2LA4RB3LB2RB1LB2RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 80302	N	1RB3RB---4RA5RB1LA_2LB3LA1LA4RB1LB2LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -309,7 +309,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 100345	N	1RB3LA5RA4LA5RA1RA_2LA5LA1LA4RB0LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 100386	N	1RB5LA1LA4RA1RA3LA_2LB3RA---4RB1LB0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 100451	N	1RB2LA5LB4RA1RA1RA_1LA3LA3RB0LA---5RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-100880	H	1RB3RA4LB1LA0LA0RA_2LA5LB5RB1LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+100880	H	1RB3RA4LB1LA0LA0RA_2LA5LB5RB1LA---1RA	~10^^6.37338			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 100892	N	1RB3LA5LB4LA5RA1RA_2LA---3LA4RB0LA4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 101268	N	1RB3RB---0LB1RB3RA_2LA2RA4LB5LB3RB2RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 101687	N	1RB3LA0RA5LA---2RB_2LA3RB4LB2LB1RB1RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -402,7 +402,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 132572	N	1RB3LA1RA5LA2RA2RA_2LA---2RB4RB3LA0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 133010	N	1RB4LA4LA5LA3LB4RA_2LB3LA---1RA3RB5RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 133498	N	1RB3RB4LB5RB0RA---_2LA5LB4RB0LA2LB1RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-133517	H	1RB3LA3RA4RB5LB---_2LA4LB4RB1LB1RB0RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+133517	H	1RB3LA3RA4RB5LB---_2LA4LB4RB1LB1RB0RA	~10^^2.83231			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 133565	N	1RB3RA4LA2LA1RA3RB_2LA4RB3LB1RB5LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 133732	N	1RB3LA4LA0RB3RB1LB_2LA---4LA2RA5LA2RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 134059	N	1RB2LB2RB5LB---1RB_2LA3LA3LB4RA5RA0RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -439,7 +439,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 144703	N	1RB3LA5RA2RA0RA1LA_2LA4LB2RA4RB5LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 144757	N	1RB3LA1LA1RA5RA3RA_2LB1LA5LA4RB0LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 144906	N	1RB2RA1LB4RB5LA1LB_2LA4RA3LA1RB1LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-145829	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+145829	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5LA---1RA	~10^^4.45345			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 146047	N	1RB3RA1LB2RB---3RA_2LA4LB5LA2RB0RB3LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 146206	N	1RB2RA3LA2RB2LB0LB_2LB1RA4LA2RA5RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 146226	N	1RB3LA2LB5LA1RA4RA_2LA---1RB4RB2LA5RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -697,7 +697,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 226845	N	1RB2LA5LA4RA3LA2RA_1LA3LB3RB3RB---0LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 227064	N	1RB---4RA0LB3LB5LB_2LB3LA4LB0RA5RB0RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 227166	N	1RB3RA4LA2LA1RA0LB_2LA5RB4RB---5RB0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-227285	H	1RB1RA2LB2RA1LB1LA_2LA3RB4LA5RB4RB---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+227285	H	1RB1RA2LB2RA1LB1LA_2LA3RB4LA5RB4RB---	~10^^4.88450			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 227414	N	1RB3LA5LB4LA5RA1RA_2LA---5LB4RB0LA5LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 227626	N	1RB2RA4LA2LB5LA1RA_2LB3LA3RA1RA0RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 227699	N	1RB3LB2RA0LA5LB5RB_2LA5LB4RA---4LB2LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -734,7 +734,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 239846	N	1RB3LA4LA1RA2RA2RB_1LB2LA0LA3RB5LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 240188	N	1RB3RA4LA2LA1RA3RB_2LA4RA0LB1RA5LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 240347	N	1RB2RA4LA2LB5LA1RA_2LB3LA1LB1RA0RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-240361	H	1RB3RA4LA1LA5LB1RA_2LA5RB---3LB1RA0LA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+240361	H	1RB3RA4LA1LA5LB1RA_2LA5RB---3LB1RA0LA	~10^^3.18593			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 240475	N	1RB5RB4LA4RB1LA3RA_2LB2LA3RB4LA4RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 240642	N	1RB3LB3RA2LA5LB0RA_2LA2RA4RA3LB0LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 240745	N	1RB3RB4RA1LB2LB---_2LA4RB1LA5LA1LB0RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -866,7 +866,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 291395	N	1RB4LA3LA---5LB1LB_2LB0RB3LA4LA5RA0RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 291698	N	1RB3RB5RA1LB---5LB_2LA1RB4LA2LA2RB0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 291860	N	1RB2LA3LB4LA5RB2RB_1LA4LA1RA2RA1RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-292377	H	1RB3RB4LA3LA5LA---_2LA1RA2LB2RA1LB2RB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+292377	H	1RB3RB4LA3LA5LA---_2LA1RA2LB2RA1LB2RB	~10^^4.98106			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 292677	N	1RB2LA3LA5RA5LB1RA_1LA4RB3RB0LA---5LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 293968	N	1RB3LA5LB4LA5RA1RA_2LA---3LB4RB0LA5LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 294394	N	1RB4LA---1RA5LA3RA_2LB3RB3LB1LA5RB0LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -980,7 +980,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 339170	N	1RB3RB4LA3LA1RB---_2LA2RA3RB4LB5LB2RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 339488	N	1RB3LA5LA1RA3RA2RA_2LA2LB4RA0LB---0LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 340360	N	1RB5LA4RA4LA2LA1RA_1LB2LA3RB0LA---0RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-340362	H	1RB3RA3LB1LA2LA3LA_2LA3RA4RA4RB5LA---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+340362	H	1RB3RA3LB1LA2LA3LA_2LA3RA4RA4RB5LA---	~10^^3.78110			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 340398	N	1RB3LA4RB5RA1LA4RA_2LA0LB1LB4RB3RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 340408	N	1RB3RB---5LB5LA1LA_2LA4RB4LA4LA3RA0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 341200	N	1RB3RB5LA1LA2RA0RB_2LB3LA0LA4RA---3LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -1087,7 +1087,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 373046	N	1RB3LB3RA0LA1LB---_2LA2RA3LB4LB5RB2RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 373541	N	1RB3LA1RA4LA2RA1LA_2LA5RB4LB4RB0LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 373918	N	1RB3LA---4LB5LA1RB_2LA4RB1RB2LB3LB2RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-374248	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3RA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+374248	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3RA---1RA	~10^^3.37348			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 374542	N	1RB3RB4LB3RA5LB1LB_2LA1RA2RB0RA---3LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 375318	N	1RB3LA5LA1RA3RA2RB_2LA---3LA4RB5LA0LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 375422	N	1RB3RA4LA1LA2RA2RB_2LA1RB5LA---2LB3RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -1109,12 +1109,12 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 382592	N	1RB3RA1LB1LA0RA4LB_2LA4RB5RB2RB3LA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 382997	N	1RB3LA0LB5LA0RA---_2LA4RB4RA4LB2LB4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 383061	N	1RB2LA0RB3LB0LA4RA_1LA4RA3RA5RA0LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-383720	H	1RB3RA4LB5RA3LA4LB_2LA0RB---5LA1RB1LA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+383720	H	1RB3RA4LB5RA3LA4LB_2LA0RB---5LA1RB1LA	~10^^2.83150			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 383738	N	1RB3RA4RA4LA5LA3LA_2LB1LA---0LA0RA5RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 383970	N	1RB2RB4LA3LA5RB---_1LA3RB4RB1LB0RA4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 384078	N	1RB3LA2LB5LA1RA4RA_2LA---1RB4RB0RA5RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 384281	N	1RB3LB3LB0RB5RA2RA_2LA0RA4LB---2LA4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-384510	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB1LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+384510	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB1LA---1RA	~10^^6.37338			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 384556	N	1RB2RB4RB1LA---0RB_2LA4LB3RB5RB2LB4LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 384864	H	1RB3LA0RA1RA---1LA_2LA0RB4LB2LB5RB3RB	16751162696912657638569630474585594772407745339983907474537772997553828348714626982552151499934097624239774932139566383674305993110670320626036823151627812534538868207898979230056796125030370451941678173140197838883332000743221188802322491064539120025177374242606801523650513820647456126141729958200615221591658399241348273733934495132442316995110467909287867519917561003095246514140781216040601881499321194003493144576812627675838405334294880057784516741405083296470528739476606145510156325950323644204112635976176321215200916911277816089225323705235383030734865361682603215057516761225044458231842269047117913037381214432210048756385288893073425065899727297230911754211647892003576995166097037771415071711884797338149143374105817169116472670447851472978570353810436148585083168393825638814281432492122966640984479663269205931984714706115638066641553273492815995109146148567916103999024107297188568370573786310240079534831674899500559150769885507510789087676885744830218298717968311960051217658818004378939993158947308015494865220162134970694732100128308899008595992323046692810578956888173367447549837952253494182793398523398810603164536996184456751348558479812219521902801420800214951231632816855509530078975740507565240368493096767593405233722470968807599256865097967463756791264834384742178271824492592344415759157727948842115127364475859047633492198358931064506945597330783300361202619134706716381901158360072408743860962069910926617213364889627638196869236669130866866697869102903113149435441818834355915718620604656050514845492630265098009371190330445995080412873836440363534508807856504460706337988549171102367629837105362495212196395214627040852976546517772693512469530918849540811845755651657360957086779653260832127922763071611266124788909954297290290098741823800709451092128643325664702219108240506506533945421772475			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 384930	N	1RB3RA3LB4LA5LA1RA_2LA2LA1RA2RA0RA---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
@@ -1124,9 +1124,9 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 385584	N	1RB3LB4LA---5LB2RA_2LA5LA4RB0RA4LA0RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 385742	N	1RB3RA4LA0RB2RA0LA_2LA2LB1RB---5LB4RB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 385790	N	1RB1LA---4LA3RB0RA_2LA2LB3RB5RB1LB1LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-386457	H	1RB3LA3RA2LB5LB---_2LA4RB5LB0LB0RB2RB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+386457	H	1RB3LA3RA2LB5LB---_2LA4RB5LB0LB0RB2RB	~10^^3.15098			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 386600	N	1RB3RA4LB---0RA0LA_2LA5RB4RB2RB2LB1LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 388212	N	1RB3LA4RA5LA1RA4RA_2LA4LA1LA2RB---0LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 388401	N	1RB3LA3LA1RA3RA2RA_2LB1LA5LA4RB0LB---				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 388852	N	1RB3RB---2LA1LA3LA_2LA5LB4RB3LB1RA4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-388949	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5RA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+388949	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5RA---1RA	~10^^3.37348			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py

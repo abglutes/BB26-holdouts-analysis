@@ -40,5 +40,16 @@
   "--nest=0 (no nested groups)": 1008,
   "--geo=0 (no geometric rules)": 1112,
   "--res=0 (no residue-class rules)": 1117
+ },
+ "halting_runtimes": {
+  "notation": "10^^h with linear extension to real h; see halting_runtimes.tsv",
+  "largest": {
+   "52467": "10^^6.76253",
+   "79392": "10^^6.75102",
+   "100880": "10^^6.37338"
+  },
+  "smallest": {
+   "149733": "10^^2.19036"
+  }
  }
 }

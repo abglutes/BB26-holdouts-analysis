@@ -111,7 +111,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 375	N	1RB3RB1LA5RB1LA1RB_2LA3LA4LB2RB4RB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 377	N	1RB0RA3LB2RB5RA3LB_2LA---3RA4LA0LA2LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 379	N	1RB3RA4LA1LB0LB1LA_2LA2RA5RA5LA---1RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-386	H	1RB2RA2LB4LB4RA4LA_2LA5RB3LA3RB1RB---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+386	H	1RB2RA2LB4LB4RA4LA_2LA5RB3LA3RB1RB---	~10^^3.52771			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 389	N	1RB2RB5RB4LB0RB4RB_1LA3RB0LA0LA1LB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 401	N	1RB4RA5RB1LA2LA2RB_2LB3LA1LA4RB3LB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 403	N	1RB---5RA4LB2RB2LA_2LB3LA3LB4RA0RA0RB				C1_cfar	FAR certificate re-checked (verify_lfar.py)
@@ -6787,7 +6787,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 24465	N	1RB2LA4LB4LA5RA2LA_0LA2RA3RA1RA---2LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 24471	N	1RB2LB3LA1RA3LB---_2LA4LB3RA4RA5RA3RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 24481	N	1RB3LA5RB---4LA4LA_2LA1RA3LB4RB2LB3RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-24487	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+24487	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3LA---1RA	~10^^3.45339			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 24491	N	1RB2RA1LA5RA1LB4LB_2LB3LA5LB4RA3RA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 24501	N	1RB3RB4LB0RB3LB4LB_2LA---4LA2LB5RB0RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 24504	N	1RB3LA4LB1RA5RA1RB_2LB2LA0LA4RA5LA---				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
@@ -14684,7 +14684,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 52464	N	1RB5RB4LA5RB3RB4RB_2LB3RA4LB2RB3LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 52465	N	1RB1LA3LA4RB5RB3RB_2LB2RA1LB4LA2RB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 52466	N	1RB2LA1LB4RB5LA---_2LB1LA3RA2LB0RB4LB				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-52467	H	1RB3RA3LB4RB5RA3LB_2LA---3LA2RB3RA5LB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+52467	H	1RB3RA3LB4RB5RA3LB_2LA---3LA2RB3RA5LB	~10^^6.76253			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 52468	N	1RB3LB5RA1LB4RA---_2LA0LB4RB4LB3RB4LA				R2_rulep2	rulep2 certificate re-checked (verify_rulep.py, exact)
 52475	N	1RB2RA3RB4LA1LA---_2LA5LB0RB2LB1RA4LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 52477	N	1RB5RA1RB0LB1RB2RB_2LB3RB1LB4LA3RB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -22253,7 +22253,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 79381	N	1RB0RA3RB2RB2RA4LB_2LA---4LA2LA5RB3LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 79382	N	1RB0RA3LB4LB5RB3LB_2LA---4LA4RB2RA4RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 79389	N	1RB0RA3LA4RA5LA2LA_2LA3RB3RA3LB2LB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-79392	H	1RB0RB4LB1RA2RA---_2LB3LA5RA4RA0LB4RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+79392	H	1RB0RB4LB1RA2RA---_2LB3LA5RA4RA0LB4RA	~10^^6.75102			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 79398	H	1RB3LA3LB5RA---2LA_2LA4LA1LB1RB2RA0LA	3670693693911	A4	1	F2_k4_3e7	macro k=6 off=3
 79399	N	1RB2RB4RB5RA0RB3LB_1LA3LA---5RB1RA0LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 79402	H	1RB2RA0RA0LB5LB1RA_2LB3LA4LB2RB0RA---	271461663518116	B5	1	G_k6_2p2e8	macro k=6 off=2 (V_G1_k6o2 / V_G2_k6o2); exceptions 356111 (k=6 off=4), 25603 (k=6 off=3)
@@ -28269,7 +28269,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 100871	N	1RB3RA4RB---3LB2LB_2LA3RB5RB0RB0LA4LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 100873	N	1RB4RB---1LA5RB1RB_1LB2LA3RB2LB---1LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 100876	N	1RB3LB1LB5LB---0LB_2LA5RA2RB4RA3RA1LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-100880	H	1RB3RA4LB1LA0LA0RA_2LA5LB5RB1LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+100880	H	1RB3RA4LB1LA0LA0RA_2LA5LB5RB1LA---1RA	~10^^6.37338			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 100884	N	1RB3RA4LA2LA1RA---_2LA0RB0LA---5LB4RB				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
 100892	N	1RB3LA5LB4LA5RA1RA_2LA---3LA4RB0LA4LA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
 100896	N	1RB3RB5RB1RA5LB---_2LA1RB4RB3RB2LA2LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -37457,7 +37457,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 133513	N	1RB3LA0RB4LA5RB---_2LA1RA4LB2RB3LB3RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 133515	N	1RB3RB0LA0RB5LB1RA_2LA---4RB2RA2LA2LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 133516	N	1RB2LA3LA2RB5LB---_0LA4RB3LB4LB1RA2RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-133517	H	1RB3LA3RA4RB5LB---_2LA4LB4RB1LB1RB0RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+133517	H	1RB3LA3RA4RB5LB---_2LA4LB4RB1LB1RB0RA	~10^^2.83231			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 133524	N	1RB1RA2RB4LB---4RB_2LA5RB3RB5LA3RB0LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 133526	N	1RB1RA2LB1LB1RB---_2LA3RB1LA4LA5LA1LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 133528	N	1RB2RA3LB4LB5RA2LB_2LA---3RA2RB3RB4LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -40890,7 +40890,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 145823	N	1RB0RA3RB2LB3RA---_2LA5LA4LA1RA5LA2RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 145824	N	1RB3LB4LA2RA1LB---_2LA4LA1LB4RA5RA3RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 145825	N	1RB3RA3LA4RB2LA2LB_2LA---3LB5RB1RA3LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-145829	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+145829	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5LA---1RA	~10^^4.45345			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 145831	N	1RB0LB5RB3RB5LA---_2LA1RA3LB4RB2LB3LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 145846	N	1RB3RA3RB4RB2RB2LB_2LA---3LB5RB5LA3LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 145849	N	1RB2RB4RB1LB5RA1RB_1LA3RB0RB0LA---3RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -63774,7 +63774,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 227268	N	1RB0RA3LB0RB5RB4LA_2LA---4LA2RB3LA0LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 227271	N	1RB2LA3LB1RA2LB---_2LA4LB3RB4RA5RA4RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 227280	N	1RB3RB0RB5RA1LB1RB_2LA4RB4RB2RB0LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-227285	H	1RB1RA2LB2RA1LB1LA_2LA3RB4LA5RB4RB---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+227285	H	1RB1RA2LB2RA1LB1LA_2LA3RB4LA5RB4RB---	~10^^4.88450			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 227286	H	1RB1LB4LA1RB---2RB_2LA3RA3LB2RB5LA2RB	22994586638	A4	1	G_k6_2p2e8	macro k=6 off=2 (V_G1_k6o2 / V_G2_k6o2); exceptions 356111 (k=6 off=4), 25603 (k=6 off=3)
 227287	N	1RB1RA3RB4LB---3LA_2LA5RB4LA0LA3RB0RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 227289	N	1RB3RB---5RA2LB1RB_2LA5RB4RB5LB0LA0LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -67398,7 +67398,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 240348	N	1RB3RA4LA4LA5LA1RB_1LB2LA1RB---4RA3RB				D5_direct_2p2e9	C++ plain replay of proof (verify_N_proofs_c)
 240350	N	1RB3LA5LB5RA3RA1LA_2LA4RA4RA0RB---2LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 240358	N	1RB3RA0RB5RA4RB---_2LA1RA4LB2RB3LB3RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-240361	H	1RB3RA4LA1LA5LB1RA_2LA5RB---3LB1RA0LA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+240361	H	1RB3RA4LA1LA5LB1RA_2LA5RB---3LB1RA0LA	~10^^3.18593			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 240362	N	1RB1RB---4LB3RA3RB_2LB3RB4LB5LA5LB0RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 240368	N	1RB2LA3LB4LB5RA3LA_0LA4RA1RA---2RA3LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 240371	N	1RB1RA5LB2LB1LA4RA_2LB3LA3RA4RB0RA---				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
@@ -81838,7 +81838,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 292370	N	1RB3RB4LB3RA5LB---_2LA5RB4RB2LA0LA4RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 292372	N	1RB2LA0RB4LA0RA1LB_2LA---3RA0LA5LA3RA				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
 292375	N	1RB3LA3LB1RA0RB3RA_2LA2LB---4RA5RA3RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-292377	H	1RB3RB4LA3LA5LA---_2LA1RA2LB2RA1LB2RB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+292377	H	1RB3RB4LA3LA5LA---_2LA1RA2LB2RA1LB2RB	~10^^4.98106			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 292378	N	1RB2LA4RA1RA5LB3RA_1LA4LA3RB1LA3LA---				D5_direct_2p2e9	C++ plain replay of proof (verify_N_proofs_c)
 292389	H	1RB2RA3LB5RB5LA---_2LA2LB3RB4LB0RA1RB	327364309	A5	1	G_k6_2p2e8	macro k=6 off=2 (V_G1_k6o2 / V_G2_k6o2); exceptions 356111 (k=6 off=4), 25603 (k=6 off=3)
 292390	N	1RB2RB3RB5RA2LB3RB_1LA2LA4RB1LB0LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -94987,7 +94987,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 340356	N	1RB0RA3RB1LA1LB---_2LA4RB5LA1RB0LA1LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 340357	N	1RB3RA2RB0LA5RA---_2LA1RA4LB2LB5LB3RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 340360	N	1RB5LA4RA4LA2LA1RA_1LB2LA3RB0LA---0RA				X1_rulex	rulex certificate re-checked (verify_rulex.py, exact)
-340362	H	1RB3RA3LB1LA2LA3LA_2LA3RA4RA4RB5LA---	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+340362	H	1RB3RA3LB1LA2LA3LA_2LA3RA4RA4RB5LA---	~10^^3.78110			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 340363	N	1RB0RA3LB---5RB2RB_2LA2RB4LA2RB1LA4RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 340370	N	1RB2LA3LA4RA3LB---_1LA5LA3RA3RA1LA5RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 340373	N	1RB5RA---0LB2LA5RA_2LB3RB1LB4RB3LA5RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -104430,7 +104430,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 374240	N	1RB1RB2RB4LA5RB---_2LA1RA3RB4LB2LB2RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 374245	N	1RB3RA0RB0RA5RB2LB_2LA1RB4LB---5RB4LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 374246	N	1RB1RA3LB3RB5RB---_2LA1RA4LA2RB3LA3LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-374248	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3RA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+374248	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB3RA---1RA	~10^^3.37348			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 374252	N	1RB1LB4RA0RA2LA2RA_2LA5LB3RA4RB4LB---				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
 374256	N	1RB1RA3LB---0RB4LA_2LA4RB5LA2RB1RB3LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 374262	N	1RB0RB4RA2RB5LB---_2LB2LA3RA4RB3LB1LB				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
@@ -107100,7 +107100,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 383700	N	1RB0RB3RB2LB---2LB_2LA4RB3RB0LA5RA1RA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 383714	N	1RB3RB1RB4LA5LB---_2LA1RA4RB4LA2LB3LB				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
 383715	N	1RB4RA1LA2RB2RB---_0LB2RB3LA4LA5LB1LA				P1_sip	SIP certificate re-checked (verify_sip.py, exact)
-383720	H	1RB3RA4LB5RA3LA4LB_2LA0RB---5LA1RB1LA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+383720	H	1RB3RA4LB5RA3LA4LB_2LA0RB---5LA1RB1LA	~10^^2.83150			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 383722	N	1RB3LB4LA4LB5RA2LB_2LA3RA3RB1RA---1LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 383723	H	1RB3LA3LB4RB5RA1LA_2LA2RB1LB1RA4LA---	101806370409	B5	1	H1_hl2_1300	hash base 3; hash base 4
 383731	N	1RB4RB4LA0LB5RB1RA_2LB2LA3RB1LA2LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -107313,7 +107313,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 384504	N	1RB3RB0RB2RA2LB4LA_2LA4RB4RB5RA0LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 384506	N	1RB1RA3LB3RB5RB---_2LA1LA4LA2RB3LA2LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 384509	H	1RB3LA1RA5LA0RA4LB_2LA2RA4RA4LB---0LA	410332319	B4	1	G_k6_2p2e8	macro k=6 off=2 (V_G1_k6o2 / V_G2_k6o2); exceptions 356111 (k=6 off=4), 25603 (k=6 off=3)
-384510	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB1LA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+384510	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB1LA---1RA	~10^^6.37338			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 384512	N	1RB3RB3RB5RB2LB2RB_2LA1RB4RB2LB0LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 384514	H	1RB3RA4LA4RA5LA1LA_2LA0RA4RB------2RB	62202915544	B4	2	H1_hl2_1300	hash base 3; hash base 4
 384517	N	1RB3LA3LB1RB---2LB_2LA2RB4LA0RB5RA2LA				D5_direct_2p2e9	C++ plain replay of proof (verify_N_proofs_c)
@@ -107863,7 +107863,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 386450	N	1RB3LA5LB2LB2LA1RA_2LA3LB4RA3RB2RA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 386455	N	1RB1RA3LB5RB4RB---_2LA2RB4LA2RB3LA2RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 386456	N	1RB3RB3LA0RB---4LB_2LB0RA4LA0RB5RB2LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-386457	H	1RB3LA3RA2LB5LB---_2LA4RB5LB0LB0RB2RB	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+386457	H	1RB3LA3RA2LB5LB---_2LA4RB5LB0LB0RB2RB	~10^^3.15098			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 386459	N	1RB0RB5RB1LA0LA0LB_2LA4RA3RB---2LB4RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 386466	N	1RB3RB5LB4RB1RB5LA_2LA4RA4LA---5LA2RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 386467	N	1RB3LA4LB5RA3LB3LA_2LA1RB---4RA3RA2LB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
@@ -108581,7 +108581,7 @@ id	status	machine	steps_before_undefined_cell	undefined_cell	nu	decided_by	indep
 388944	N	1RB2RA5RA0LB0LA0RB_2LB3RB4LB4LA3RB---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 388945	N	1RB2RB5RB3RB2LB2RA_2LA0RA3LB4RB3LA---				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 388948	N	1RB3RB---5RB3LB1RB_2LA0RB4RB2LB1LA2RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
-388949	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5RA---1RA	formula			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
+388949	H	1RB3RA4LA1LA0LA0RA_2LA5LB5RB5RA---1RA	~10^^3.37348			X1_rulex	rulex certificate re-checked (verify_rulex.py, exact); steps by steps_rulex.py
 388950	N	1RB3RA4LB5RA---1RB_2LA2RB5LA4LA1LB2RB				L1_lfar	FAR certificate re-checked (verify_lfar.py)
 388952	N	1RB3RA4LA1LA4LB2RB_2LA1RB---5LA3LA4LA				R1_rulep	rulep certificate re-checked (verify_rulep.py, exact)
 388960	N	1RB3LA---4RA3RB2LB_2LA0RB5RB4RB5RB0LA				L1_lfar	FAR certificate re-checked (verify_lfar.py)
