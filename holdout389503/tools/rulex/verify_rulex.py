@@ -705,6 +705,7 @@ def check(cert):
     if status == 'H':
         need(ctx.macro(c, 1) == 'halt', 'does not halt')
     elif reason == 'runaway':
+        need(status == 'N', 'unknown claim')
         need(ctx.macro(c, 1) == 'forever', 'no runaway')
     elif reason == 'cps':
         need(status == 'N', 'unknown claim')
@@ -714,10 +715,15 @@ def check(cert):
         check_closure(ctx, c, cert['closure'])
 
 
+def _nofloat(s):
+    raise Bad('non-integer number in certificate: ' + s)
+
+
 def one(line):
-    cert = json.loads(line)
+    cert = {'id': -1, 'status': '?'}
     try:
-        need(cert['status'] in 'HN', 'status')
+        cert = json.loads(line, parse_float=_nofloat, parse_constant=_nofloat)
+        need(cert['status'] in ('H', 'N'), 'status')
         check(cert)
         return (cert['id'], cert['status'], 'OK', '')
     except Bad as e:
@@ -744,7 +750,8 @@ if __name__ == '__main__':
                     if l.strip():
                         if machines is not None:
                             c = json.loads(l)
-                            assert machines[c['id']] == c['code'], f"code mismatch id {c['id']}"
+                            if not (type(c['id']) is int and 0 <= c['id'] < len(machines) and machines[c['id']] == c['code']):
+                                sys.exit(f"certificate code does not match its id {c['id']}")
                         yield l
 
     if a.jobs > 1:
